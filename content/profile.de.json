@@ -166,7 +166,14 @@
     "print": "Als PDF speichern",
     "pdf": "PDF herunterladen",
     "education": "Ausbildung",
-    "contact": "Kontakt"
+    "contact": "Kontakt",
+    "experience": "Berufserfahrung",
+    "projects": "Projekte",
+    "skills": "Kenntnisse",
+    "languages": "Sprachen",
+    "availability": "Verfügbarkeit",
+    "location": "Kamp-Lintfort, NRW, Deutschland",
+    "present": "heute"
   },
   "case": {
     "problem": "Das Problem",

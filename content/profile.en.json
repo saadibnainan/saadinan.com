@@ -166,7 +166,14 @@
     "print": "Save as PDF",
     "pdf": "Download the PDF",
     "education": "Education",
-    "contact": "Contact"
+    "contact": "Contact",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "languages": "Languages",
+    "availability": "Availability",
+    "location": "Kamp-Lintfort, NRW, Germany",
+    "present": "Present"
   },
   "case": {
     "problem": "The problem",

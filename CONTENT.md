@@ -285,13 +285,20 @@ Build the CV from the same content as the site, so the two never disagree. It mu
 Contents, in order:
 1. **Name:** Mohammad Saad Ibna Inan (page title: "CV: Mohammad Saad Ibna Inan" / "Lebenslauf: Mohammad Saad Ibna Inan").
 2. **Lead:** Infotronics student who ships software. Werkstudent, internship (Praktikum), Bachelor thesis.
-3. **Contact line:** hi@saadinan.com · github.com/saadibnainan · linkedin.com/in/saadibnainan · Kamp-Lintfort, NRW. **No phone.**
-4. **Link:** Download the PDF / PDF herunterladen.
-5. **Experience:** the first four rows of 4.6.
+3. **Contact line:** hi@saadinan.com · saadinan.com · github.com/saadibnainan · linkedin.com/in/saadibnainan · Kamp-Lintfort, NRW, Germany (Deutschland). **No phone.**
+4. **Link:** Download the PDF / PDF herunterladen (screen only).
+5. **Experience / Berufserfahrung:** the first four rows of 4.6.
 6. **Education / Ausbildung:** the B.Sc. and the Computacenter certificate.
-7. **Work / Projekte:** all nine projects, name and one line each (PlotaViz and LectureX first, then the index).
-8. **What I work with:** the four skill groups.
-9. **Languages:** the same Languages sentence as in 4.2.
+7. **Projects / Projekte:** all nine projects, name, year and one line each (PlotaViz and LectureX first, then the index).
+8. **Skills / Kenntnisse:** the four skill groups, "Group: items".
+9. **Languages / Sprachen:** the same Languages sentence as in 4.2.
+10. **Availability / Verfügbarkeit:** hours and work permit from 4.2.
+
+**ATS rules (applicant tracking systems), decided 2026-12-10.** The CV is read by parsers before people:
+- One column. Each date sits inline right after its entry ("Title, Employer · Sep 2023 – Present"; "PlotaViz (2026): …"), never in a date column, not even right-aligned: a column makes the PDF text list all dates apart from their jobs.
+- Standard section names (the list above), not the site's own headings ("Work", "What I work with").
+- Ranges as "Start – End", open ranges end in "Present" / "heute"; the CV converts the site's "to now" / "Seit" itself.
+- The PDF is tagged with section bookmarks and has no Type 3 fonts (every weight used is loaded; the build fails otherwise).
 
 The old V1 CV PDF is a source to read only. Never publish it or commit it.
 

@@ -1,18 +1,30 @@
 ---
 // The CV, built from the same content as the site so the two never disagree. Prints to one A4 page.
+// Written for applicant tracking systems (ATS): one column, standard section names, and each date
+// inline right after its entry (no date column, not even right-aligned), so every text extractor
+// pairs a date with its job. A date column put all the dates before all the titles in the PDF text.
 import Fill from './Fill.astro';
 import { profile, lead, index, cvPdf, type Lang } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = profile(lang);
+const cv = p.cvPage;
 const jobs = p.experience.filter((e) => !('kind' in e && e.kind === 'education'));
 const edu = p.experience.filter((e) => 'kind' in e && e.kind === 'education');
-const languages = p.openTo.rows.find((r) => r.label === 'Languages' || r.label === 'Sprachen')?.value;
-const roles = p.openTo.rows[0].value;
 const row = (en: string, de: string) => p.openTo.rows.find((r) => r.label === en || r.label === de)?.value;
+const roles = p.openTo.rows[0].value;
+const languages = row('Languages', 'Sprachen');
 const hours = row('Hours', 'Stunden');
 const permit = row('Work permit', 'Arbeitserlaubnis');
 const head = p.hero.head + '.';
+// Date ranges the way parsers read them: "Sep 2023 to now" -> "Sep 2023 – Present",
+// "Seit Sep. 2023" -> "Sep. 2023 – heute", "Nov 2025 to Nov 2026" -> "Nov 2025 – Nov 2026".
+const range = (when: string) =>
+  when
+    .replace(/^Seit (.+)$/, `$1 – ${cv.present}`)
+    .replace(/ to now$/, ` – ${cv.present}`)
+    .replace(/ (to|bis) /, ' – ');
+const site = 'saadinan.com';
 ---
 <article class="cv page">
   <div class="container cv-sheet">
@@ -21,54 +33,55 @@ const head = p.hero.head + '.';
       <p class="cv-lead">{head} {roles}.</p>
       <ul class="cv-contact" role="list">
         <li><a href={`mailto:${p.email}`}>{p.email}</a></li>
+        <li><a href={`https://${site}`}>{site}</a></li>
         <li><a href={p.links.github}>github.com/saadibnainan</a></li>
         <li><a href={p.links.linkedin}>linkedin.com/in/saadibnainan</a></li>
-        <li>Kamp-Lintfort, NRW</li>
+        <li class="cv-place">{cv.location}</li>
       </ul>
-      <p class="cv-pdf"><a class="btn btn-primary" href={cvPdf[lang]} download>{p.cvPage.pdf}</a></p>
+      <p class="cv-pdf"><a class="btn btn-primary" href={cvPdf[lang]} download>{cv.pdf}</a></p>
     </header>
 
     <section class="cv-sec">
-      <h2>{p.sections.experience}</h2>
+      <h2>{cv.experience}</h2>
       <ol class="cv-rows" role="list">
         {jobs.map((e) => (
-          <li><span class="cv-when">{e.when ?? <Fill lang={lang} />}</span><span><strong>{e.what}</strong>, {e.where}</span></li>
+          <li><strong>{e.what}</strong>, {e.where} <span class="cv-when">· {e.when ? range(e.when) : <Fill lang={lang} />}</span></li>
         ))}
       </ol>
     </section>
 
     <section class="cv-sec">
-      <h2>{p.cvPage.education}</h2>
+      <h2>{cv.education}</h2>
       <ol class="cv-rows" role="list">
         {edu.map((e) => (
-          <li><span class="cv-when">{e.when}</span><span><strong>{e.what}</strong>, {e.where}</span></li>
+          <li><strong>{e.what}</strong>, {e.where} <span class="cv-when">· {range(e.when)}</span></li>
         ))}
       </ol>
     </section>
 
     <section class="cv-sec">
-      <h2>{p.sections.work}</h2>
+      <h2>{cv.projects}</h2>
       <ul class="cv-rows" role="list">
-        {lead.map((l) => <li><span class="cv-when">{l.year}</span><span><strong>{l.name}</strong>: {l[lang].line}</span></li>)}
-        {index.map((it) => <li><span class="cv-when">{it.year}</span><span><strong>{it.name}</strong>: {it[lang]}</span></li>)}
+        {lead.map((l) => <li><strong>{l.name}</strong> <span class="cv-when">({l.year})</span>: {l[lang].line}</li>)}
+        {index.map((it) => <li><strong>{it.name}</strong> <span class="cv-when">({it.year})</span>: {it[lang]}</li>)}
       </ul>
     </section>
 
     <section class="cv-sec">
-      <h2>{p.sections.skills}</h2>
-      <dl class="cv-skills">
-        {p.skills.map((g) => <div><dt>{g.group}</dt><dd>{g.items.join(', ')}</dd></div>)}
-      </dl>
+      <h2>{cv.skills}</h2>
+      <ul class="cv-skills" role="list">
+        {p.skills.map((g) => <li><strong>{g.group}:</strong> {g.items.join(', ')}</li>)}
+      </ul>
     </section>
 
     <section class="cv-sec">
-      <h2>{lang === 'de' ? 'Sprachen' : 'Languages'}</h2>
+      <h2>{cv.languages}</h2>
       <p>{languages}</p>
     </section>
 
     {(hours || permit) && (
       <section class="cv-sec">
-        <h2>{lang === 'de' ? 'Verfügbarkeit' : 'Availability'}</h2>
+        <h2>{cv.availability}</h2>
         <p>{[hours, permit].filter(Boolean).join('. ')}.</p>
       </section>
     )}
