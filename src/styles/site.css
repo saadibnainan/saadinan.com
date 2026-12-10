@@ -40,7 +40,10 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 
 /* ---------- Mark ---------- */
 .mark { flex-shrink: 0; }
-.nav-home .mark { width: 2.25rem; height: 2.25rem; }
+/* The nav is sized in px like secondpostcode.com's, not in rem: the root font grows with wide screens
+   (base.css), which made the bar ~100px tall with a 33px wordmark on a 2560px display. */
+:root { --nav-h: 84px; --nav-text: clamp(17px, calc(16px + 0.25vw), 19px); }
+.nav-home .mark { width: clamp(36px, 3vw, 44px); height: auto; aspect-ratio: 1; }
 .mark-tile { fill: var(--brand-paper); stroke: var(--color-rule); stroke-width: 2; }
 .mark-trace { stroke: var(--brand-ink); }
 .mark-pad { fill: var(--brand-brick); }
@@ -48,11 +51,11 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 /* ---------- Nav ---------- */
 .nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 88%, transparent); backdrop-filter: blur(12px); border-bottom: var(--rule-hair) solid transparent; transition: border-color var(--dur-short) var(--ease-out); }
 .nav[data-scrolled] { border-bottom-color: var(--color-rule); }
-.nav-row { display: flex; align-items: center; gap: var(--space-xl); min-height: 4.5rem; }
-.nav-home { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; color: var(--color-ink); }
-.nav-word { font-family: var(--font-display); font-weight: 700; font-size: var(--text-xl); letter-spacing: -0.03em; }
-.nav-links { display: flex; align-items: center; gap: var(--space-lg); margin-left: auto; }
-.nav-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; padding-inline: var(--space-2xs); text-decoration: none; color: var(--color-ink-2); font-size: var(--text-md); }
+.nav-row { display: flex; align-items: center; gap: 16px; min-height: var(--nav-h); }
+.nav-home { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--color-ink); }
+.nav-word { font-family: var(--font-display); font-weight: 700; font-size: var(--nav-text); line-height: 1; letter-spacing: -0.02em; }
+.nav-links { display: flex; align-items: center; gap: clamp(8px, 2vw, 28px); margin-left: auto; }
+.nav-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 4px; text-decoration: none; color: var(--color-ink-2); font-size: var(--nav-text); }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-signal); text-underline-offset: 0.3em; }
 .theme-toggle { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: var(--radius-card); background: transparent; color: var(--color-ink-2); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
 /* Same colour as the nav links; the hover box only where a pointer hovers, so it never sticks after a tap on a phone */
@@ -61,31 +64,32 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .tt-disc { fill: none; stroke: currentColor; stroke-width: 1.75; }
 .tt-half { fill: currentColor; transform-origin: 12px 12px; transition: transform var(--dur-long) var(--ease-in-out); }
 [data-theme="light"] .tt-half { transform: rotate(180deg); }
-.nav-cta { min-height: 2.75rem; }
-@media (max-width: 40rem) { .nav-cta { display: none; } .nav-row { gap: var(--space-sm); } .nav-links { gap: var(--space-2xs); } }
+.nav .theme-toggle { width: 44px; height: 44px; }
+.nav .theme-toggle svg { width: 20px; height: 20px; }
+.nav-cta { min-height: 44px; padding: 0 1.1em; font-size: clamp(15px, calc(14.4px + 0.1vw), 16px); }
+@media (max-width: 40rem) { .nav-cta { display: none; } .nav-row { gap: 8px; } .nav-links { gap: 2px; } }
 /* German labels are longer (Projekte, Lebenslauf): on phones the mark alone carries the name so the bar stays one line */
 @media (max-width: 26rem) { :lang(de) .nav-word { display: none; } }
-@media (max-width: 22rem) { .nav-word, .nav-links .nav-work { display: none; } .nav-links a, .theme-toggle { min-width: 40px; } .theme-toggle { width: 40px; } }
+@media (max-width: 22rem) { .nav-word, .nav-links .nav-work { display: none; } .nav-links a, .nav .theme-toggle { min-width: 40px; } .nav .theme-toggle { width: 40px; } }
 
 /* Capsule: past the top (motion/ui.ts sets data-capsule) the bar lifts into a floating pill, like
    secondpostcode.com. The header keeps its height, so nothing below jumps; only the pill takes clicks. */
-.nav[data-capsule] { box-sizing: border-box; height: 4.5rem; padding-top: max(0.5rem, env(safe-area-inset-top, 0px)); background: transparent; backdrop-filter: none; border-bottom-color: transparent; pointer-events: none; }
+.nav[data-capsule] { box-sizing: border-box; height: var(--nav-h); padding-top: max(0.5rem, env(safe-area-inset-top, 0px)); background: transparent; backdrop-filter: none; border-bottom-color: transparent; pointer-events: none; }
 .nav[data-capsule] .nav-row {
-  pointer-events: auto; width: max-content; max-width: calc(100vw - 1rem); min-height: 3.5rem;
-  padding: 0.375rem 0.375rem 0.375rem 0.625rem; gap: var(--space-md);
+  pointer-events: auto; width: max-content; max-width: calc(100vw - 16px); min-height: 56px;
+  padding: 6px 6px 6px 10px; gap: 12px;
   flex-wrap: nowrap; border-radius: 999px;
   background: color-mix(in oklab, var(--color-paper) 82%, transparent);
   -webkit-backdrop-filter: saturate(1.4) blur(16px); backdrop-filter: saturate(1.4) blur(16px);
   box-shadow: 0 10px 30px rgb(0 0 0 / 0.22), inset 0 0 0 1px var(--color-rule);
   animation: cap-in 620ms cubic-bezier(0.34, 1.45, 0.55, 1) both;
 }
-.nav[data-capsule] .nav-links { gap: var(--space-xs); }
+.nav[data-capsule] .nav-links { gap: 4px; }
 .nav[data-capsule] .nav-cta, .nav[data-capsule] .theme-toggle { border-radius: 999px; }
-.nav[data-capsule] .nav-word { font-size: var(--text-lg); }
 .nav[data-settled]:not([data-capsule]) .nav-row { animation: bar-in var(--dur-short) var(--ease-out) both; }
 @keyframes cap-in { from { opacity: 0; transform: translateY(-14px) scale(0.92); } }
 @keyframes bar-in { from { opacity: 0; } }
-@media (max-width: 40rem) { .nav[data-capsule] .nav-row { gap: var(--space-2xs); } .nav[data-capsule] .nav-links { gap: 0; } }
+@media (max-width: 40rem) { .nav[data-capsule] .nav-row { gap: 4px; } .nav[data-capsule] .nav-links { gap: 0; } }
 @media (prefers-reduced-transparency: reduce) { .nav[data-capsule] .nav-row { background: var(--color-paper); backdrop-filter: none; } }
 
 /* ---------- Sections ---------- */
@@ -98,7 +102,7 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 /* Contour map behind the hero (motion/topo.ts); fades out toward the hero's foot so it never ends on a hard edge. */
 .hero > .topo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
 .hero > .container { position: relative; z-index: 1; }
-.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; min-height: min(calc(100svh - 4.5rem), 62.5rem); }
+.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; min-height: min(calc(100svh - var(--nav-h)), 62.5rem); }
 .hero-text { grid-column: 1 / span 7; align-self: center; padding-block: var(--space-2xl); position: relative; z-index: var(--z-raised); }
 .hero-head { font-size: var(--text-display); line-height: 1; max-width: 12ch; }
 .hero-head:lang(de) { font-size: calc(var(--text-display) * 0.85); max-width: 14ch; }
@@ -157,7 +161,7 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 /* ---------- Work ---------- */
 .work-leads { display: grid; gap: var(--section-gap-s); margin-top: var(--space-2xl); }
 .lead { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-lg); align-items: start; }
-.lead-media { grid-column: 1 / span 8; position: sticky; top: calc(4.5rem + var(--space-lg)); }
+.lead-media { grid-column: 1 / span 8; position: sticky; top: calc(var(--nav-h) + var(--space-lg)); }
 .lead-text { grid-column: 9 / -1; padding-top: var(--space-xs); }
 .lead-flip .lead-media { grid-column: 5 / -1; grid-row: 1; }
 .lead-flip .lead-text { grid-column: 1 / span 4; grid-row: 1; }
@@ -201,7 +205,7 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .more-line { grid-column: 1; color: var(--color-ink-2); max-width: 52ch; }
 .more-year { grid-column: 2; grid-row: 1; color: var(--color-muted); font-variant-numeric: tabular-nums; }
 .more-links { grid-column: 1 / -1; list-style: none; margin: var(--space-2xs) 0 0; padding: 0; display: flex; gap: var(--space-lg); font-size: var(--text-sm); }
-.more-pane { grid-column: 9 / -1; position: sticky; top: calc(4.5rem + var(--space-xl)); }
+.more-pane { grid-column: 9 / -1; position: sticky; top: calc(var(--nav-h) + var(--space-xl)); }
 .more-stage { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-lg); overflow: hidden; background: var(--color-paper-2); }
 .more-plate { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity var(--dur-short) var(--ease-out), visibility 0s linear var(--dur-short); }
 .more-plate[data-active] { opacity: 1; visibility: visible; transition-delay: 0s; }
@@ -211,7 +215,7 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 
 /* ---------- Experience: whitespace, the dates set as figures ---------- */
 .exp-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
-.exp-grid > .section-head { grid-column: 1 / span 4; position: sticky; top: calc(4.5rem + var(--space-xl)); align-self: start; }
+.exp-grid > .section-head { grid-column: 1 / span 4; position: sticky; top: calc(var(--nav-h) + var(--space-xl)); align-self: start; }
 .exp-list { grid-column: 5 / -1; list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xl); }
 .exp-row { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); column-gap: var(--gap-columns); }
 .exp-when { color: var(--color-muted); font-variant-numeric: tabular-nums; padding-top: 0.2em; }
