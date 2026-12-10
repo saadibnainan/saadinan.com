@@ -25,3 +25,6 @@ reports/
 # never commit CVs or personal documents
 *.pdf
 !public/cv/.gitkeep
+
+# hallmark render output
+.hallmark/shots/

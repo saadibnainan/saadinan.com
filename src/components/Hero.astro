@@ -1,0 +1,32 @@
+---
+import { Picture } from 'astro:assets';
+import avatar from '../../assets/avatar/avatar-flat-cutout.png';
+import { profiles, cvPath, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profiles[lang];
+---
+<section class="hero" aria-labelledby="hero-head">
+  <div class="hero__field">
+    <div class="container hero__stage">
+      <h1 id="hero-head" class="poster">{p.hero.head}</h1>
+      <figure class="avatar" data-slot="avatar">
+        <Picture
+          src={avatar}
+          alt={p.hero.avatarAlt}
+          formats={['avif', 'webp']}
+          widths={[320, 480, 640, 960]}
+          sizes="(min-width: 60rem) 36vw, 80vw"
+          priority
+        />
+      </figure>
+    </div>
+  </div>
+  <div class="container hero__foot">
+    <p class="lead">{p.hero.sentence}</p>
+    <div class="actions">
+      <a class="btn" href={`mailto:${p.email}`}>{p.hero.primary}</a>
+      <a class="link" href={cvPath(lang)}>{p.hero.secondary}</a>
+    </div>
+  </div>
+</section>

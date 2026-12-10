@@ -1,0 +1,44 @@
+---
+import '@fontsource/radio-canada-big/latin-400.css';
+import '@fontsource/radio-canada-big/latin-700.css';
+import '@fontsource/radio-canada/latin-400.css';
+import '@fontsource/radio-canada/latin-500.css';
+import '../styles/site.css';
+import { getImage } from 'astro:assets';
+import avatar from '../../assets/avatar/avatar-flat-cutout.png';
+import { profiles, homePath, type Lang } from '../lib/content';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profiles[lang];
+const site = Astro.site!;
+const canonical = new URL(homePath(lang), site).href;
+const og = await getImage({ src: avatar, width: 1200, height: 1200, format: 'png' });
+const ogUrl = new URL(og.src, site).href;
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{p.meta.title}</title>
+    <meta name="description" content={p.meta.description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={new URL('/', site).href} />
+    <link rel="alternate" hreflang="de" href={new URL('/de/', site).href} />
+    <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    <meta name="theme-color" content="#1f40be" />
+    <meta name="color-scheme" content="light" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={p.meta.title} />
+    <meta property="og:description" content={p.meta.description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'de_DE'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <style is:global>html, body { overflow-x: clip; }</style>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>
