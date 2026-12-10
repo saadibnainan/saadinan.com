@@ -1,0 +1,27 @@
+# dependencies and builds
+node_modules/
+dist/
+build/
+.astro/
+.react-router/
+.wrangler/
+.vite/
+
+# tests and reports
+test-results/
+playwright-report/
+.lighthouseci/
+reports/
+
+# local secrets and editor files
+.env
+.env.*
+.dev.vars
+*.local
+.DS_Store
+.vscode/
+.idea/
+
+# never commit CVs or personal documents
+*.pdf
+!public/cv/.gitkeep
