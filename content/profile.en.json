@@ -1,0 +1,54 @@
+{
+  "lang": "en",
+  "name": "Mohammad Saad Ibna Inan",
+  "shortName": "Saad Inan",
+  "email": "hi@saadinan.com",
+  "meta": {
+    "title": "Saad Inan: Infotronics student who ships software",
+    "description": "Infotronic Systems Engineering student at Rhine-Waal University in Kamp-Lintfort. Open to Werkstudent, internship and Bachelor thesis roles."
+  },
+  "nav": { "work": "Work", "cv": "CV", "email": "Email me", "switchLang": "Deutsch", "switchLangShort": "DE" },
+  "hero": {
+    "head": "Infotronics student who ships software",
+    "sentence": "I'm Saad Inan, open to Werkstudent, internship and thesis roles.",
+    "primary": "Email me",
+    "secondary": "CV (PDF)",
+    "avatarAlt": "Illustrated portrait of Saad Inan in a black cap, sunglasses and a black hoodie."
+  },
+  "openTo": {
+    "head": "Open to",
+    "rows": [
+      { "label": "Roles", "value": "Werkstudent, internship (Praktikum), Bachelor thesis" },
+      { "label": "Based in", "value": "Kamp-Lintfort, NRW" },
+      { "label": "Languages", "value": "English is my working language. My German is A2, and I am learning." },
+      { "label": "Start", "value": null },
+      { "label": "Where", "value": null }
+    ]
+  },
+  "experience": [
+    { "what": "Elected member, student council (FSR)", "where": "Rhine-Waal University", "when": "Nov 2025 to now" },
+    { "what": "Business Development Executive", "where": "Inument Solutions, Singapore (remote)", "when": "Sep 2023 to now" },
+    { "what": "Co-founder", "where": "VintCode", "when": null },
+    { "what": "Founder", "where": "Second Postcode: students helping students apply abroad, not an agency", "when": null },
+    { "what": "B.Sc. Infotronic Systems Engineering", "where": "Rhine-Waal University, Kamp-Lintfort", "when": "Expected 2028" },
+    { "what": "Certificate: Optimizing Processes with AI", "where": "Computacenter", "when": "2025" }
+  ],
+  "skills": [
+    { "group": "Languages", "items": ["Python", "TypeScript", "JavaScript", "Java", "C for microcontrollers"] },
+    { "group": "Building", "items": ["React", "Next.js", "Node.js", "PySide6", "Playwright"] },
+    { "group": "Data and signals", "items": ["pandas", "Polars", "Plotly", "Statistics", "Signals and systems", "Sampling and FFT", "Octave"] },
+    { "group": "Systems", "items": ["Linux", "Git", "AWS", "RTOS", "Secure boot", "Side-channel analysis", "Raspberry Pi"] }
+  ],
+  "close": {
+    "head": "Write to me",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "cvEn": "CV in English (PDF)",
+    "cvDe": "Lebenslauf auf Deutsch (PDF)"
+  },
+  "links": {
+    "github": "https://github.com/saadibnainan",
+    "linkedin": "https://www.linkedin.com/in/saadibnainan"
+  },
+  "footer": { "line": "Saad Inan, Kamp-Lintfort.", "impressum": "Legal notice", "privacy": "Privacy" }
+}

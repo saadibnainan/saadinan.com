@@ -1,0 +1,15 @@
+{
+  "lead": [
+    { "slug": "plotaviz", "name": "PlotaViz", "year": "2026", "links": { "pypi": "https://pypi.org/project/plotaviz", "source": "https://github.com/saadibnainan/plotaviz" }, "install": "pip install plotaviz" },
+    { "slug": "lecturex", "name": "LectureX", "year": "2026", "links": { "live": "https://lecturex.app" } }
+  ],
+  "index": [
+    { "name": "CourseCrate", "year": "2026", "en": "Download a whole Moodle course in one click, sorted by section. Firefox and Chrome.", "de": "Einen ganzen Moodle-Kurs mit einem Klick herunterladen, nach Abschnitten sortiert. Firefox und Chrome.", "links": { "live": "https://addons.mozilla.org/en-US/firefox/addon/coursecrate/", "source": "https://github.com/saadibnainan/CourseCrate" } },
+    { "name": "KochiDesk", "year": "2026", "en": "A spare Android phone as a desk panel: clock, system meters, trackpad. My fork of PhoneBox by ersinkoc.", "de": "Ein altes Android-Handy als Schreibtisch-Panel: Uhr, Systemanzeigen, Trackpad. Mein Fork von PhoneBox von ersinkoc.", "links": { "source": "https://github.com/saadibnainan/KochiDesk" } },
+    { "name": "UniCard", "year": "2026", "en": "University cards for HSRW students in one place.", "de": "Die Karten der Hochschule Rhein-Waal an einem Ort.", "links": { "live": "https://hsrwunicard.vercel.app", "source": "https://github.com/saadibnainan/hsrwUniCard" } },
+    { "name": "find-repo", "year": "2026", "en": "Browse any GitHub user's repositories, with a server-side proxy that keeps the token off the client.", "de": "Die Repositories beliebiger GitHub-Nutzer durchsuchen, mit einem Server-Proxy, der das Token vom Client fernhält.", "links": { "source": "https://github.com/saadibnainan/find-repo" } },
+    { "name": "scraperX", "year": "2026", "en": "A web scraper for Linux that runs JavaScript and retries what fails.", "de": "Ein Web-Scraper für Linux, der JavaScript ausführt und Fehlschläge wiederholt.", "links": { "source": "https://github.com/saadibnainan/scraperX" } },
+    { "name": "jsonbrut", "year": "2026", "en": "A JSON viewer and editor with no dependencies.", "de": "Ein JSON-Viewer und -Editor ohne Abhängigkeiten.", "links": { "live": "https://saadibnainan.github.io/jsonbrut/", "source": "https://github.com/saadibnainan/jsonbrut" } },
+    { "name": "AWS account setup", "year": "2025", "en": "IAM users, a cost budget and billing alarms, written up step by step.", "de": "IAM-Nutzer, ein Kostenbudget und Abrechnungsalarme, Schritt für Schritt dokumentiert.", "links": { "source": "https://github.com/saadibnainan/aws-iam-user-setup" } }
+  ]
+}
