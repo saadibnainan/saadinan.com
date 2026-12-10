@@ -4,9 +4,9 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = profiles[lang];
 ---
-<section class="section container" aria-labelledby="open-head">
+<section class="section container open" aria-labelledby="open-head">
   <h2 id="open-head" class="section__head">{p.openTo.head}</h2>
-  <dl class="rows">
+  <dl class="rows open__rows">
     {p.openTo.rows.map((r) => (
       <div class="rows__row">
         <dt>{r.label}</dt>
@@ -14,4 +14,8 @@ const p = profiles[lang];
       </div>
     ))}
   </dl>
+  <div class="open__figure" data-figure data-label={lang === 'en' ? 'Line drawing of chips on a breadboard; the chip under the pointer pulls out of its holes.' : 'Strichzeichnung von Chips auf einem Steckbrett; der Chip unter dem Zeiger zieht sich aus seinen Löchern.'} hidden></div>
 </section>
+<script>
+  import '../figures/host.ts';
+</script>

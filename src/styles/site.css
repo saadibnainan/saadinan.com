@@ -4,6 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: P, "student who ships" is a claim; the case studies below the hero carry the proof, so the hero stays short and points at them */
 /* Hallmark · waive 23 · the ultramarine on screen is --color-field, the Ledge hero's field · Grid floods its hero field in ultramarine; the accent token only shares that value and marks nothing here */
 /* Hallmark · waive 44c · avatar and head both stand on the field's base line · in the Ledge hero the avatar stands on the ultramarine ledge and the head rests at its base, so their feet align, not their centres */
+/* Hallmark · waive 80 · the breadboard is a Hairline line figure the user asked for by name (21st + Hairline brief, 2026-12-10) · it is an object that answers the pointer, drawn in the ink token on paper, and the section reads fully without it */
 @import url("../../styles/tokens.css");
 @import url("../../styles/base.css");
 
@@ -162,6 +163,21 @@ h1, h2, h3 { hyphens: manual; }
 .split__text .points--stack { margin-block: var(--space-sm); }
 .split__shot { grid-column: 6 / span 7; }
 
+/* Open to: rows on the left, the breadboard figure on the right */
+.open { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: start; }
+.open .section__head { grid-column: 1 / -1; }
+.open__rows { grid-column: 1 / span 7; }
+.open__figure {
+  grid-column: 8 / span 5; align-self: center; width: 100%; margin-top: calc(-1 * var(--space-xl));
+  --hairline-plate: var(--color-paper);
+  --hairline-hi: var(--color-ink);
+  --hairline-edge: color-mix(in oklch, var(--color-ink) 62%, var(--color-paper));
+  --hairline-mid: color-mix(in oklch, var(--color-ink) 40%, var(--color-paper));
+  --hairline-lo: color-mix(in oklch, var(--color-ink) 20%, var(--color-paper));
+  --hairline-stroke: 1;
+}
+.open__figure[hidden] { display: none; }
+
 /* Index: bare ruled rows; the row you point at stays ink, the rest step back */
 .index { margin: 0; padding: 0; list-style: none; }
 .index__row {
@@ -206,7 +222,9 @@ h1, h2, h3 { hyphens: manual; }
 .footer__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); margin: 0; padding: 0; list-style: none; }
 
 @media (max-width: 60rem) {
-  .showcase__top, .split { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+  .showcase__top, .split, .open { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-md); }
+  .open__rows, .open__figure { grid-column: 1; }
+  .open__figure { margin-top: var(--space-lg); max-width: 32rem; justify-self: center; }
   .showcase__top .project__name, .showcase__top .project__line, .split__text, .split__shot { grid-column: 1; }
   .split__shot { margin-top: var(--space-xl); }
   .points { grid-template-columns: minmax(0, 1fr); }
@@ -232,7 +250,7 @@ h1, h2, h3 { hyphens: manual; }
 
 /* ---------- Print ---------- */
 @media print {
-  .nav-wrap, .skip, .avatar, .shot, [data-copy] { display: none; }
+  .nav-wrap, .skip, .avatar, .shot, [data-copy], .open__figure { display: none; }
   .close { background: none; color: var(--color-ink); }
   .hero__field { background: none; color: var(--color-ink); padding-top: 0; }
   .poster { color: var(--color-ink); font-size: 2.5rem; }
