@@ -3,12 +3,15 @@
 :root {
   --space-3xs: 0.125rem; --space-2xs: 0.25rem; --space-xs: 0.5rem; --space-sm: 0.75rem; --space-md: 1rem; --space-lg: 1.5rem; --space-xl: 2.5rem; --space-2xl: 4rem; --space-3xl: 6rem; --space-4xl: 9rem;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
-  --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem);
-  --text-display: clamp(3rem, 7vw + 0.5rem, 7rem);
-  --text-section: clamp(2.25rem, 3vw + 1rem, 4rem);
-  --text-title: clamp(1.375rem, 0.9vw + 0.95rem, 1.875rem);
-  --text-lead: clamp(1.125rem, 0.35vw + 1rem, 1.375rem);
-  --text-email: clamp(2rem, 6vw + 0.25rem, 6rem);
+  /* Type scale, reviewed 2026-12-10 against Apple's HIG (typography.md): body 16-17 px, one display size per page,
+     each level clearly below the one above, and every display size small enough that the longest word fits a 240 px screen. */
+  --text-display-s: clamp(1.75rem, 2vw + 1.25rem, 3rem);
+  --text-display: clamp(1.75rem, 4vw + 1.25rem, 5.25rem);
+  --text-section: clamp(2rem, 1.5vw + 1.25rem, 3rem);
+  --text-project: clamp(1.625rem, 1vw + 1.25rem, 2.5rem);
+  --text-title: clamp(1.25rem, 0.5vw + 1rem, 1.5rem);
+  --text-lead: clamp(1.0625rem, 0.3vw + 1rem, 1.25rem);
+  --text-email: clamp(1.25rem, 3.5vw + 0.75rem, 4.5rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms;
   --container: 90rem; --gutter: 4rem; --gap-columns: 2rem; --section-gap-s: 7.5rem; --section-gap: 10rem; --section-gap-l: 12.5rem;
