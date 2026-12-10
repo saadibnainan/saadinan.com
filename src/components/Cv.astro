@@ -22,7 +22,12 @@ const s = p.sections;
 
     <h2 class="cv__head">{s.experience}</h2>
     <dl class="rows">
-      {p.experience.map((x) => (<div class="rows__row"><dt>{x.when ?? ''}</dt><dd><strong>{x.what}</strong><br />{x.where}</dd></div>))}
+      {p.experience.filter((x) => !('kind' in x)).map((x) => (<div class="rows__row"><dt>{x.when ?? ''}</dt><dd><strong>{x.what}</strong><br />{x.where}</dd></div>))}
+    </dl>
+
+    <h2 class="cv__head">{p.cvPage.education}</h2>
+    <dl class="rows">
+      {p.experience.filter((x) => 'kind' in x).map((x) => (<div class="rows__row"><dt>{x.when ?? ''}</dt><dd><strong>{x.what}</strong><br />{x.where}</dd></div>))}
     </dl>
 
     <h2 class="cv__head">{s.work}</h2>

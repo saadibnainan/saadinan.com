@@ -1,4 +1,4 @@
-/* Hairline kernel, from @lucasmarkes/hairline (MIT, (c) 2026 Lucas Marques; full text in LICENSE-hairline), unchanged; the export line at the end is the only addition. */
+/*! Hairline kernel, from @lucasmarkes/hairline (MIT, (c) 2026 Lucas Marques; full text in LICENSE-hairline), unchanged; the export line at the end is the only addition. */
 /* hairline kernel sha256:346b48bdef2cdfafd5343eba01494255cf75f9c078e6fcd1aafc62bab62980a1 */
 /*
  * HL: everything a figure may call. Read this index; the code under it is the

@@ -28,6 +28,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2",
+    "playwright": "^1.65.2",
     "wrangler": "^4.172.1"
   },
   "allowScripts": {

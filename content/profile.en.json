@@ -70,12 +70,14 @@
     {
       "what": "B.Sc. Infotronic Systems Engineering",
       "where": "Rhine-Waal University, Kamp-Lintfort",
-      "when": "Expected 2028"
+      "when": "Expected 2028",
+      "kind": "education"
     },
     {
       "what": "Certificate: Optimizing Processes with AI",
       "where": "Computacenter",
-      "when": "2025"
+      "when": "2025",
+      "kind": "education"
     }
   ],
   "skills": [

@@ -16,7 +16,8 @@ export default defineConfig({
   },
 
   image: { responsiveStyles: false },
-  // Keep every script an external file, so the strict CSP needs no inline hashes.
-  vite: { build: { assetsInlineLimit: 0 } },
+  // assetsInlineLimit 0: every script stays an external file, so the strict CSP needs no inline hashes.
+  // comments.legal: keep /*! */ licence notices (the Hairline kernel's MIT line) in the minified bundle.
+  vite: { build: { assetsInlineLimit: 0, rolldownOptions: { output: { comments: { legal: true } } } } },
   integrations: [sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } }, filter: (page) => !page.includes('/404') })],
 });
