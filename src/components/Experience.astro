@@ -1,0 +1,24 @@
+---
+import Fill from './Fill.astro';
+import { profile, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profile(lang);
+const head = p.sections.experience;
+---
+<section class="section exp" id="experience" aria-labelledby="exp-head">
+  <div class="container exp-grid">
+    <h2 id="exp-head" class="section-head" data-pad="experience">{head}</h2>
+    <ol class="exp-list" role="list">
+      {p.experience.map((e, i) => (
+        <li class="exp-row" data-reveal style={`--i: ${i}`}>
+          <p class="exp-when">{e.when ?? <Fill lang={lang} what="date" />}</p>
+          <div class="exp-what">
+            <h3 class="exp-role">{e.what}</h3>
+            <p class="exp-where">{e.where}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

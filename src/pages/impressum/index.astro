@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Impressum from '../../components/Impressum.astro';
+import { profile } from '../../lib/content';
+const p = profile('en');
+---
+<Base lang="en" title={`${p.legal.impTitle} · Inan`} description={p.meta.description} twin="/de/impressum/">
+  <Impressum lang="en" />
+</Base>

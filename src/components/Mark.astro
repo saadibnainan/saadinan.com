@@ -1,0 +1,12 @@
+---
+// The brand mark: an "n" routed as a PCB trace on a paper tile, brick solder pads.
+// Colours come from tokens so it follows the theme. id="trace-origin" lets the page trace start at its lower pad.
+interface Props { size?: number; origin?: boolean }
+const { size = 32, origin = false } = Astro.props;
+---
+<svg class="mark" width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+  <rect x="1" y="1" width="62" height="62" rx="14" class="mark-tile" />
+  <path d="M16 48V22H32a8 8 0 0 1 8 8V48" fill="none" class="mark-trace" stroke-width="7" stroke-linejoin="round" />
+  <circle cx="48" cy="48" r="4" class="mark-pad" id={origin ? 'trace-origin' : undefined} />
+  <circle cx="16" cy="14" r="4" class="mark-pad" />
+</svg>

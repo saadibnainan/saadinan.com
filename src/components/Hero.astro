@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import avatar from '../../assets/avatar/avatar-3d-cutout.png';
+import { profile, cvPdf, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profile(lang);
+---
+<section class="hero" aria-labelledby="hero-head">
+  <div class="container hero-grid">
+    <div class="hero-text">
+      <h1 id="hero-head" class="hero-head">{p.hero.head}</h1>
+      <p class="hero-sentence">{p.hero.sentence}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href={`mailto:${p.email}`} data-pad="hero">{p.hero.primary}</a>
+        <a class="btn btn-ghost btn-lg" href={cvPdf[lang]} download>{p.hero.secondary}</a>
+      </div>
+    </div>
+    <figure class="hero-figure">
+      <Image src={avatar} alt={p.hero.avatarAlt} widths={[360, 480, 639]} sizes="(min-width: 60rem) 36rem, 80vw" loading="eager" fetchpriority="high" class="hero-avatar" />
+    </figure>
+  </div>
+</section>

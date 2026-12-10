@@ -1,0 +1,27 @@
+# Every page. Fonts, images and scripts are served from this site; the third parties are
+# Cloudflare Web Analytics (cookieless beacon), Turnstile (loaded only once the contact form is used)
+# and the media subdomain on R2 that serves the muted video loops.
+# Until the Impressum has its c/o address (content/legal.json), every path is noindex.
+# check-content fails the build if this line and legal.json disagree; delete the line once the address is in.
+/*
+  X-Robots-Tag: noindex
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://media.saadinan.com; media-src 'self' https://media.saadinan.com; connect-src 'self' https://cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Cross-Origin-Opener-Policy: same-origin
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+/js/*
+  Cache-Control: public, max-age=3600
+
+/thanks/*
+  X-Robots-Tag: noindex
+/de/thanks/*
+  X-Robots-Tag: noindex
+
+https://saadinan-v2.info-saadibnainan.workers.dev/*
+  X-Robots-Tag: noindex

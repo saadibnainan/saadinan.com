@@ -1,0 +1,10 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Cv from '../../../components/Cv.astro';
+import '../../../styles/cv.css';
+import { profile } from '../../../lib/content';
+const p = profile('de');
+---
+<Base lang="de" title={p.cvPage.title} description={p.meta.description} twin="/cv/">
+  <Cv lang="de" />
+</Base>

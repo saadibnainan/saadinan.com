@@ -1,0 +1,18 @@
+---
+import { profile, localPath, type Lang } from '../lib/content';
+interface Props { lang: Lang; twin: string }
+const { lang, twin } = Astro.props;
+const p = profile(lang);
+---
+<footer class="footer">
+  <div class="container footer-row">
+    <p class="footer-line">{p.footer.line}</p>
+    <ul class="footer-links" role="list">
+      <li><a href={p.links.github} rel="me">GitHub</a></li>
+      <li><a href={p.links.linkedin} rel="me">LinkedIn</a></li>
+      <li><a href={localPath(lang, '/impressum/')}>{p.footer.impressum}</a></li>
+      <li><a href={localPath(lang, '/privacy/')}>{p.footer.privacy}</a></li>
+      <li><a href={twin} hreflang={lang === 'en' ? 'de' : 'en'} lang={lang === 'en' ? 'de' : 'en'}>{p.nav.switchLang}</a></li>
+    </ul>
+  </div>
+</footer>

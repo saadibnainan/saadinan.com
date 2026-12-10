@@ -1,0 +1,42 @@
+/* inan brand tokens. Dark-first, light theme below. Palette shared with Second Postcode. */
+:root {
+  /* Brand */
+  --ink: #141312;          /* warm black: background, mark trace */
+  --paper: #F0EEE9;        /* mark tile, main text on dark (16:1) */
+  --brick: #B73821;        /* solder pads, buttons, accents */
+  --brick-bright: #D7442B; /* red on dark: i dot, link underline, hover (4.2:1 on ink, large text/lines only) */
+  --brick-hover: #9E2F1B;
+
+  /* Dark theme (default) */
+  --bg: var(--ink);
+  --surface: #1C1B19;
+  --surface-2: #252321;
+  --border: #33302D;
+  --text: var(--paper);
+  --text-muted: #A39E95;   /* 7.0:1 on ink */
+  --accent: var(--brick);
+  --on-accent: var(--paper); /* paper on brick 5.0:1 */
+  --link-line: var(--brick-bright);
+
+  /* Type */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --tracking-display: -0.04em;
+
+  /* Shape */
+  --radius-sm: 4px;
+  --radius: 8px;     /* buttons and inputs: no pills */
+  --radius-lg: 14px; /* matches the mark tile */
+  --space: 8px;
+}
+[data-theme="light"] {
+  --bg: var(--paper);
+  --surface: #FFFFFF;
+  --surface-2: #E7E4DD;
+  --border: #D9D6CF;
+  --text: var(--ink);
+  --text-muted: #5E5A54;   /* 5.9:1 on paper */
+  --accent: var(--brick);  /* brick on paper 5.0:1, ok for text */
+  --link-line: var(--brick);
+}

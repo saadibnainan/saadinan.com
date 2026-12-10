@@ -1,0 +1,27 @@
+---
+import Mark from './Mark.astro';
+import { profile, copy, localPath, type Lang } from '../lib/content';
+interface Props { lang: Lang; twin: string; home?: boolean }
+const { lang, twin, home = false } = Astro.props;
+const p = profile(lang);
+const c = copy(lang);
+const homePath = localPath(lang, '/');
+const path = Astro.url.pathname;
+---
+<header class="nav">
+  <div class="container nav-row">
+    <a class="nav-home" href={homePath} aria-label={lang === 'de' ? 'Inan, Startseite' : 'Inan, homepage'}>
+      <Mark size={36} origin />
+      <span class="nav-word" aria-hidden="true">inan</span>
+    </a>
+    <nav class="nav-links" aria-label={lang === 'de' ? 'Hauptnavigation' : 'Main'}>
+      <a class="nav-work" href={home ? '#work' : homePath + '#work'}>{p.nav.work}</a>
+      <a href={localPath(lang, '/cv/')} aria-current={path.endsWith('/cv/') ? 'page' : undefined}>{p.nav.cv}</a>
+      <a href={twin} hreflang={lang === 'en' ? 'de' : 'en'} lang={lang === 'en' ? 'de' : 'en'} aria-label={p.nav.switchLang}>{p.nav.switchLangShort}</a>
+      <button type="button" class="theme-toggle" data-theme-toggle data-label-dark={c.theme.toDark} data-label-light={c.theme.toLight} aria-label={c.theme.toLight}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="5" class="tt-disc" /><path d="M12 7a5 5 0 0 1 0 10z" class="tt-half" /></svg>
+      </button>
+    </nav>
+    <a class="btn btn-primary nav-cta" href={`mailto:${p.email}`}>{p.nav.email}</a>
+  </div>
+</header>

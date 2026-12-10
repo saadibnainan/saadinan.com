@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import Home from '../../components/Home.astro';
+import { profile } from '../../lib/content';
+const p = profile('de');
+---
+<Base lang="de" title={p.meta.title} description={p.meta.description} twin="/" home>
+  <Home lang="de" />
+</Base>

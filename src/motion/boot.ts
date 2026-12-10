@@ -1,0 +1,20 @@
+// One entry for every page. Each part checks for its own markup and returns quietly when absent.
+import { themeToggle, navScroll, copyButtons } from './ui';
+import { loops } from './video';
+import { preview } from './preview';
+import { reveal } from './reveal';
+import { trace } from './trace';
+import { contactForm } from './form';
+import { smooth } from './smooth';
+import { magnetic } from './magnetic';
+
+themeToggle();
+navScroll();
+copyButtons();
+reveal();
+loops();
+preview();
+contactForm();
+smooth();
+magnetic();
+trace();

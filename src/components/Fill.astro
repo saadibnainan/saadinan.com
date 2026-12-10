@@ -1,0 +1,7 @@
+---
+// A fact not confirmed yet: shown as a visible gap, never invented (CONTENT.md rule 8).
+import { profile, type Lang } from '../lib/content';
+interface Props { lang: Lang; what?: string }
+const { lang, what } = Astro.props;
+---
+<span class="fill" data-fill={what}>{profile(lang).sections.missing}</span>

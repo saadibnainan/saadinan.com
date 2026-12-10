@@ -1,0 +1,19 @@
+---
+import { profile, copy, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profile(lang);
+const t = copy(lang).privacy;
+---
+<article class="page">
+  <div class="container prose">
+    <h1 class="page-head">{p.legal.privTitle}</h1>
+    {t.parts.map((part) => (
+      <>
+        <h2>{part.head}</h2>
+        {(Array.isArray(part.body) ? part.body : [part.body]).map((para: string) => <p>{para}</p>)}
+      </>
+    ))}
+    {t.binding && <p class="legal-binding">{t.binding} <a href="/de/datenschutz/" hreflang="de" lang="de">{t.bindingLink}</a>.</p>}
+  </div>
+</article>

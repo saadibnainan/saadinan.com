@@ -1,0 +1,9 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Privacy from '../../../components/Privacy.astro';
+import { profile } from '../../../lib/content';
+const p = profile('de');
+---
+<Base lang="de" title={`${p.legal.privTitle} · Inan`} description={p.meta.description} twin="/privacy/">
+  <Privacy lang="de" />
+</Base>

@@ -1,0 +1,85 @@
+---
+import '@fontsource/space-grotesk/500.css';
+import '@fontsource/space-grotesk/700.css';
+import '@fontsource/inter/400.css';
+import '@fontsource/inter/500.css';
+import '@fontsource/jetbrains-mono/400.css';
+import '../styles/site.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import { profile, copy, type Lang } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** This page's path in the other language. */
+  twin: string;
+  noindex?: boolean;
+  /** Set on the home page so the nav's work link is an in-page anchor. */
+  home?: boolean;
+  bare?: boolean;
+}
+const { lang, title, description, twin, noindex = false, home = false, bare = false } = Astro.props;
+const p = profile(lang);
+const c = copy(lang);
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const twinUrl = new URL(twin, Astro.site);
+const otherLang = lang === 'en' ? 'de' : 'en';
+const ogImage = new URL('/og.jpg', Astro.site);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: p.name,
+  alternateName: p.shortName,
+  email: `mailto:${p.email}`,
+  url: 'https://saadinan.com/',
+  image: new URL('/avatar.png', Astro.site).href,
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Hochschule Rhein-Waal' },
+  address: { '@type': 'PostalAddress', addressLocality: 'Kamp-Lintfort', addressRegion: 'NRW', addressCountry: 'DE' },
+  sameAs: [p.links.github, p.links.linkedin],
+};
+---
+<!doctype html>
+<html lang={lang} data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline src="/js/theme.js"></script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang={lang} href={canonical} />}
+    {!noindex && <link rel="alternate" hreflang={otherLang} href={twinUrl} />}
+    {!noindex && <link rel="alternate" hreflang="x-default" href={lang === 'en' ? canonical : twinUrl} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content={lang === 'de' ? 'de_DE' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#141312" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">{c.skip}</a>
+    {!bare && <Nav lang={lang} twin={twin} home={home} />}
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    {!bare && <Footer lang={lang} twin={twin} />}
+    <script>
+      import '../motion/boot';
+    </script>
+    {/* Cloudflare Web Analytics: cookieless page counts (privacy page, "Statistics"). Production builds only. */}
+    {import.meta.env.PROD && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "2cf501720b0942d699d3f22a8f9822fe"}'></script>
+    )}
+  </body>
+</html>

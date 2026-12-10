@@ -1,0 +1,76 @@
+---
+// The CV, built from the same content as the site so the two never disagree. Prints to one A4 page.
+import Fill from './Fill.astro';
+import { profile, lead, index, cvPdf, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profile(lang);
+const jobs = p.experience.filter((e) => !('kind' in e && e.kind === 'education'));
+const edu = p.experience.filter((e) => 'kind' in e && e.kind === 'education');
+const languages = p.openTo.rows.find((r) => r.label === 'Languages' || r.label === 'Sprachen')?.value;
+const roles = p.openTo.rows[0].value;
+const row = (en: string, de: string) => p.openTo.rows.find((r) => r.label === en || r.label === de)?.value;
+const hours = row('Hours', 'Stunden');
+const permit = row('Work permit', 'Arbeitserlaubnis');
+const head = p.hero.head + '.';
+---
+<article class="cv page">
+  <div class="container cv-sheet">
+    <header class="cv-top">
+      <h1 class="cv-name">{p.name}</h1>
+      <p class="cv-lead">{head} {roles}.</p>
+      <ul class="cv-contact" role="list">
+        <li><a href={`mailto:${p.email}`}>{p.email}</a></li>
+        <li><a href={p.links.github}>github.com/saadibnainan</a></li>
+        <li><a href={p.links.linkedin}>linkedin.com/in/saadibnainan</a></li>
+        <li>Kamp-Lintfort, NRW</li>
+      </ul>
+      <p class="cv-pdf"><a class="btn btn-primary" href={cvPdf[lang]} download>{p.cvPage.pdf}</a></p>
+    </header>
+
+    <section class="cv-sec">
+      <h2>{p.sections.experience}</h2>
+      <ol class="cv-rows" role="list">
+        {jobs.map((e) => (
+          <li><span class="cv-when">{e.when ?? <Fill lang={lang} />}</span><span><strong>{e.what}</strong>, {e.where}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cv-sec">
+      <h2>{p.cvPage.education}</h2>
+      <ol class="cv-rows" role="list">
+        {edu.map((e) => (
+          <li><span class="cv-when">{e.when}</span><span><strong>{e.what}</strong>, {e.where}</span></li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="cv-sec">
+      <h2>{p.sections.work}</h2>
+      <ul class="cv-rows" role="list">
+        {lead.map((l) => <li><span class="cv-when">{l.year}</span><span><strong>{l.name}</strong>: {l[lang].line}</span></li>)}
+        {index.map((it) => <li><span class="cv-when">{it.year}</span><span><strong>{it.name}</strong>: {it[lang]}</span></li>)}
+      </ul>
+    </section>
+
+    <section class="cv-sec">
+      <h2>{p.sections.skills}</h2>
+      <dl class="cv-skills">
+        {p.skills.map((g) => <div><dt>{g.group}</dt><dd>{g.items.join(', ')}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="cv-sec">
+      <h2>{lang === 'de' ? 'Sprachen' : 'Languages'}</h2>
+      <p>{languages}</p>
+    </section>
+
+    {(hours || permit) && (
+      <section class="cv-sec">
+        <h2>{lang === 'de' ? 'Verfügbarkeit' : 'Availability'}</h2>
+        <p>{[hours, permit].filter(Boolean).join('. ')}.</p>
+      </section>
+    )}
+  </div>
+</article>

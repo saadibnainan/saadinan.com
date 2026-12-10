@@ -1,0 +1,52 @@
+---
+// The contact form. Posts to the Worker at /api/contact.
+// With JS: validates in place, loads Turnstile on first interaction, submits by fetch.
+// Without JS: a plain POST; the Worker redirects to /thanks/ (or /de/thanks/) with the outcome.
+import { copy, localPath, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const f = copy(lang).form;
+const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
+---
+<form class="form" method="post" action="/api/contact" novalidate data-contact
+  data-sitekey={sitekey}
+  data-msg={JSON.stringify({ ...f.errors, sending: f.sending, sent: f.sent, send: f.send })}>
+  <h3 class="form-head">{f.head}</h3>
+  <p class="form-intro">{f.intro}</p>
+  <input type="hidden" name="lang" value={lang} />
+  <div class="field">
+    <label for="cf-name">{f.name}</label>
+    <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="120" aria-describedby="cf-name-err" />
+    <p class="field-err" id="cf-name-err" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="cf-email">{f.email}</label>
+    <input id="cf-email" name="email" type="email" inputmode="email" autocomplete="email" required maxlength="200" aria-describedby="cf-email-err" />
+    <p class="field-err" id="cf-email-err" aria-live="polite"></p>
+  </div>
+  <div class="field">
+    <label for="cf-role">{f.role}</label>
+    <select id="cf-role" name="role">
+      {f.roles.map((r) => <option value={r}>{r}</option>)}
+    </select>
+  </div>
+  <div class="field">
+    <label for="cf-message">{f.message}</label>
+    <textarea id="cf-message" name="message" rows="6" required maxlength="2000" aria-describedby="cf-message-hint cf-message-err"></textarea>
+    <p class="field-hint" id="cf-message-hint">{f.messageHint}</p>
+    <p class="field-err" id="cf-message-err" aria-live="polite"></p>
+  </div>
+  <div class="hp" aria-hidden="true">
+    <label for="cf-website">Website</label>
+    <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <div class="turnstile" data-turnstile></div>
+  <noscript><p class="form-consent">{f.noscript}</p></noscript>
+  <p class="form-consent">
+    {f.consent.split(f.privacyLink)[0]}<a href={localPath(lang, '/privacy/')}>{f.privacyLink}</a>{f.consent.split(f.privacyLink)[1] ?? ''}
+  </p>
+  <div class="form-foot">
+    <button type="submit" class="btn btn-primary btn-lg" data-submit>{f.send}</button>
+    <p class="form-status" role="status" aria-live="polite" data-status></p>
+  </div>
+</form>

@@ -1,0 +1,269 @@
+{
+  "_note": "Copy added for v2 (contact form, videos, theme switch, full legal texts). Legal text from CONTENT.md §7 and §8, extended for the form. German needs a fluent review before launch.",
+  "en": {
+    "skip": "Skip to content",
+    "theme": {
+      "toDark": "Dark theme",
+      "toLight": "Light theme"
+    },
+    "video": {
+      "play": "Play",
+      "pause": "Pause",
+      "lecturexNote": "Mock-up with example data, not a screenshot.",
+      "kochideskNote": "A fork of PhoneBox by ersinkoc.",
+      "credit": "Video music, when played with sound: \"Happy Beats / Business Moves\" by ende.app, CC BY 4.0. The loops on this site are muted."
+    },
+    "copyInstall": "Copy command",
+    "preview": "Preview",
+    "form": {
+      "head": "Or send a message",
+      "intro": "It lands in the same inbox as the address above.",
+      "name": "Your name",
+      "email": "Your email",
+      "role": "What is it about?",
+      "roles": [
+        "Werkstudent role",
+        "Internship (Praktikum)",
+        "Bachelor thesis",
+        "Something else"
+      ],
+      "message": "Message",
+      "messageHint": "Up to 2000 characters.",
+      "consent": "I use your details only to answer you. More in the privacy notice.",
+      "privacyLink": "privacy notice",
+      "noscript": "The spam check needs JavaScript. Without it, please write to hi@saadinan.com directly.",
+      "send": "Send message",
+      "sending": "Sending",
+      "sent": "Thank you. Your message is on its way, and a confirmation will reach your inbox shortly. I will answer from hi@saadinan.com.",
+      "errors": {
+        "required": "Please fill in this field.",
+        "email": "Please enter an email address like name@example.com.",
+        "tooLong": "Please keep the message under 2000 characters.",
+        "captcha": "The spam check did not finish. Please wait a moment and send again.",
+        "rate": "Too many messages from this connection. Please try again in a minute, or write to hi@saadinan.com.",
+        "server": "The message could not be sent. Please write to hi@saadinan.com instead."
+      }
+    },
+    "thanks": {
+      "title": "Message sent",
+      "okHead": "Message sent",
+      "okLine": "Thank you. I will answer from hi@saadinan.com.",
+      "errHead": "Not sent",
+      "errLine": "Something went wrong. Please write to hi@saadinan.com directly.",
+      "back": "Back to the homepage"
+    },
+    "impressum": {
+      "intro": "Information under § 5 of the German Digital Services Act (DDG).",
+      "binding": "The German version is binding:",
+      "bindingLink": "Impressum",
+      "responsibleHead": "Responsible for this website",
+      "contactHead": "Contact",
+      "contactLine": "Email: hi@saadinan.com",
+      "contentHead": "Responsible for content",
+      "contentLine": "Mohammad Saad Ibna Inan, at the address above (§ 18 (2) MStV).",
+      "formLine": "Contact form: on the homepage",
+      "formLink": "on the homepage"
+    },
+    "privacy": {
+      "parts": [
+        {
+          "head": "Overview",
+          "body": [
+            "This notice explains which personal data is processed when you visit saadinan.com, write to me or use the contact form, why it is processed, and which rights you have. I keep processing to what the site needs: there is no advertising, no tracking across sites and no profile of you."
+          ]
+        },
+        {
+          "head": "Controller",
+          "body": [
+            "Mohammad Saad Ibna Inan, postal address as given in the legal notice. Email: hi@saadinan.com.",
+            "I am a private individual and not required to appoint a data protection officer. For any question about your data, write to the address above."
+          ]
+        },
+        {
+          "head": "Hosting and delivery",
+          "body": [
+            "This website, including its videos and images on media.saadinan.com, is delivered by Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA. When you open a page, Cloudflare necessarily processes technical data of your request: your IP address, the date and time, the address of the page requested, the referring page, and your browser and operating system. Cloudflare uses this data to deliver the page and to protect the site against attacks, and keeps it in logs only briefly.",
+            "Legal basis is Art. 6 (1) (f) GDPR. My legitimate interest is a secure, fast and reliable website. Cloudflare acts as my processor under a data processing agreement. Cloudflare, Inc. is certified under the EU-US Data Privacy Framework, so transfers to the USA rest on the adequacy decision of the European Commission (Art. 45 GDPR)."
+          ]
+        },
+        {
+          "head": "Statistics",
+          "body": [
+            "To see how often pages are visited, the site uses Cloudflare Web Analytics. It records the page visited, the referring page, the browser and device type and the country derived from the IP address. It sets no cookies, stores nothing on your device, does not use fingerprinting and does not create a profile of you or follow you across other websites. Your IP address is not used to identify or track you.",
+            "Legal basis is Art. 6 (1) (f) GDPR. My legitimate interest is knowing, in aggregate, which parts of the site are read, so I can improve it. You can object at any time (see Your rights); blocking static.cloudflareinsights.com in your browser also stops the measurement."
+          ]
+        },
+        {
+          "head": "Contact by email",
+          "body": [
+            "When you write to hi@saadinan.com, Cloudflare Email Routing forwards the message to my mailbox at Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland). Your email address, name and message are processed only to deal with your enquiry.",
+            "Legal basis is Art. 6 (1) (b) GDPR where your message concerns a possible position or collaboration, and Art. 6 (1) (f) GDPR for other enquiries, my legitimate interest being to answer them. I delete the correspondence once it is no longer needed, unless statutory retention periods require otherwise."
+          ]
+        },
+        {
+          "head": "Contact form",
+          "body": [
+            "The form sends your name, email address, the topic you choose and your message. A Cloudflare Worker checks the request and hands it to Resend (Plus Five Five, Inc., USA), which delivers it as an email to my mailbox and sends you one short confirmation to the address you entered. The confirmation does not repeat your message. Nothing from the form is stored on this website.",
+            "Before a message is sent, Cloudflare Turnstile checks that it comes from a person and not a bot. Turnstile is loaded from challenges.cloudflare.com only once you start filling in the form; it evaluates technical signals of your browser and may use storage that is strictly necessary for this check. To prevent abuse, the number of messages per IP address is briefly limited.",
+            "Legal basis is Art. 6 (1) (b) GDPR for enquiries about positions or collaboration, otherwise Art. 6 (1) (f) GDPR; protecting the form against spam and abuse is also a legitimate interest under Art. 6 (1) (f) GDPR. Resend sends from its infrastructure in the EU (Ireland) and is my processor under a data processing agreement. Resend is certified under the EU-US Data Privacy Framework; in addition, the agreement includes the EU standard contractual clauses (Art. 46 (2) (c) GDPR). Messages are deleted as described for email above."
+          ]
+        },
+        {
+          "head": "Cookies and storage on your device",
+          "body": [
+            "The site sets no cookies. If you use the light or dark switch, your choice is saved in your browser's local storage under the key \"theme\", so the site looks the same on your next visit. It never leaves your device, and you can delete it at any time in your browser settings. This storage is strictly necessary for a function you asked for (§ 25 (2) no. 2 TDDDG).",
+            "Fonts, images and scripts are served from this website itself. Links to GitHub, LinkedIn and other sites are plain links: nothing is loaded from them unless you follow one, and from then on the privacy notice of that site applies."
+          ]
+        },
+        {
+          "head": "Your rights",
+          "body": [
+            "You have the right to access your data (Art. 15 GDPR), to have it rectified (Art. 16), erased (Art. 17) or its processing restricted (Art. 18), and to receive it in a portable format (Art. 20). Where processing rests on Art. 6 (1) (f) GDPR, you may object to it at any time on grounds relating to your particular situation (Art. 21). An email to hi@saadinan.com is enough.",
+            "You also have the right to lodge a complaint with a supervisory authority (Art. 77 GDPR). The authority responsible for me is the State Commissioner for Data Protection and Freedom of Information of North Rhine-Westphalia (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf."
+          ]
+        },
+        {
+          "head": "Changes",
+          "body": [
+            "I update this notice when the site or the services it uses change. Last updated: December 2026."
+          ]
+        }
+      ],
+      "binding": "The German version is the binding one:",
+      "bindingLink": "Datenschutzerklärung"
+    }
+  },
+  "de": {
+    "skip": "Zum Inhalt springen",
+    "theme": {
+      "toDark": "Dunkles Design",
+      "toLight": "Helles Design"
+    },
+    "video": {
+      "play": "Abspielen",
+      "pause": "Pausieren",
+      "lecturexNote": "Mock-up mit Beispieldaten, kein Screenshot.",
+      "kochideskNote": "Ein Fork von PhoneBox von ersinkoc.",
+      "credit": "Musik in den Originalvideos: „Happy Beats / Business Moves“ von ende.app, CC BY 4.0. Die Loops auf dieser Website laufen ohne Ton."
+    },
+    "copyInstall": "Befehl kopieren",
+    "preview": "Vorschau",
+    "form": {
+      "head": "Oder eine Nachricht senden",
+      "intro": "Sie landet im selben Postfach wie die Adresse oben.",
+      "name": "Ihr Name",
+      "email": "Ihre E-Mail",
+      "role": "Worum geht es?",
+      "roles": [
+        "Werkstudentenstelle",
+        "Praktikum",
+        "Bachelorarbeit",
+        "Etwas anderes"
+      ],
+      "message": "Nachricht",
+      "messageHint": "Bis zu 2000 Zeichen.",
+      "consent": "Ich nutze Ihre Angaben nur, um Ihnen zu antworten. Mehr in der Datenschutzerklärung.",
+      "privacyLink": "Datenschutzerklärung",
+      "noscript": "Die Spam-Prüfung braucht JavaScript. Ohne JavaScript schreiben Sie bitte direkt an hi@saadinan.com.",
+      "send": "Nachricht senden",
+      "sending": "Wird gesendet …",
+      "sent": "Danke. Ihre Nachricht ist unterwegs, und Sie erhalten gleich eine Bestätigung per E-Mail. Ich antworte von hi@saadinan.com.",
+      "errors": {
+        "required": "Bitte füllen Sie dieses Feld aus.",
+        "email": "Bitte geben Sie eine E-Mail-Adresse wie name@example.com ein.",
+        "tooLong": "Bitte bleiben Sie unter 2000 Zeichen.",
+        "captcha": "Die Spam-Prüfung ist noch nicht abgeschlossen. Bitte warten Sie einen Moment und senden Sie die Nachricht erneut.",
+        "rate": "Zu viele Nachrichten von dieser Verbindung. Bitte versuchen Sie es in einer Minute erneut oder schreiben Sie an hi@saadinan.com.",
+        "server": "Die Nachricht konnte nicht gesendet werden. Bitte schreiben Sie direkt an hi@saadinan.com."
+      }
+    },
+    "thanks": {
+      "title": "Nachricht gesendet",
+      "okHead": "Nachricht gesendet",
+      "okLine": "Danke. Ich antworte von hi@saadinan.com.",
+      "errHead": "Nicht gesendet",
+      "errLine": "Etwas ist schiefgegangen. Bitte schreiben Sie direkt an hi@saadinan.com.",
+      "back": "Zur Startseite"
+    },
+    "impressum": {
+      "intro": "Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).",
+      "binding": "",
+      "bindingLink": "",
+      "responsibleHead": "Verantwortlich für diese Website",
+      "contactHead": "Kontakt",
+      "contactLine": "E-Mail: hi@saadinan.com",
+      "contentHead": "Verantwortlich für den Inhalt",
+      "contentLine": "Mohammad Saad Ibna Inan, Anschrift wie oben (§ 18 Abs. 2 MStV).",
+      "formLine": "Kontaktformular: auf der Startseite",
+      "formLink": "auf der Startseite"
+    },
+    "privacy": {
+      "parts": [
+        {
+          "head": "Überblick",
+          "body": [
+            "Diese Erklärung beschreibt, welche personenbezogenen Daten verarbeitet werden, wenn Sie saadinan.com besuchen, mir schreiben oder das Kontaktformular nutzen, zu welchem Zweck das geschieht und welche Rechte Sie haben. Ich verarbeite nur, was die Website braucht: keine Werbung, kein seitenübergreifendes Tracking und keine Profile."
+          ]
+        },
+        {
+          "head": "Verantwortlicher",
+          "body": [
+            "Mohammad Saad Ibna Inan, Anschrift wie im Impressum angegeben. E-Mail: hi@saadinan.com.",
+            "Ich bin Privatperson und nicht verpflichtet, einen Datenschutzbeauftragten zu benennen. Bei Fragen zu Ihren Daten schreiben Sie mir bitte an die oben genannte Adresse."
+          ]
+        },
+        {
+          "head": "Hosting und Auslieferung",
+          "body": [
+            "Diese Website einschließlich ihrer Videos und Bilder unter media.saadinan.com wird von Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, USA, ausgeliefert. Beim Aufruf einer Seite verarbeitet Cloudflare zwangsläufig technische Daten Ihrer Anfrage: Ihre IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite, die zuvor besuchte Seite sowie Browser und Betriebssystem. Cloudflare nutzt diese Daten, um die Seite auszuliefern und die Website vor Angriffen zu schützen, und speichert sie nur kurzzeitig in Protokollen.",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse ist eine sichere, schnelle und zuverlässige Website. Cloudflare ist auf Grundlage eines Auftragsverarbeitungsvertrags für mich tätig. Cloudflare, Inc. ist unter dem EU-US Data Privacy Framework zertifiziert; Übermittlungen in die USA stützen sich daher auf den Angemessenheitsbeschluss der Europäischen Kommission (Art. 45 DSGVO)."
+          ]
+        },
+        {
+          "head": "Statistik",
+          "body": [
+            "Um zu sehen, wie oft Seiten aufgerufen werden, nutzt die Website Cloudflare Web Analytics. Erfasst werden die aufgerufene Seite, die zuvor besuchte Seite, Browser- und Gerätetyp sowie das aus der IP-Adresse abgeleitete Land. Es werden keine Cookies gesetzt, nichts auf Ihrem Gerät gespeichert, kein Fingerprinting eingesetzt und kein Profil von Ihnen erstellt oder über andere Websites verfolgt. Ihre IP-Adresse wird nicht genutzt, um Sie zu identifizieren oder zu verfolgen.",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Mein berechtigtes Interesse besteht darin, in zusammengefasster Form zu erfahren, welche Teile der Website gelesen werden, um sie zu verbessern. Sie können jederzeit widersprechen (siehe Ihre Rechte); wenn Sie static.cloudflareinsights.com in Ihrem Browser blockieren, findet ebenfalls keine Messung statt."
+          ]
+        },
+        {
+          "head": "Kontakt per E-Mail",
+          "body": [
+            "Wenn Sie an hi@saadinan.com schreiben, leitet Cloudflare Email Routing die Nachricht an mein Postfach bei Google (Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland) weiter. Ihre E-Mail-Adresse, Ihr Name und Ihre Nachricht werden ausschließlich zur Bearbeitung Ihrer Anfrage verarbeitet.",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, wenn Ihre Nachricht eine mögliche Stelle oder Zusammenarbeit betrifft, und Art. 6 Abs. 1 lit. f DSGVO bei sonstigen Anfragen; mein berechtigtes Interesse ist deren Beantwortung. Ich lösche die Korrespondenz, sobald sie nicht mehr benötigt wird, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen."
+          ]
+        },
+        {
+          "head": "Kontaktformular",
+          "body": [
+            "Das Formular übermittelt Ihren Namen, Ihre E-Mail-Adresse, das gewählte Thema und Ihre Nachricht. Ein Cloudflare Worker prüft die Anfrage und übergibt sie an Resend (Plus Five Five, Inc., USA). Resend stellt sie als E-Mail in meinem Postfach zu und sendet Ihnen eine kurze Bestätigung an die angegebene Adresse. Die Bestätigung wiederholt Ihre Nachricht nicht. Auf dieser Website selbst wird nichts aus dem Formular gespeichert.",
+            "Bevor eine Nachricht gesendet wird, prüft Cloudflare Turnstile, ob sie von einem Menschen und nicht von einem Bot stammt. Turnstile wird erst von challenges.cloudflare.com geladen, wenn Sie beginnen, das Formular auszufüllen; es wertet technische Merkmale Ihres Browsers aus und kann dafür unbedingt erforderlichen Speicher nutzen. Um Missbrauch zu verhindern, wird die Zahl der Nachrichten je IP-Adresse kurzzeitig begrenzt.",
+            "Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO bei Anfragen zu Stellen oder Zusammenarbeit, ansonsten Art. 6 Abs. 1 lit. f DSGVO; auch der Schutz des Formulars vor Spam und Missbrauch ist ein berechtigtes Interesse nach Art. 6 Abs. 1 lit. f DSGVO. Resend versendet über seine Infrastruktur in der EU (Irland) und ist auf Grundlage eines Auftragsverarbeitungsvertrags für mich tätig. Resend ist unter dem EU-US Data Privacy Framework zertifiziert; zusätzlich enthält der Vertrag die EU-Standardvertragsklauseln (Art. 46 Abs. 2 lit. c DSGVO). Nachrichten werden gelöscht wie oben für E-Mails beschrieben."
+          ]
+        },
+        {
+          "head": "Cookies und Speicher auf Ihrem Gerät",
+          "body": [
+            "Die Website setzt keine Cookies. Wenn Sie den Hell-/Dunkel-Schalter nutzen, wird Ihre Wahl im lokalen Speicher Ihres Browsers unter dem Schlüssel „theme“ abgelegt, damit die Website beim nächsten Besuch gleich aussieht. Dieser Wert verlässt Ihr Gerät nicht, und Sie können ihn jederzeit in den Browsereinstellungen löschen. Die Speicherung ist für eine von Ihnen gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).",
+            "Schriften, Bilder und Skripte werden von dieser Website selbst ausgeliefert. Links zu GitHub, LinkedIn und anderen Seiten sind einfache Links: Von dort wird erst etwas geladen, wenn Sie einem Link folgen; ab dann gilt die Datenschutzerklärung der jeweiligen Seite."
+          ]
+        },
+        {
+          "head": "Ihre Rechte",
+          "body": [
+            "Sie haben das Recht auf Auskunft über Ihre Daten (Art. 15 DSGVO), auf Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Beruht eine Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO, können Sie ihr aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit widersprechen (Art. 21). Eine E-Mail an hi@saadinan.com genügt.",
+            "Außerdem haben Sie das Recht, sich bei einer Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Für mich zuständig ist die Landesbeauftragte für Datenschutz und Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4, 40213 Düsseldorf."
+          ]
+        },
+        {
+          "head": "Änderungen",
+          "body": [
+            "Ich passe diese Erklärung an, wenn sich die Website oder die genutzten Dienste ändern. Stand: Dezember 2026."
+          ]
+        }
+      ],
+      "binding": "",
+      "bindingLink": ""
+    }
+  }
+}

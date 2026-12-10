@@ -1,0 +1,60 @@
+---
+// "More work": a list on the left, a sticky preview on the right that shows the project a row points at
+// (the muted loop, a capture of the live app, or the name set large when there is nothing to show).
+// The preview repeats what the rows say, so it is aria-hidden; every fact lives in the row.
+import { getImage } from 'astro:assets';
+import unicard from '../../assets/work/unicard.webp';
+import jsonbrut from '../../assets/work/jsonbrut.webp';
+import { profile, index, loop, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profile(lang);
+const shots: Record<string, ImageMetadata> = { unicard, jsonbrut };
+const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
+const items = await Promise.all(
+  index.map(async (it) => {
+    const slug = slugOf(it.name);
+    const shot = shots[slug] ? await getImage({ src: shots[slug], width: 960, format: 'webp' }) : null;
+    return { ...it, slug, loop: loop(slug), shot: shot?.src ?? null };
+  }),
+);
+const first = items.find((it) => it.loop || it.shot)?.slug ?? items[0]?.slug;
+---
+<section class="section more" id="more" aria-labelledby="more-head">
+  <div class="container">
+    <h2 id="more-head" class="section-head" data-pad="more">{p.sections.more}</h2>
+    <div class="more-grid">
+      <ol class="more-list" role="list">
+        {items.map((it) => (
+          <li class="more-row" data-preview={it.slug}>
+            <h3 class="more-name">{it.name}</h3>
+            <p class="more-line">{it[lang]}</p>
+            <p class="more-year"><time datetime={it.year}>{it.year}</time></p>
+            <ul class="more-links" role="list">
+              {it.links.live && <li><a href={it.links.live}>{p.sections.live}<span class="visually-hidden">: {it.name}</span></a></li>}
+              {it.links.source && <li><a href={it.links.source}>{p.sections.source}<span class="visually-hidden">: {it.name}</span></a></li>}
+            </ul>
+          </li>
+        ))}
+      </ol>
+      <div class="more-pane" aria-hidden="true">
+        <div class="more-stage">
+          {items.map((it) => (
+            <div class="more-plate" data-plate={it.slug} data-active={it.slug === first ? '' : undefined}>
+              {it.loop ? (
+                <video muted playsinline loop preload="none" poster={it.loop.webp} width={it.loop.width} height={it.loop.height} tabindex="-1">
+                  <source src={it.loop.webm} type='video/webm; codecs="av01.0.05M.10"' />
+                  <source src={it.loop.mp4} type="video/mp4" />
+                </video>
+              ) : it.shot ? (
+                <img src={it.shot} alt="" width="960" height="600" loading="lazy" decoding="async" />
+              ) : (
+                <p class="more-type">{it.name}</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,186 @@
+{
+  "lang": "de",
+  "name": "Mohammad Saad Ibna Inan",
+  "shortName": "Inan",
+  "email": "hi@saadinan.com",
+  "meta": {
+    "title": "Inan: Infotronik-Student, der Software ausliefert",
+    "description": "Student im Studiengang Infotronic Systems Engineering an der Hochschule Rhein-Waal in Kamp-Lintfort. Offen für Werkstudentenstellen, Praktika und Bachelorarbeiten."
+  },
+  "nav": {
+    "work": "Projekte",
+    "cv": "Lebenslauf",
+    "email": "E-Mail",
+    "switchLang": "English",
+    "switchLangShort": "EN"
+  },
+  "hero": {
+    "head": "Infotronik-Student, der Software ausliefert",
+    "sentence": "Ich bin Inan, offen für Werkstudentenstellen, Praktika und Bachelorarbeiten.",
+    "primary": "E-Mail schreiben",
+    "secondary": "Lebenslauf (PDF)",
+    "avatarAlt": "3D-Porträt von Inan mit schwarzer Kappe, Sonnenbrille und schwarzem Hoodie, die Hände in den Taschen."
+  },
+  "openTo": {
+    "head": "Offen für",
+    "rows": [
+      {
+        "label": "Stellen",
+        "value": "Werkstudent, Praktikum, Bachelorarbeit"
+      },
+      {
+        "label": "Wohnort",
+        "value": "Kamp-Lintfort, NRW"
+      },
+      {
+        "label": "Sprachen",
+        "value": "Meine Arbeitssprache ist Englisch. Mein Deutsch ist auf A2-Niveau, und ich lerne weiter."
+      },
+      {
+        "label": "Beginn",
+        "value": "Ab sofort"
+      },
+      {
+        "label": "Stunden",
+        "value": "Bis zu 20 Stunden pro Woche im Semester, Vollzeit in den Semesterferien"
+      },
+      {
+        "label": "Arbeitsort",
+        "value": "Überall in Deutschland"
+      },
+      {
+        "label": "Arbeitserlaubnis",
+        "value": "Aufenthaltserlaubnis zum Studium; eine Werkstudententätigkeit ist erlaubt"
+      }
+    ]
+  },
+  "experience": [
+    {
+      "what": "Business Development Executive",
+      "where": "Inument Solutions, Singapur (remote)",
+      "when": "Seit Sep. 2023"
+    },
+    {
+      "what": "Mitgründer",
+      "where": "VintCode",
+      "when": "2026"
+    },
+    {
+      "what": "Gründer",
+      "where": "Second Postcode: Studierende helfen Studierenden bei der Bewerbung im Ausland, keine Agentur",
+      "when": "2026"
+    },
+    {
+      "what": "Gewähltes Mitglied im Fachschaftsrat (FSR)",
+      "where": "Hochschule Rhein-Waal",
+      "when": "Nov. 2025 bis Nov. 2026"
+    },
+    {
+      "what": "B.Sc. Infotronic Systems Engineering",
+      "where": "Hochschule Rhein-Waal, Kamp-Lintfort",
+      "when": "Voraussichtlich 2028",
+      "kind": "education"
+    },
+    {
+      "what": "Zertifikat: Optimizing Processes with AI",
+      "where": "Computacenter",
+      "when": "2025",
+      "kind": "education"
+    }
+  ],
+  "skills": [
+    {
+      "group": "Programmierung",
+      "items": [
+        "Python",
+        "TypeScript",
+        "JavaScript",
+        "Java",
+        "C für Mikrocontroller"
+      ]
+    },
+    {
+      "group": "Entwicklung",
+      "items": [
+        "React",
+        "Next.js",
+        "Node.js",
+        "PySide6",
+        "Playwright"
+      ]
+    },
+    {
+      "group": "Daten und Signale",
+      "items": [
+        "pandas",
+        "Polars",
+        "Plotly",
+        "Statistik",
+        "Signale und Systeme",
+        "Abtastung und FFT",
+        "Octave"
+      ]
+    },
+    {
+      "group": "Systeme",
+      "items": [
+        "Linux",
+        "Git",
+        "AWS",
+        "RTOS",
+        "Secure Boot",
+        "Seitenkanalanalyse",
+        "Raspberry Pi"
+      ]
+    }
+  ],
+  "close": {
+    "head": "Schreiben Sie mir",
+    "copy": "Adresse kopieren",
+    "copied": "Kopiert",
+    "cvEn": "CV in English (PDF)",
+    "cvDe": "Lebenslauf auf Deutsch (PDF)"
+  },
+  "links": {
+    "github": "https://github.com/saadibnainan",
+    "linkedin": "https://www.linkedin.com/in/saadibnainan"
+  },
+  "footer": {
+    "line": "Mohammad Saad Ibna Inan, Kamp-Lintfort.",
+    "impressum": "Impressum",
+    "privacy": "Datenschutz"
+  },
+  "sections": {
+    "work": "Projekte",
+    "more": "Weitere Projekte",
+    "experience": "Erfahrung",
+    "skills": "Womit ich arbeite",
+    "open": "Projekt ansehen",
+    "source": "Quellcode",
+    "pypi": "PyPI",
+    "live": "Live",
+    "missing": "Folgt"
+  },
+  "cvPage": {
+    "title": "Lebenslauf: Mohammad Saad Ibna Inan",
+    "print": "Als PDF speichern",
+    "pdf": "PDF herunterladen",
+    "education": "Ausbildung",
+    "contact": "Kontakt"
+  },
+  "case": {
+    "problem": "Das Problem",
+    "built": "Wie es gebaut ist",
+    "back": "Alle Projekte"
+  },
+  "legal": {
+    "impTitle": "Impressum",
+    "privTitle": "Datenschutzerklärung",
+    "addressPending": "Die ladungsfähige Anschrift folgt (c/o-Adresse)."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "line": "Diese Seite gibt es nicht, oder sie ist umgezogen.",
+    "home": "Zur Startseite"
+  }
+}

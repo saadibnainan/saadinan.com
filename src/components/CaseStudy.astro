@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import VideoLoop from './VideoLoop.astro';
+import plotaviz from '../../assets/work/plotaviz.webp';
+import lecturex from '../../assets/work/lecturex.webp';
+import { profile, copy, cases, lead, localPath, type Lang } from '../lib/content';
+interface Props { lang: Lang; slug: 'plotaviz' | 'lecturex' }
+const { lang, slug } = Astro.props;
+const p = profile(lang);
+const c = copy(lang);
+const cs = cases[slug][lang];
+const project = lead.find((l) => l.slug === slug)!;
+const t = project[lang];
+const pics = { plotaviz, lecturex };
+const links = project.links as { pypi?: string; source?: string; live?: string };
+---
+<article class="page case">
+  <div class="container">
+    <h1 class="page-head" style={`view-transition-name: title-${slug}`}>{cs.title}</h1>
+    <p class="page-lede">{t.line}</p>
+    <figure class="case-figure" style={`view-transition-name: media-${slug}`}>
+      <Image src={pics[slug]} alt={t.alt} widths={[720, 1200, 1800]} sizes="(min-width: 90rem) 1312px, 92vw" loading="eager" fetchpriority="high" />
+    </figure>
+
+    <section class="case-grid" aria-labelledby="problem-head">
+      <h2 id="problem-head">{p.case.problem}</h2>
+      <div class="case-body"><p class="case-problem">{cs.problem}</p></div>
+    </section>
+
+    <section class="case-grid" aria-labelledby="built-head">
+      <h2 id="built-head">{p.case.built}</h2>
+      <div class="case-body">
+        <ol class="case-parts" role="list">
+          {cs.parts.map((part, i) => (
+            <li data-reveal style={`--i: ${i}`}>
+              <h3>{part.head}</h3>
+              <p>{part.body}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="case-stack">{cs.stack}</p>
+        <div class="case-loop">
+          <VideoLoop slug={slug} lang={lang} label={t.alt} note={slug === 'lecturex' ? c.video.lecturexNote : undefined} />
+          <p class="loop-note">{c.video.credit}</p>
+        </div>
+        <ul class="case-links" role="list">
+          {links.live && <li><a class="btn btn-primary" href={links.live}>{p.sections.live}</a></li>}
+          {links.pypi && <li><a class="btn btn-primary" href={links.pypi}>{p.sections.pypi}</a></li>}
+          {links.source && <li><a class="btn btn-ghost" href={links.source}>{p.sections.source}</a></li>}
+        </ul>
+      </div>
+    </section>
+
+    <p class="case-back"><a class="link-strong" href={localPath(lang, '/') + '#work'}>{p.case.back}</a></p>
+  </div>
+</article>

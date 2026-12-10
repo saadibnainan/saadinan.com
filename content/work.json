@@ -1,0 +1,126 @@
+{
+  "lead": [
+    {
+      "slug": "plotaviz",
+      "name": "PlotaViz",
+      "year": "2026",
+      "links": {
+        "pypi": "https://pypi.org/project/plotaviz",
+        "source": "https://github.com/saadibnainan/plotaviz"
+      },
+      "install": "pip install plotaviz",
+      "en": {
+        "line": "A desktop app that picks the right chart for your data, draws it, and hands you the Python that reproduces it.",
+        "points": [
+          "It shows the column types it inferred, and you correct them before anything is drawn.",
+          "It ranks the charts that suit the data and says why it chose each one.",
+          "It runs offline. A language model is optional."
+        ],
+        "alt": "PlotaViz main window: a sales table on the left, a line chart of units sold by region in the middle, ranked chart suggestions on the right."
+      },
+      "de": {
+        "line": "Eine Desktop-App, die das passende Diagramm für Ihre Daten wählt, es zeichnet und den Python-Code dazu liefert.",
+        "points": [
+          "Sie zeigt die erkannten Spaltentypen, die sich vor dem Zeichnen korrigieren lassen.",
+          "Sie ordnet die passenden Diagramme und begründet jede Wahl.",
+          "Sie läuft offline. Ein Sprachmodell ist optional."
+        ],
+        "alt": "PlotaViz-Hauptfenster: links eine Verkaufstabelle, in der Mitte ein Liniendiagramm der Verkäufe nach Region, rechts die vorgeschlagenen Diagramme."
+      }
+    },
+    {
+      "slug": "lecturex",
+      "name": "LectureX",
+      "year": "2026",
+      "links": {
+        "live": "https://lecturex.app"
+      },
+      "en": {
+        "line": "Lectures, rooms and exams in one timetable, for students at Rhine-Waal University.",
+        "points": [
+          "Today: the next class, its room and a live countdown.",
+          "Week: a time grid that flags overlapping courses.",
+          "Calendar: subscribe once and it follows every plan change."
+        ],
+        "alt": "LectureX start page: the timetable promise and its four views on the left, the sign-in form on the right."
+      },
+      "de": {
+        "line": "Vorlesungen, Räume und Prüfungen in einem Stundenplan, für Studierende der Hochschule Rhein-Waal.",
+        "points": [
+          "Heute: die nächste Vorlesung, ihr Raum und ein Countdown.",
+          "Woche: ein Zeitraster, das sich überschneidende Kurse markiert.",
+          "Kalender: einmal abonnieren, und die Kalender-App übernimmt jede Planänderung."
+        ],
+        "alt": "Startseite von LectureX: links das Versprechen des Stundenplans und seine vier Ansichten, rechts die Anmeldung."
+      }
+    }
+  ],
+  "index": [
+    {
+      "name": "CourseCrate",
+      "year": "2026",
+      "en": "A whole Moodle course in one click. Firefox and Chrome.",
+      "de": "Ein ganzer Moodle-Kurs mit einem Klick. Firefox und Chrome.",
+      "links": {
+        "live": "https://addons.mozilla.org/en-US/firefox/addon/coursecrate/",
+        "source": "https://github.com/saadibnainan/CourseCrate"
+      }
+    },
+    {
+      "name": "KochiDesk",
+      "year": "2026",
+      "en": "An old Android phone as a desk panel. A fork of PhoneBox by ersinkoc.",
+      "de": "Ein altes Android-Handy als Schreibtisch-Panel. Ein Fork von PhoneBox von ersinkoc.",
+      "links": {
+        "source": "https://github.com/saadibnainan/KochiDesk"
+      }
+    },
+    {
+      "name": "UniCard",
+      "year": "2026",
+      "en": "HSRW university cards in one place.",
+      "de": "Die Karten der HSRW an einem Ort.",
+      "links": {
+        "live": "https://hsrwunicard.vercel.app",
+        "source": "https://github.com/saadibnainan/hsrwUniCard"
+      }
+    },
+    {
+      "name": "find-repo",
+      "year": "2026",
+      "en": "Any GitHub user's repositories, token kept server-side.",
+      "de": "Repositories beliebiger GitHub-Nutzer; das Token bleibt auf dem Server.",
+      "links": {
+        "source": "https://github.com/saadibnainan/find-repo"
+      }
+    },
+    {
+      "name": "scraperX",
+      "year": "2026",
+      "en": "A Linux scraper that runs JavaScript and retries.",
+      "de": "Ein Linux-Scraper, der JavaScript ausführt und fehlgeschlagene Abrufe wiederholt.",
+      "links": {
+        "source": "https://github.com/saadibnainan/scraperX"
+      }
+    },
+    {
+      "name": "jsonbrut",
+      "year": "2026",
+      "en": "A JSON viewer and editor, no dependencies.",
+      "de": "Ein JSON-Viewer und -Editor ohne Abhängigkeiten.",
+      "links": {
+        "live": "https://saadibnainan.github.io/jsonbrut/",
+        "source": "https://github.com/saadibnainan/jsonbrut"
+      }
+    },
+    {
+      "name": "AWS account setup",
+      "year": "2025",
+      "en": "IAM users, a budget and billing alarms, written up.",
+      "de": "IAM-Nutzer, Budget und Abrechnungsalarme, Schritt für Schritt dokumentiert.",
+      "links": {
+        "source": "https://github.com/saadibnainan/aws-iam-user-setup"
+      }
+    }
+  ]
+}

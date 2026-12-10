@@ -1,0 +1,23 @@
+---
+// A muted showcase loop. preload="none": nothing downloads until the loop nears the viewport
+// (motion/video.ts sets it playing). Under reduced motion it never autoplays; the button plays it.
+import { loop, copy, type Lang } from '../lib/content';
+interface Props { slug: string; lang: Lang; label: string; note?: string; vt?: string; eager?: boolean }
+const { slug, lang, label, note, vt, eager = false } = Astro.props;
+const m = loop(slug);
+const c = copy(lang);
+---
+{m && (
+  <figure class="loop" data-loop style={vt ? `view-transition-name: ${vt}` : undefined}>
+    <div class="loop-frame" style={`aspect-ratio: ${m.width} / ${m.height}`}>
+      <video muted playsinline loop preload="none" poster={m.webp} width={m.width} height={m.height} aria-label={label} data-eager={eager ? '' : undefined}>
+        <source src={m.webm} type='video/webm; codecs="av01.0.05M.10"' />
+        <source src={m.mp4} type="video/mp4" />
+      </video>
+      <button type="button" class="loop-toggle" data-loop-toggle data-play={c.video.play} data-pause={c.video.pause} aria-label={c.video.play} hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path class="i-play" d="M8 5v14l11-7z" /><path class="i-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" /></svg>
+      </button>
+    </div>
+    {note && <figcaption class="loop-note">{note}</figcaption>}
+  </figure>
+)}

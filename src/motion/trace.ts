@@ -1,0 +1,128 @@
+// The signature: one PCB trace leaves the lower pad of the "n" in the nav mark, drops into the left gutter
+// and runs down the page past a pad at every section, ending at the email address.
+// It draws itself as you scroll; its head follows the scroll on a spring (physics, not an easing curve).
+// Reduced motion: drawn in full, every pad lit. No JS: no trace, nothing lost.
+import { reduced } from './env';
+import { spring } from './spring';
+
+type Pt = { x: number; y: number };
+const NS = 'http://www.w3.org/2000/svg';
+
+export function trace() {
+  const board = document.querySelector<HTMLElement>('[data-board]');
+  if (!board) return;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'trace');
+  svg.setAttribute('aria-hidden', 'true');
+  const base = document.createElementNS(NS, 'path');
+  base.setAttribute('class', 'trace-base');
+  const live = document.createElementNS(NS, 'path');
+  live.setAttribute('class', 'trace-live');
+  svg.append(base, live);
+  board.prepend(svg);
+
+  let pts: Pt[] = [];
+  let cum: number[] = [];
+  let total = 1;
+  let pads: { el: SVGCircleElement; len: number }[] = [];
+
+  const build = () => {
+    // 1 at the default root size; larger when the layout scales up (4K screens) or the reader's font size is larger
+    const u = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16 || 1;
+    const b = board.getBoundingClientRect();
+    const top = b.top + scrollY;
+    const container = board.querySelector<HTMLElement>('.container');
+    if (!container) return;
+    const cs = getComputedStyle(container);
+    const cRect = container.getBoundingClientRect();
+    const railX = Math.round(cRect.left - b.left + parseFloat(cs.paddingLeft) / 2);
+    const origin = document.getElementById('trace-origin');
+    const oRect = origin?.getBoundingClientRect();
+    const ox = oRect ? oRect.left + oRect.width / 2 - b.left : railX;
+
+    // route: down from the logo pad, a 45° jog into the rail, then straight down
+    const jog = Math.abs(ox - railX);
+    pts = [{ x: ox, y: 0 }, { x: ox, y: 24 * u }, { x: railX, y: 24 * u + jog }];
+    const targets = [...board.querySelectorAll<HTMLElement>('[data-pad]')].map((el) => {
+      // a sticky head that is stuck reports where it is stuck; its grid's top is where it belongs
+      const r = getComputedStyle(el).position === 'sticky' ? el.parentElement!.getBoundingClientRect() : el.getBoundingClientRect();
+      return Math.round(r.top + scrollY - top + Math.min(r.height / 2, 36 * u));
+    });
+    const end = board.querySelector<HTMLElement>('.close-address');
+    let endY = targets[targets.length - 1] ?? b.height;
+    let endX = railX;
+    if (end) {
+      const r = end.getBoundingClientRect();
+      endY = Math.round(r.bottom + scrollY - top - 6);
+      endX = Math.round(r.left - b.left - 10);
+    }
+    pts.push({ x: railX, y: endY });
+    if (endX - railX > 4) pts.push({ x: endX, y: endY });
+
+    cum = [0];
+    for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+    total = cum[cum.length - 1] || 1;
+    const d = 'M' + pts.map((p) => `${p.x} ${p.y}`).join('L');
+    base.setAttribute('d', d);
+    live.setAttribute('d', d);
+    live.style.strokeDasharray = `${total}`;
+
+    pads.forEach((p) => p.el.remove());
+    pads = [...targets.filter((y) => y < endY), endY].map((y, i, arr) => {
+      const c = document.createElementNS(NS, 'circle');
+      c.setAttribute('class', 'trace-pad');
+      c.setAttribute('r', String((i === arr.length - 1 ? 6 : 5) * u));
+      c.setAttribute('cx', String(i === arr.length - 1 ? (pts[pts.length - 1].x) : railX));
+      c.setAttribute('cy', String(y));
+      svg.append(c);
+      return { el: c, len: lengthAtY(y) };
+    });
+    // the end pad sits at the end of the path
+    if (pads.length) pads[pads.length - 1].len = total;
+  };
+
+  // length along the path where it first reaches depth y (the path only ever goes down or sideways)
+  const lengthAtY = (y: number) => {
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (y <= b.y && b.y !== a.y) return cum[i - 1] + (Math.hypot(b.x - a.x, b.y - a.y) * Math.max(0, y - a.y)) / (b.y - a.y);
+      if (y <= b.y) return cum[i - 1];
+    }
+    return total;
+  };
+
+  const draw = (len: number) => {
+    live.style.strokeDashoffset = `${Math.max(0, total - len)}`;
+    for (const p of pads) p.el.toggleAttribute('data-lit', len >= p.len - 1);
+  };
+  const s = spring(draw, { stiffness: 120, damping: 22 });
+
+  const target = () => {
+    const top = board.getBoundingClientRect().top;
+    // the trace's head rides at 62% of the viewport; at the bottom of the page it reaches the end
+    const atEnd = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+    return atEnd ? total : lengthAtY(innerHeight * 0.62 - top);
+  };
+
+  const refresh = () => {
+    build();
+    if (reduced()) { draw(total); return; }
+    s.set(target());
+  };
+  refresh();
+
+  if (!reduced()) {
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { s.to(target()); ticking = false; });
+    }, { passive: true });
+  }
+  let rt = 0;
+  const later = () => { clearTimeout(rt); rt = window.setTimeout(refresh, 120); };
+  new ResizeObserver(later).observe(board);
+  addEventListener("resize", later);
+  addEventListener("load", later);
+  document.fonts?.ready.then(refresh);
+}

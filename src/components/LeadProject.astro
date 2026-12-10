@@ -1,0 +1,40 @@
+---
+import VideoLoop from './VideoLoop.astro';
+import { profile, copy, localPath, type Lang } from '../lib/content';
+interface Lead {
+  slug: string; name: string; year: string; install?: string;
+  links: { pypi?: string; source?: string; live?: string };
+  en: { line: string; points: string[]; alt: string }; de: { line: string; points: string[]; alt: string };
+}
+interface Props { lang: Lang; project: Lead; flip?: boolean }
+const { lang, project, flip = false } = Astro.props;
+const p = profile(lang);
+const c = copy(lang);
+const t = project[lang];
+const note = project.slug === 'lecturex' ? c.video.lecturexNote : undefined;
+---
+<article class:list={['lead', { 'lead-flip': flip }]} id={project.slug} aria-labelledby={`${project.slug}-name`}>
+  <div class="lead-media">
+    <VideoLoop slug={project.slug} lang={lang} label={t.alt} note={note} vt={`media-${project.slug}`} />
+  </div>
+  <div class="lead-text">
+    <h3 class="lead-name" id={`${project.slug}-name`} style={`view-transition-name: title-${project.slug}`}>{project.name}</h3>
+    <p class="lead-year"><time datetime={project.year}>{project.year}</time></p>
+    <p class="lead-line">{t.line}</p>
+    <ol class="lead-points" role="list">
+      {t.points.map((pt, i) => <li data-reveal style={`--i: ${i}`}>{pt}</li>)}
+    </ol>
+    {project.install && (
+      <div class="chip-code">
+        <code>{project.install}</code>
+        <button type="button" class="chip-copy" data-copy={project.install} data-done={p.close.copied}>{c.copyInstall}</button>
+      </div>
+    )}
+    <ul class="lead-links" role="list">
+      <li><a class="link-strong" href={localPath(lang, `/work/${project.slug}/`)}>{p.sections.open}</a></li>
+      {project.links.live && <li><a href={project.links.live}>{p.sections.live}</a></li>}
+      {project.links.pypi && <li><a href={project.links.pypi}>{p.sections.pypi}</a></li>}
+      {project.links.source && <li><a href={project.links.source}>{p.sections.source}</a></li>}
+    </ul>
+  </div>
+</article>

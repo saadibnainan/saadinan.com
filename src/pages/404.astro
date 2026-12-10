@@ -1,0 +1,28 @@
+---
+// One not-found page for both languages, kept out of search.
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import avatar3d from '../../assets/avatar/avatar-3d.jpg';
+import { profile } from '../lib/content';
+const en = profile('en');
+const de = profile('de');
+---
+<Base lang="en" title={`${en.notFound.title} · Inan`} description={en.notFound.line} twin="/de/" noindex bare>
+  <div class="nf">
+    <div class="nf-inner">
+      <figure class="nf-figure"><Image src={avatar3d} alt="" widths={[480, 800]} sizes="(min-width: 40rem) 40vw, 90vw" /></figure>
+      <div>
+        <div class="nf-block">
+          <h1 class="nf-head">{en.notFound.title}</h1>
+          <p class="nf-line">{en.notFound.line}</p>
+          <a class="nf-link link-strong" href="/">{en.notFound.home}</a>
+        </div>
+        <div class="nf-block" lang="de">
+          <h2 class="nf-head">{de.notFound.title}</h2>
+          <p class="nf-line">{de.notFound.line}</p>
+          <a class="nf-link link-strong" href="/de/">{de.notFound.home}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

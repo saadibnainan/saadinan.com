@@ -1,0 +1,29 @@
+---
+import Hero from './Hero.astro';
+import OpenTo from './OpenTo.astro';
+import LeadProject from './LeadProject.astro';
+import WorkIndex from './WorkIndex.astro';
+import Experience from './Experience.astro';
+import Skills from './Skills.astro';
+import Close from './Close.astro';
+import { profile, lead, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profile(lang);
+---
+<div class="board" data-board>
+  <Hero lang={lang} />
+  <OpenTo lang={lang} />
+  <section class="section work" id="work" aria-labelledby="work-head">
+    <div class="container">
+      <h2 id="work-head" class="section-head" data-pad="work">{p.sections.work}</h2>
+      <div class="work-leads">
+        {lead.map((project, i) => <LeadProject lang={lang} project={project} flip={i % 2 === 1} />)}
+      </div>
+    </div>
+  </section>
+  <WorkIndex lang={lang} />
+  <Experience lang={lang} />
+  <Skills lang={lang} />
+  <Close lang={lang} />
+</div>

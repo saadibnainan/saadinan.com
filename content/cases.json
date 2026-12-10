@@ -1,0 +1,102 @@
+{
+  "plotaviz": {
+    "en": {
+      "title": "PlotaViz: the right chart, and the code behind it",
+      "description": "A desktop app that cleans a dataset, picks the charts that suit it, says why, and exports a Python script that reproduces the chart.",
+      "problem": "Most plotting tools ask for the chart first. PlotaViz starts from the data.",
+      "parts": [
+        {
+          "head": "Types first",
+          "body": "Columns are typed before anything is drawn, and you can correct them."
+        },
+        {
+          "head": "Charts with reasons",
+          "body": "Suitable charts are ranked, each with one sentence on why."
+        },
+        {
+          "head": "Code to take away",
+          "body": "Export an image, an offline page, or a Python script that runs without PlotaViz."
+        },
+        {
+          "head": "Honest with big files",
+          "body": "Large files are sampled, and the chart says so."
+        }
+      ],
+      "stack": "Python, PySide6, pandas, Polars, Plotly, matplotlib. MIT, on PyPI."
+    },
+    "de": {
+      "title": "PlotaViz: das passende Diagramm und der Code dazu",
+      "description": "Eine Desktop-App, die Daten bereinigt, passende Diagramme auswählt, die Wahl begründet und ein Python-Skript exportiert, das das Diagramm nachbaut.",
+      "problem": "Die meisten Werkzeuge fragen zuerst nach dem Diagramm. PlotaViz beginnt bei den Daten.",
+      "parts": [
+        {
+          "head": "Erst die Typen",
+          "body": "Spaltentypen werden erkannt, bevor etwas gezeichnet wird, und lassen sich korrigieren."
+        },
+        {
+          "head": "Diagramme mit Begründung",
+          "body": "Passende Diagramme werden nach Eignung sortiert, jedes mit einem Satz zur Begründung."
+        },
+        {
+          "head": "Code zum Mitnehmen",
+          "body": "Export als Bild, Offline-Seite oder Python-Skript, das ohne PlotaViz läuft."
+        },
+        {
+          "head": "Ehrlich bei großen Dateien",
+          "body": "Große Dateien werden als Stichprobe gelesen, und das Diagramm weist darauf hin."
+        }
+      ],
+      "stack": "Python, PySide6, pandas, Polars, Plotly, matplotlib. MIT-Lizenz, verfügbar auf PyPI."
+    }
+  },
+  "lecturex": {
+    "en": {
+      "title": "LectureX: one timetable for Rhine-Waal students",
+      "description": "Lectures, rooms and exams in one timetable for students of Rhine-Waal University, with a today view, a week grid and a calendar feed.",
+      "problem": "A semester's plan is spread across course lists, room changes and exam dates. LectureX puts yours in one place.",
+      "parts": [
+        {
+          "head": "Today",
+          "body": "The next class, its room and a live countdown, with the notes that belong to it."
+        },
+        {
+          "head": "Week",
+          "body": "A real time grid of the week, with overlapping courses flagged."
+        },
+        {
+          "head": "Notes",
+          "body": "Private notes per class or date; the next ones wait on Today."
+        },
+        {
+          "head": "Calendar",
+          "body": "Subscribe once, and your own calendar app follows every plan change."
+        }
+      ],
+      "stack": "Next.js, Prisma and Postgres, with accounts. Live at lecturex.app."
+    },
+    "de": {
+      "title": "LectureX: ein Stundenplan für Studierende der HSRW",
+      "description": "Vorlesungen, Räume und Prüfungen in einem Stundenplan für Studierende der Hochschule Rhein-Waal, mit Heute-Ansicht, Wochenraster und Kalender-Abo.",
+      "problem": "Der Semesterplan verteilt sich auf Kurslisten, Raumänderungen und Prüfungstermine. LectureX bündelt den eigenen Plan an einem Ort.",
+      "parts": [
+        {
+          "head": "Heute",
+          "body": "Die nächste Vorlesung, ihr Raum und ein Countdown, mit den passenden Notizen."
+        },
+        {
+          "head": "Woche",
+          "body": "Ein echtes Wochenraster, in dem sich überschneidende Kurse markiert sind."
+        },
+        {
+          "head": "Notizen",
+          "body": "Private Notizen pro Vorlesung oder Datum; die anstehenden erscheinen unter Heute."
+        },
+        {
+          "head": "Kalender",
+          "body": "Einmal abonnieren, und die eigene Kalender-App folgt jeder Planänderung."
+        }
+      ],
+      "stack": "Next.js, Prisma und Postgres, mit Benutzerkonten. Live unter lecturex.app."
+    }
+  }
+}

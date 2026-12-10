@@ -1,0 +1,34 @@
+{
+    "plotaviz": {
+        "mp4": "plotaviz.a5125dc535.mp4",
+        "webm": "plotaviz.a508639c31.webm",
+        "avif": "plotaviz.f30babc158.avif",
+        "webp": "plotaviz.a427b86159.webp",
+        "width": 1280,
+        "height": 720
+    },
+    "lecturex": {
+        "mp4": "lecturex.093577036b.mp4",
+        "webm": "lecturex.69a07d9ec8.webm",
+        "avif": "lecturex.cbffba50cc.avif",
+        "webp": "lecturex.4c5fc3a379.webp",
+        "width": 1280,
+        "height": 720
+    },
+    "kochidesk": {
+        "mp4": "kochidesk.9bfa001a3f.mp4",
+        "webm": "kochidesk.8c01086808.webm",
+        "avif": "kochidesk.5b7d8a9a64.avif",
+        "webp": "kochidesk.c92a865577.webp",
+        "width": 1280,
+        "height": 720
+    },
+    "scraperx": {
+        "mp4": "scraperx.9aa15e8cce.mp4",
+        "webm": "scraperx.45398e5197.webm",
+        "avif": "scraperx.4b507ea417.avif",
+        "webp": "scraperx.5a1785346e.webp",
+        "width": 1280,
+        "height": 720
+    }
+}

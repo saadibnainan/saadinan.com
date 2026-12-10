@@ -1,0 +1,37 @@
+/* CV: screen reads as a document; print fits one A4 page. */
+.cv-sheet { max-width: 900px; }
+.cv-name { font-size: var(--text-display-s); }
+.cv-lead { margin-top: var(--space-sm); font-size: var(--text-lead); color: var(--color-ink-2); }
+.cv-contact { list-style: none; margin: var(--space-md) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2xs) var(--space-lg); }
+.cv-pdf { margin-top: var(--space-lg); }
+.cv-sec { margin-top: var(--space-xl); }
+.cv-sec h2 { font-size: var(--text-xl); letter-spacing: -0.02em; padding-bottom: var(--space-xs); border-bottom: 2px solid var(--color-signal); }
+.cv-rows { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: grid; gap: var(--space-xs); }
+.cv-rows li { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-md); }
+.cv-when { color: var(--color-muted); font-variant-numeric: tabular-nums; }
+.cv-skills { margin: var(--space-sm) 0 0; display: grid; gap: var(--space-xs); }
+.cv-skills div { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: var(--space-md); }
+.cv-skills dt { font-weight: 500; }
+.cv-skills dd { margin: 0; }
+.cv-sec > p { margin-top: var(--space-sm); }
+@media (max-width: 40rem) { .cv-rows li, .cv-skills div { grid-template-columns: minmax(0, 1fr); gap: 0; } }
+
+@page { size: A4; margin: 12mm 14mm; }
+@media print {
+  :root, [data-theme] { --color-paper: oklch(99.8% 0.001 89); --color-ink: var(--brand-ink); --color-ink-2: oklch(30% 0.01 70); --color-muted: oklch(46.9% 0.011 78); --color-signal: var(--brand-brick); --color-rule: oklch(87.6% 0.01 87); }
+  html, body { background: var(--color-paper) !important; color: var(--color-ink); font-size: 10pt; line-height: 1.38; }
+  .nav, .footer, .skip, .cv-pdf, .trace { display: none !important; }
+  .page { padding: 0; }
+  .container { padding: 0; max-width: none; }
+  .cv-name { font-size: 20pt; }
+  .cv-lead { font-size: 10pt; margin-top: 2pt; }
+  .cv-contact { margin-top: 4pt; gap: 0 12pt; }
+  .cv-contact a { text-decoration: none; }
+  .cv-sec { margin-top: 11pt; break-inside: avoid; }
+  .cv-sec h2 { font-size: 11pt; padding-bottom: 2pt; border-bottom-width: 1.5pt; }
+  .cv-rows { margin-top: 4pt; gap: 1.5pt; }
+  .cv-rows li, .cv-skills div { grid-template-columns: 9rem minmax(0, 1fr); gap: 8pt; }
+  .cv-skills { margin-top: 4pt; gap: 1.5pt; }
+  .cv-sec > p { margin-top: 4pt; }
+  .fill { border-color: var(--color-muted); color: var(--color-muted); }
+}

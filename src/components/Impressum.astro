@@ -1,0 +1,22 @@
+---
+import { profile, copy, legal, localPath, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profile(lang);
+const t = copy(lang).impressum;
+const address = legal.address as string[];
+---
+<article class="page">
+  <div class="container prose">
+    <h1 class="page-head">{p.legal.impTitle}</h1>
+    <p class="page-lede">{t.intro}</p>
+    <h2>{t.responsibleHead}</h2>
+    <p>{p.name}<br />{address.length ? address.map((l) => <>{l}<br /></>) : <span class="fill">{p.legal.addressPending}</span>}</p>
+    <h2>{t.contactHead}</h2>
+    <p>{t.contactLine.replace(p.email, '')}<a href={`mailto:${p.email}`}>{p.email}</a><br />
+      {t.formLine.replace(t.formLink, '')}<a href={localPath(lang, '/#contact')}>{t.formLink}</a></p>
+    <h2>{t.contentHead}</h2>
+    <p>{t.contentLine}</p>
+    {t.binding && <p class="legal-binding">{t.binding} <a href="/de/impressum/" hreflang="de" lang="de">{t.bindingLink}</a>.</p>}
+  </div>
+</article>

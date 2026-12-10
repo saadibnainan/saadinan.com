@@ -1,0 +1,29 @@
+---
+import Fill from './Fill.astro';
+import { profile, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profile(lang);
+const [roles, ...rest] = p.openTo.rows;
+---
+<section class="section open" id="open" aria-labelledby="open-head">
+  <div class="container open-grid">
+    <h2 id="open-head" class="section-head" data-pad="open">{p.openTo.head}</h2>
+    <div class="open-figure" data-figure data-label={lang === 'en' ? 'Line drawing of chips on a breadboard; the chip under the pointer pulls out of its holes.' : 'Strichzeichnung von Chips auf einem Steckbrett; der Chip unter dem Zeiger zieht sich aus seinen Löchern.'} hidden></div>
+    <div class="open-body">
+      <p class="open-roles">{roles.value}</p>
+      <dl class="open-list">
+        {rest.map((r) => (
+          <div class="open-row">
+            <dt>{r.label}</dt>
+            <dd>{r.value ?? <Fill lang={lang} what={r.label} />}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>
+<script>
+  // The Hairline breadboard (src/figures, MIT kernel unchanged). Without JS the box stays hidden and nothing is lost.
+  import '../figures/host.ts';
+</script>

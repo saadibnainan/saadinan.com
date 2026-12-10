@@ -1,0 +1,15 @@
+---
+// Where the contact form lands without JavaScript. Kept out of search.
+import Base from '../../../../layouts/Base.astro';
+import { copy } from '../../../../lib/content';
+const t = copy('de').thanks;
+---
+<Base lang="de" title={`${t.errHead} · Inan`} description={t.errLine} twin="/thanks/error/" noindex>
+  <section class="page">
+    <div class="container">
+      <h1 class="page-head">{t.errHead}</h1>
+      <p class="page-lede">{t.errLine}</p>
+      <p class="case-back"><a class="link-strong" href="/de/">{t.back}</a></p>
+    </div>
+  </section>
+</Base>
