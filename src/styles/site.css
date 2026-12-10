@@ -49,8 +49,9 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .mark-pad { fill: var(--brand-brick); }
 
 /* ---------- Nav ---------- */
-.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 88%, transparent); backdrop-filter: blur(12px); border-bottom: var(--rule-hair) solid transparent; transition: border-color var(--dur-short) var(--ease-out); }
-.nav[data-scrolled] { border-bottom-color: var(--color-rule); }
+/* At the top the bar has no surface of its own: the hero's contour map runs up behind it, so page and nav
+   read as one (like secondpostcode.com). From the first scroll the capsule takes over (motion/ui.ts). */
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: transparent; }
 .nav-row { display: flex; align-items: center; gap: 16px; min-height: var(--nav-h); }
 .nav-home { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--color-ink); }
 .nav-word { font-family: var(--font-display); font-weight: 700; font-size: var(--nav-text); line-height: 1; letter-spacing: -0.02em; }
@@ -74,7 +75,7 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 
 /* Capsule: past the top (motion/ui.ts sets data-capsule) the bar lifts into a floating pill, like
    secondpostcode.com. The header keeps its height, so nothing below jumps; only the pill takes clicks. */
-.nav[data-capsule] { box-sizing: border-box; height: var(--nav-h); padding-top: max(0.5rem, env(safe-area-inset-top, 0px)); background: transparent; backdrop-filter: none; border-bottom-color: transparent; pointer-events: none; }
+.nav[data-capsule] { box-sizing: border-box; height: var(--nav-h); padding-top: max(0.5rem, env(safe-area-inset-top, 0px)); pointer-events: none; }
 .nav[data-capsule] .nav-row {
   pointer-events: auto; width: max-content; max-width: calc(100vw - 16px); min-height: 56px;
   padding: 6px 6px 6px 10px; gap: 12px;
@@ -99,8 +100,8 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 
 /* ---------- Hero ---------- */
 .hero { position: relative; }
-/* Contour map behind the hero (motion/topo.ts); fades out toward the hero's foot so it never ends on a hard edge. */
-.hero > .topo { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
+/* Contour map behind the hero (motion/topo.ts), reaching up behind the transparent nav; fades out toward the hero's foot so it never ends on a hard edge. */
+.hero > .topo { position: absolute; left: 0; right: 0; bottom: 0; top: calc(-1 * var(--nav-h)); width: 100%; height: calc(100% + var(--nav-h)); z-index: 0; pointer-events: none; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent); }
 .hero > .container { position: relative; z-index: 1; }
 .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; min-height: min(calc(100svh - var(--nav-h)), 62.5rem); }
 .hero-text { grid-column: 1 / span 7; align-self: center; padding-block: var(--space-2xl); position: relative; z-index: var(--z-raised); }
@@ -360,5 +361,5 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 @media (max-width: 40rem) { .btn { white-space: normal; text-align: center; line-height: 1.2; padding-block: var(--space-xs); } }
 
 /* System settings: Reduce Transparency makes the bar solid; Increase Contrast lifts secondary text and rules. */
-@media (prefers-reduced-transparency: reduce) { .nav { background: var(--color-paper); backdrop-filter: none; } }
+
 @media (prefers-contrast: more) { :root, [data-theme="light"] { --color-muted: var(--color-ink-2); --color-rule: var(--color-muted); } }

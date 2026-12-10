@@ -89,8 +89,9 @@ export function topo() {
     ctx.globalAlpha = 1;
   };
 
+  // The canvas reaches up behind the nav, beyond the host's box: measure the canvas itself.
   const resize = () => {
-    const rect = host.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
     dpr = Math.max(1, Math.min(devicePixelRatio || 1, 2));
     w = rect.width; h = rect.height;
     const cw = Math.max(1, Math.round(w * dpr)), ch = Math.max(1, Math.round(h * dpr));
@@ -117,7 +118,7 @@ export function topo() {
     if (playing()) { last = performance.now(); frame = requestAnimationFrame(tick); } else draw();
   };
 
-  const local = (e: PointerEvent) => { const r = host.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const local = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   host.addEventListener('pointermove', (e) => {
     if (reduced() || !fine.matches) return; // touch scrolling should not drag a peak around
     const { x, y } = local(e);

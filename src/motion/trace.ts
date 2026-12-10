@@ -46,9 +46,15 @@ export function trace() {
         ? cRect.left - b.left + parseFloat(cs.paddingLeft) + mark.getBoundingClientRect().width * 0.75
         : oRect.left + oRect.width / 2 - b.left;
 
+    // The nav is transparent, so the trace starts at the pad itself, up in the nav, not at the board's top.
+    // Measured at rest (the nav sits right above the board, the mark centred in it, its pad at 48/64), so
+    // it holds while the nav is a capsule too.
+    const nav = document.querySelector<HTMLElement>('.nav');
+    const oy = nav && mark ? -nav.offsetHeight / 2 + mark.getBoundingClientRect().height * 0.25 : 0;
+
     // route: down from the logo pad, a 45° jog into the rail, then straight down
     const jog = Math.abs(ox - railX);
-    pts = [{ x: ox, y: 0 }, { x: ox, y: 24 * u }, { x: railX, y: 24 * u + jog }];
+    pts = [{ x: ox, y: oy }, { x: ox, y: 24 * u }, { x: railX, y: 24 * u + jog }];
     const targets = [...board.querySelectorAll<HTMLElement>('[data-pad]')].map((el) => {
       // a sticky head that is stuck reports where it is stuck; its grid's top is where it belongs
       const r = getComputedStyle(el).position === 'sticky' ? el.parentElement!.getBoundingClientRect() : el.getBoundingClientRect();

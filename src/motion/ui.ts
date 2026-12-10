@@ -14,7 +14,7 @@ export function themeToggle() {
   });
 }
 
-// Past the top the bar lifts into a floating capsule (like secondpostcode.com): the same nav, restyled,
+// From the first scroll the bar lifts into a floating capsule (like secondpostcode.com): the same nav, restyled,
 // so there is never a second copy of the links. data-settled marks that it has been a capsule once, so
 // the bar's return animation plays on the way back up but not on first load.
 export function navScroll() {
@@ -24,7 +24,7 @@ export function navScroll() {
   const update = () => {
     const y = window.scrollY;
     nav.toggleAttribute('data-scrolled', y > 8);
-    const cap = y > 64;
+    const cap = y > 8; // the bar is transparent, so content must never slide under it: capsule from the first scroll
     if (cap !== nav.hasAttribute('data-capsule')) {
       nav.toggleAttribute('data-capsule', cap);
       if (cap) nav.setAttribute('data-settled', '');
