@@ -1,5 +1,6 @@
 import en from '../../content/profile.en.json';
 import de from '../../content/profile.de.json';
+import ogImage from '../../assets/avatar/avatar-flat-cutout.png?w=1200&format=png';
 
 export type Lang = 'en' | 'de';
 export const profiles = {en, de} as const;
@@ -19,6 +20,7 @@ export function metaFor(lang: Lang) {
     {property: 'og:title', content: p.meta.title},
     {property: 'og:description', content: p.meta.description},
     {property: 'og:url', content: url},
+    {property: 'og:image', content: SITE + ogImage},
     {property: 'og:locale', content: lang === 'en' ? 'en_GB' : 'de_DE'},
     {name: 'twitter:card', content: 'summary_large_image'},
     {tagName: 'link', rel: 'canonical', href: url},
