@@ -302,7 +302,7 @@ h1, h2, h3 { hyphens: manual; overflow-wrap: break-word; min-width: 0; text-wrap
   .container { padding-inline: 0; }
   .cv__head { margin: 4mm 0 1.5mm; font-size: 11pt; letter-spacing: 0; }
   .cv .rows__row { padding-block: 1.1mm; }
-  .cv__contact { grid-template-columns: repeat(4, max-content); }
+  .cv__contact { display: flex; flex-wrap: wrap; gap: 0 5mm; font-size: 9pt; }
   .cv .rows dd { font-size: 9.5pt; }
   .rows__row { padding-block: 1.1mm; break-inside: avoid; }
   .rows dt, .rows__when { font-size: 8.5pt; padding-top: 0; }
