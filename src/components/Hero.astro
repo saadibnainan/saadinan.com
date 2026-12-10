@@ -6,7 +6,7 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = profile(lang);
 ---
-<section class="hero" aria-labelledby="hero-head">
+<section class="hero" aria-labelledby="hero-head" data-topo>
   <div class="container hero-grid">
     <div class="hero-text">
       <h1 id="hero-head" class="hero-head">{p.hero.head}</h1>

@@ -37,8 +37,14 @@ export function trace() {
     const cRect = container.getBoundingClientRect();
     const railX = Math.round(cRect.left - b.left + parseFloat(cs.paddingLeft) / 2);
     const origin = document.getElementById('trace-origin');
+    // While the nav is a capsule the mark sits elsewhere; the trace keeps leaving the mark's resting
+    // place (its pad is at 48/64 of the mark, and the mark starts at the container's content edge).
+    const mark = origin?.closest('svg');
     const oRect = origin?.getBoundingClientRect();
-    const ox = oRect ? oRect.left + oRect.width / 2 - b.left : railX;
+    const ox = !oRect ? railX
+      : document.querySelector('.nav[data-capsule]') && mark
+        ? cRect.left - b.left + parseFloat(cs.paddingLeft) + mark.getBoundingClientRect().width * 0.75
+        : oRect.left + oRect.width / 2 - b.left;
 
     // route: down from the logo pad, a 45° jog into the rail, then straight down
     const jog = Math.abs(ox - railX);
