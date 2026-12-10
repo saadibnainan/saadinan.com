@@ -42,3 +42,8 @@ The masters in `project-showcase/` carry music and are not committed; the encode
 mounted beside "Open to" by `host.ts`. `figures/` is its bench copy: check a change with
 `node ~/.claude/skills/hairline-create/look.mjs breadboard.js --answer 80,35,20 --edge 16,35,20 --edge 200,35,20` from there,
 then copy it to `src/figures/`.
+
+## Licence
+The code is MIT licensed (see `LICENSE`). The written content, the avatar images and the CV are © Mohammad Saad Ibna Inan,
+all rights reserved, and are not covered by the MIT licence. The Hairline kernel in `src/figures/` is MIT, © Lucas Marques
+(`src/figures/LICENSE-hairline`).
