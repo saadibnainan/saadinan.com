@@ -15,11 +15,12 @@
   ],
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/check-no-inline-scripts.mjs",
+    "build": "astro build && node scripts/check-no-inline-scripts.mjs && node scripts/render-pdfs.mjs",
     "preview": "wrangler dev",
     "check": "astro check"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource/radio-canada": "^5.3.1",
     "@fontsource/radio-canada-big": "^5.3.1",
     "astro": "^7.4.14",

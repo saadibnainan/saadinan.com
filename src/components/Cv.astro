@@ -1,0 +1,40 @@
+---
+// The CV as a page. scripts/render-pdfs.mjs prints it to A4 PDFs at build time,
+// so the PDF never drifts from the site. No phone number, by decision.
+import Page from '../layouts/Page.astro';
+import work from '../../content/work.json';
+import { profiles, cvPath, cvPagePath, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profiles[lang];
+const s = p.sections;
+---
+<Page lang={lang} paths={{ en: cvPagePath('en'), de: cvPagePath('de') }} title={p.cvPage.title} head={p.name}>
+  <div class="cv">
+    <p class="cv__lead">{p.hero.head}. {p.openTo.rows[0].value}.</p>
+    <p class="cv__contact">
+      <a class="link" href={`mailto:${p.email}`}>{p.email}</a>
+      <a class="link" href={p.links.github}>github.com/saadibnainan</a>
+      <a class="link" href={p.links.linkedin}>linkedin.com/in/saadibnainan</a>
+      <span>{p.openTo.rows[1].value}</span>
+    </p>
+    <p class="cv__tools"><a class="link" href={cvPath(lang)}>{p.cvPage.pdf}</a></p>
+
+    <h2 class="cv__head">{s.experience}</h2>
+    <dl class="rows">
+      {p.experience.map((x) => (<div class="rows__row"><dt>{x.when ?? ''}</dt><dd><strong>{x.what}</strong><br />{x.where}</dd></div>))}
+    </dl>
+
+    <h2 class="cv__head">{s.work}</h2>
+    <dl class="rows">
+      {work.lead.map((w) => (<div class="rows__row"><dt>{w.name}</dt><dd>{w[lang].line}</dd></div>))}
+      {work.index.map((w) => (<div class="rows__row"><dt>{w.name}</dt><dd>{w[lang]}</dd></div>))}
+    </dl>
+
+    <h2 class="cv__head">{s.skills}</h2>
+    <dl class="rows">
+      {p.skills.map((g) => (<div class="rows__row"><dt>{g.group}</dt><dd>{g.items.join(', ')}</dd></div>))}
+      <div class="rows__row"><dt>{p.openTo.rows[2].label}</dt><dd>{p.openTo.rows[2].value}</dd></div>
+    </dl>
+  </div>
+</Page>

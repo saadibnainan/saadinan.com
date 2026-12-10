@@ -1,10 +1,10 @@
 {
   "lang": "en",
   "name": "Mohammad Saad Ibna Inan",
-  "shortName": "Saad Inan",
+  "shortName": "Inan",
   "email": "hi@saadinan.com",
   "meta": {
-    "title": "Saad Inan: Infotronics student who ships software",
+    "title": "Inan: Infotronics student who ships software",
     "description": "Infotronic Systems Engineering student at Rhine-Waal University in Kamp-Lintfort. Open to Werkstudent, internship and Bachelor thesis roles."
   },
   "nav": {
@@ -16,10 +16,10 @@
   },
   "hero": {
     "head": "Infotronics student who ships software",
-    "sentence": "I'm Saad Inan, open to Werkstudent, internship and thesis roles.",
+    "sentence": "I'm Inan, open to Werkstudent, internship and thesis roles.",
     "primary": "Email me",
     "secondary": "CV (PDF)",
-    "avatarAlt": "Illustrated portrait of Saad Inan in a black cap, sunglasses and a black hoodie."
+    "avatarAlt": "Illustrated portrait of Inan in a black cap, sunglasses and a black hoodie."
   },
   "openTo": {
     "head": "Open to",
@@ -80,7 +80,7 @@
   ],
   "skills": [
     {
-      "group": "Languages",
+      "group": "Programming",
       "items": [
         "Python",
         "TypeScript",
@@ -136,7 +136,7 @@
     "linkedin": "https://www.linkedin.com/in/saadibnainan"
   },
   "footer": {
-    "line": "Saad Inan, Kamp-Lintfort.",
+    "line": "Mohammad Saad Ibna Inan, Kamp-Lintfort.",
     "impressum": "Legal notice",
     "privacy": "Privacy"
   },
@@ -150,5 +150,27 @@
     "pypi": "PyPI",
     "live": "Live",
     "missing": "To confirm"
+  },
+  "cvPage": {
+    "title": "CV: Mohammad Saad Ibna Inan",
+    "print": "Save as PDF",
+    "pdf": "Download the PDF",
+    "education": "Education",
+    "contact": "Contact"
+  },
+  "case": {
+    "problem": "The problem",
+    "built": "How it is built",
+    "back": "All work"
+  },
+  "legal": {
+    "impTitle": "Legal notice",
+    "privTitle": "Privacy",
+    "addressPending": "The postal address for service follows (c/o address)."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "line": "This page does not exist, or it moved.",
+    "home": "Go to the homepage"
   }
 }

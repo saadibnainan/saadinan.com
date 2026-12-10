@@ -1,6 +1,6 @@
 # saadinan.com
 
-Source of [saadinan.com](https://saadinan.com), the portfolio of Mohammad Saad Ibna Inan (Saad Inan): an Infotronic Systems Engineering student at Rhine-Waal University who ships software.
+Source of [saadinan.com](https://saadinan.com), the portfolio of Mohammad Saad Ibna Inan (Inan): an Infotronic Systems Engineering student at Rhine-Waal University who ships software.
 
 ## Status
 

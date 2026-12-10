@@ -1,10 +1,10 @@
 ---
-import { profiles, homePath, otherLang, type Lang } from '../lib/content';
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+import { profiles, homePath, otherLang, legalPaths, type Lang } from '../lib/content';
+interface Props { lang: Lang; otherHref?: string }
+const { lang, otherHref } = Astro.props;
 const p = profiles[lang];
 const other = otherLang(lang);
-const legal = lang === 'en' ? { imp: '/impressum/', priv: '/privacy/' } : { imp: '/de/impressum/', priv: '/de/datenschutz/' };
+const legal = { imp: legalPaths.impressum[lang], priv: legalPaths.privacy[lang] };
 ---
 <footer class="footer container">
   <p class="footer__line">{p.footer.line}</p>
@@ -13,6 +13,6 @@ const legal = lang === 'en' ? { imp: '/impressum/', priv: '/privacy/' } : { imp:
     <li><a class="link" href={p.links.linkedin}>LinkedIn</a></li>
     <li><a class="link" href={legal.imp}>{p.footer.impressum}</a></li>
     <li><a class="link" href={legal.priv}>{p.footer.privacy}</a></li>
-    <li><a class="link" href={homePath(other)} hreflang={other} lang={other}>{p.nav.switchLang}</a></li>
+    <li><a class="link" href={otherHref ?? homePath(other)} hreflang={other} lang={other}>{p.nav.switchLang}</a></li>
   </ul>
 </footer>

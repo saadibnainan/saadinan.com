@@ -9,11 +9,11 @@ import Experience from './Experience.astro';
 import Skills from './Skills.astro';
 import Close from './Close.astro';
 import Footer from './Footer.astro';
-import type { Lang } from '../lib/content';
+import { personLd, type Lang } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 ---
-<Base lang={lang}>
+<Base lang={lang} paths={{ en: '/', de: '/de/' }} jsonLd={personLd(lang)}>
   <Nav lang={lang} />
   <main id="main">
     <Hero lang={lang} />

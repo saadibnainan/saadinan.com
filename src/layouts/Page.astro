@@ -1,0 +1,22 @@
+---
+// An inner page: nav, a paper head band, the content, the footer.
+import Base from './Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import type { Lang } from '../lib/content';
+interface Props { lang: Lang; paths: { en?: string; de?: string }; title: string; head: string; description?: string; noindex?: boolean }
+const { lang, paths, title, head, description, noindex } = Astro.props;
+const otherHref = lang === 'en' ? paths.de : paths.en;
+---
+<Base lang={lang} paths={paths} title={title} description={description} noindex={noindex}>
+  <Nav lang={lang} otherHref={otherHref} />
+  <main id="main" class="page">
+    <div class="page__band">
+      <div class="container"><h1 class="page__head">{head}</h1></div>
+    </div>
+    <div class="container page__body">
+      <slot />
+    </div>
+  </main>
+  <Footer lang={lang} otherHref={otherHref} />
+</Base>

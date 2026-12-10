@@ -1,0 +1,27 @@
+---
+// Impressum under § 5 DDG. The c/o address goes in content/legal.json once booked.
+import Page from '../layouts/Page.astro';
+import legal from '../../content/legal.json';
+import { profiles, legalPaths, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profiles[lang];
+const en = lang === 'en';
+---
+<Page lang={lang} paths={legalPaths.impressum} title={`${p.legal.impTitle} · Inan`} head={p.legal.impTitle}>
+  <div class="prose">
+    <p>{en ? 'Information under § 5 of the German Digital Services Act (DDG).' : 'Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).'}</p>
+    <h2>{en ? 'Responsible for this website' : 'Verantwortlich für diese Website'}</h2>
+    <p>
+      {p.name}<br />
+      {legal.address.length
+        ? legal.address.map((line) => (<>{line}<br /></>))
+        : <span class="missing" data-missing>{p.legal.addressPending}</span>}
+    </p>
+    <h2>{en ? 'Contact' : 'Kontakt'}</h2>
+    <p>{en ? 'Email' : 'E-Mail'}: <a class="link" href={`mailto:${p.email}`}>{p.email}</a></p>
+    <h2>{en ? 'Responsible for content' : 'Verantwortlich für den Inhalt'}</h2>
+    <p>{en ? `${p.name}, at the address above (§ 18 (2) MStV).` : `${p.name}, Anschrift wie oben (§ 18 Abs. 2 MStV).`}</p>
+    {en && <p>The German version of this notice is the binding one: <a class="link" href={legalPaths.impressum.de} hreflang="de" lang="de">Impressum</a>.</p>}
+  </div>
+</Page>

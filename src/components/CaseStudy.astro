@@ -1,0 +1,39 @@
+---
+import { Picture } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import plotaviz from '../../assets/work/plotaviz.webp';
+import lecturex from '../../assets/work/lecturex.webp';
+import cases from '../../content/cases.json';
+import work from '../../content/work.json';
+import { profiles, casePath, homePath, type Lang } from '../lib/content';
+interface Props { lang: Lang; slug: 'plotaviz' | 'lecturex' }
+const { lang, slug } = Astro.props;
+const p = profiles[lang];
+const c = cases[slug][lang];
+const lead = work.lead.find((w) => w.slug === slug)!;
+const shot = slug === 'plotaviz' ? plotaviz : lecturex;
+const links = Object.entries(lead.links) as [keyof typeof p.sections, string][];
+---
+<Page lang={lang} paths={{ en: casePath('en', slug), de: casePath('de', slug) }} title={`${c.title} · Inan`} head={lead.name} description={c.description}>
+  <p class="case__line">{lead[lang].line}</p>
+  <figure class="shot case__shot">
+    <Picture src={shot} alt={lead[lang].alt} formats={['avif', 'webp']} widths={[640, 960, 1440, 1920]} sizes="(min-width: 90rem) 84rem, 92vw" priority />
+  </figure>
+  <div class="case__grid">
+    <section aria-labelledby="problem-head">
+      <h2 id="problem-head" class="case__sub">{p.case.problem}</h2>
+      <p>{c.problem}</p>
+    </section>
+    <section aria-labelledby="built-head">
+      <h2 id="built-head" class="case__sub">{p.case.built}</h2>
+      <p>{c.stack}</p>
+    </section>
+  </div>
+  <dl class="rows case__parts">
+    {c.parts.map((x) => (<div class="rows__row"><dt>{x.head}</dt><dd>{x.body}</dd></div>))}
+  </dl>
+  <div class="actions case__actions">
+    {links.map(([k, href]) => <a class="link" href={href}>{p.sections[k]}</a>)}
+    <a class="link" href={`${homePath(lang)}#work`}>{p.case.back}</a>
+  </div>
+</Page>

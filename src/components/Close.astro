@@ -1,5 +1,5 @@
 ---
-import { profiles, type Lang } from '../lib/content';
+import { profiles, cvPath, type Lang } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = profiles[lang];
@@ -10,8 +10,8 @@ const p = profiles[lang];
     <a class="close__email" href={`mailto:${p.email}`} data-email>{p.email}</a>
     <div class="actions">
       <button type="button" class="btn btn--paper" data-copy={p.email} data-done={p.close.copied} hidden>{p.close.copy}</button>
-      <a class="link" href="/cv/Saad-Inan-CV-EN.pdf" hreflang="en">{p.close.cvEn}</a>
-      <a class="link" href="/cv/Saad-Inan-Lebenslauf-DE.pdf" hreflang="de">{p.close.cvDe}</a>
+      <a class="link" href={cvPath('en')} hreflang="en">{p.close.cvEn}</a>
+      <a class="link" href={cvPath('de')} hreflang="de">{p.close.cvDe}</a>
     </div>
     <p class="vh" aria-live="polite" data-copy-status></p>
   </div>

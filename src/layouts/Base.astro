@@ -6,36 +6,50 @@ import '@fontsource/radio-canada/latin-500.css';
 import '../styles/site.css';
 import { getImage } from 'astro:assets';
 import avatar from '../../assets/avatar/avatar-flat-cutout.png';
-import { profiles, homePath, type Lang } from '../lib/content';
+import { profiles, type Lang } from '../lib/content';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props {
+  lang: Lang;
+  /** This page's path in each language; omit one when the page exists in one language only. */
+  paths: { en?: string; de?: string };
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  jsonLd?: object;
+}
+const { lang, paths, title, description, noindex = false, jsonLd } = Astro.props;
 const p = profiles[lang];
 const site = Astro.site!;
-const canonical = new URL(homePath(lang), site).href;
+const abs = (path: string) => new URL(path, site).href;
+const canonical = abs(paths[lang] ?? '/');
 const og = await getImage({ src: avatar, width: 1200, height: 1200, format: 'png' });
-const ogUrl = new URL(og.src, site).href;
+const pageTitle = title ?? p.meta.title;
+const pageDescription = description ?? p.meta.description;
 ---
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{p.meta.title}</title>
-    <meta name="description" content={p.meta.description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="alternate" hreflang="en" href={new URL('/', site).href} />
-    <link rel="alternate" hreflang="de" href={new URL('/de/', site).href} />
-    <link rel="alternate" hreflang="x-default" href={new URL('/', site).href} />
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {!noindex && paths.en && <link rel="alternate" hreflang="en" href={abs(paths.en)} />}
+    {!noindex && paths.de && <link rel="alternate" hreflang="de" href={abs(paths.de)} />}
+    {!noindex && paths.en && <link rel="alternate" hreflang="x-default" href={abs(paths.en)} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#1f40be" />
     <meta name="color-scheme" content="light" />
     <meta property="og:type" content="profile" />
-    <meta property="og:title" content={p.meta.title} />
-    <meta property="og:description" content={p.meta.description} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image" content={abs(og.src)} />
     <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'de_DE'} />
     <meta name="twitter:card" content="summary_large_image" />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     <style is:global>html, body { overflow-x: clip; }</style>
   </head>
   <body>

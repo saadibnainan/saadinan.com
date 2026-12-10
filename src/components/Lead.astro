@@ -3,13 +3,13 @@ import { Picture } from 'astro:assets';
 import plotaviz from '../../assets/work/plotaviz.webp';
 import lecturex from '../../assets/work/lecturex.webp';
 import work from '../../content/work.json';
-import { profiles, homePath, type Lang } from '../lib/content';
+import { profiles, casePath as caseOf, type Lang } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const s = profiles[lang].sections;
 const [pv, lx] = work.lead;
 const pt = pv[lang], lt = lx[lang];
-const casePath = (slug: string) => `${homePath(lang)}work/${slug}/`;
+const casePath = (slug: string) => caseOf(lang, slug);
 ---
 <section id="work" class="section container showcase" aria-labelledby="pv-head">
   <h2 class="section__head">{s.work}</h2>

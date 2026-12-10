@@ -1,10 +1,10 @@
 {
   "lang": "de",
   "name": "Mohammad Saad Ibna Inan",
-  "shortName": "Saad Inan",
+  "shortName": "Inan",
   "email": "hi@saadinan.com",
   "meta": {
-    "title": "Saad Inan: Infotronik-Student, der Software ausliefert",
+    "title": "Inan: Infotronik-Student, der Software ausliefert",
     "description": "Student der Infotronic Systems Engineering an der Hochschule Rhein-Waal in Kamp-Lintfort. Offen für Werkstudenten-, Praktikums- und Bachelorarbeitsstellen."
   },
   "nav": {
@@ -16,10 +16,10 @@
   },
   "hero": {
     "head": "Infotronik-Student, der Software ausliefert",
-    "sentence": "Ich bin Saad Inan, offen für Werkstudentenstellen, Praktika und Bachelorarbeiten.",
+    "sentence": "Ich bin Inan, offen für Werkstudentenstellen, Praktika und Bachelorarbeiten.",
     "primary": "E-Mail schreiben",
     "secondary": "Lebenslauf (PDF)",
-    "avatarAlt": "Illustriertes Porträt von Saad Inan mit schwarzer Kappe, Sonnenbrille und schwarzem Hoodie."
+    "avatarAlt": "Illustriertes Porträt von Inan mit schwarzer Kappe, Sonnenbrille und schwarzem Hoodie."
   },
   "openTo": {
     "head": "Offen für",
@@ -80,7 +80,7 @@
   ],
   "skills": [
     {
-      "group": "Sprachen",
+      "group": "Programmierung",
       "items": [
         "Python",
         "TypeScript",
@@ -136,7 +136,7 @@
     "linkedin": "https://www.linkedin.com/in/saadibnainan"
   },
   "footer": {
-    "line": "Saad Inan, Kamp-Lintfort.",
+    "line": "Mohammad Saad Ibna Inan, Kamp-Lintfort.",
     "impressum": "Impressum",
     "privacy": "Datenschutz"
   },
@@ -150,5 +150,27 @@
     "pypi": "PyPI",
     "live": "Live",
     "missing": "Folgt"
+  },
+  "cvPage": {
+    "title": "Lebenslauf: Mohammad Saad Ibna Inan",
+    "print": "Als PDF speichern",
+    "pdf": "PDF herunterladen",
+    "education": "Ausbildung",
+    "contact": "Kontakt"
+  },
+  "case": {
+    "problem": "Das Problem",
+    "built": "Wie es gebaut ist",
+    "back": "Alle Projekte"
+  },
+  "legal": {
+    "impTitle": "Impressum",
+    "privTitle": "Datenschutzerklärung",
+    "addressPending": "Die ladungsfähige Anschrift folgt (c/o-Adresse)."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "line": "Diese Seite gibt es nicht, oder sie ist umgezogen.",
+    "home": "Zur Startseite"
   }
 }

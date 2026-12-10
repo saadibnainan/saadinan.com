@@ -1,0 +1,33 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
+import avatar from '../../assets/avatar/avatar-flat-cutout.png';
+import { profiles } from '../lib/content';
+const en = profiles.en.notFound, de = profiles.de.notFound;
+---
+<Base lang="en" paths={{ en: '/404' }} title={`${en.title} · Inan`} noindex>
+  <Nav lang="en" />
+  <main id="main" class="lost">
+    <div class="hero__field lost__field">
+      <div class="container hero__stage">
+        <div class="lost__text">
+          <h1 class="poster">{en.title}</h1>
+          <p lang="de" class="lost__de">{de.title}</p>
+        </div>
+        <figure class="avatar lost__avatar" data-slot="avatar">
+          <Picture src={avatar} alt="" formats={['avif', 'webp']} widths={[320, 640]} sizes="(min-width: 60rem) 28vw, 60vw" />
+        </figure>
+      </div>
+    </div>
+    <div class="container hero__foot">
+      <p class="lead">{en.line} <span lang="de">{de.line}</span></p>
+      <div class="actions">
+        <a class="btn" href="/">{en.home}</a>
+        <a class="link" href="/de/" lang="de" hreflang="de">{de.home}</a>
+      </div>
+    </div>
+  </main>
+  <Footer lang="en" />
+</Base>
