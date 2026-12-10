@@ -1,0 +1,17 @@
+---
+import { profiles, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profiles[lang];
+---
+<section class="section container" aria-labelledby="open-head">
+  <h2 id="open-head" class="section__head">{p.openTo.head}</h2>
+  <dl class="rows">
+    {p.openTo.rows.map((r) => (
+      <div class="rows__row">
+        <dt>{r.label}</dt>
+        <dd>{r.value ?? <span class="missing" data-missing>{p.sections.missing}</span>}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

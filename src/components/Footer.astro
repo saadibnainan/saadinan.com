@@ -1,0 +1,18 @@
+---
+import { profiles, homePath, otherLang, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profiles[lang];
+const other = otherLang(lang);
+const legal = lang === 'en' ? { imp: '/impressum/', priv: '/privacy/' } : { imp: '/de/impressum/', priv: '/de/datenschutz/' };
+---
+<footer class="footer container">
+  <p class="footer__line">{p.footer.line}</p>
+  <ul class="footer__links">
+    <li><a class="link" href={p.links.github}>GitHub</a></li>
+    <li><a class="link" href={p.links.linkedin}>LinkedIn</a></li>
+    <li><a class="link" href={legal.imp}>{p.footer.impressum}</a></li>
+    <li><a class="link" href={legal.priv}>{p.footer.privacy}</a></li>
+    <li><a class="link" href={homePath(other)} hreflang={other} lang={other}>{p.nav.switchLang}</a></li>
+  </ul>
+</footer>

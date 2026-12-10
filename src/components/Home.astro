@@ -2,6 +2,13 @@
 import Base from '../layouts/Base.astro';
 import Nav from './Nav.astro';
 import Hero from './Hero.astro';
+import OpenTo from './OpenTo.astro';
+import Lead from './Lead.astro';
+import Index from './Index.astro';
+import Experience from './Experience.astro';
+import Skills from './Skills.astro';
+import Close from './Close.astro';
+import Footer from './Footer.astro';
 import type { Lang } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -10,5 +17,12 @@ const { lang } = Astro.props;
   <Nav lang={lang} />
   <main id="main">
     <Hero lang={lang} />
+    <OpenTo lang={lang} />
+    <Lead lang={lang} />
+    <Index lang={lang} />
+    <Experience lang={lang} />
+    <Skills lang={lang} />
+    <Close lang={lang} />
   </main>
+  <Footer lang={lang} />
 </Base>

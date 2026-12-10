@@ -1,0 +1,51 @@
+---
+import { Picture } from 'astro:assets';
+import plotaviz from '../../assets/work/plotaviz.webp';
+import lecturex from '../../assets/work/lecturex.webp';
+import work from '../../content/work.json';
+import { profiles, homePath, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = profiles[lang].sections;
+const [pv, lx] = work.lead;
+const pt = pv[lang], lt = lx[lang];
+const casePath = (slug: string) => `${homePath(lang)}work/${slug}/`;
+---
+<section id="work" class="section container showcase" aria-labelledby="pv-head">
+  <h2 class="section__head">{s.work}</h2>
+  <div class="showcase__top">
+    <h3 id="pv-head" class="project__name">{pv.name}</h3>
+    <p class="project__line">{pt.line}</p>
+  </div>
+  <figure class="shot" data-slot="plotaviz">
+    <Picture src={plotaviz} alt={pt.alt} formats={['avif', 'webp']} widths={[640, 960, 1440, 1920]} sizes="(min-width: 90rem) 84rem, 92vw" />
+  </figure>
+  <ul class="points">
+    {pt.points.map((x) => <li>{x}</li>)}
+  </ul>
+  <div class="project__foot">
+    <code class="install">{pv.install}</code>
+    <div class="actions">
+      <a class="link" href={casePath(pv.slug)}>{s.open}<span class="vh">: {pv.name}</span></a>
+      <a class="link" href={pv.links.source}>{s.source}<span class="vh">: {pv.name}</span></a>
+      <a class="link" href={pv.links.pypi}>{s.pypi}<span class="vh">: {pv.name}</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section container split" aria-labelledby="lx-head">
+  <div class="split__text">
+    <h3 id="lx-head" class="project__name">{lx.name}</h3>
+    <p class="project__line">{lt.line}</p>
+    <ul class="points points--stack">
+      {lt.points.map((x) => <li>{x}</li>)}
+    </ul>
+    <div class="actions">
+      <a class="link" href={casePath(lx.slug)}>{s.open}<span class="vh">: {lx.name}</span></a>
+      <a class="link" href={lx.links.live}>{s.live}<span class="vh">: {lx.name}</span></a>
+    </div>
+  </div>
+  <figure class="shot split__shot" data-slot="lecturex">
+    <Picture src={lecturex} alt={lt.alt} formats={['avif', 'webp']} widths={[640, 960, 1280]} sizes="(min-width: 60rem) 52vw, 92vw" />
+  </figure>
+</section>

@@ -1,8 +1,6 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 
-import react from '@astrojs/react';
-
 export default defineConfig({
   site: 'https://saadinan.com',
   output: 'static',
@@ -17,5 +15,6 @@ export default defineConfig({
   },
 
   image: { responsiveStyles: false },
-  integrations: [react()],
+  // Keep every script an external file, so the strict CSP needs no inline hashes.
+  vite: { build: { assetsInlineLimit: 0 } },
 });

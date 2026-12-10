@@ -1,0 +1,17 @@
+---
+import { profiles, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profiles[lang];
+---
+<section class="section container" aria-labelledby="xp-head">
+  <h2 id="xp-head" class="section__head">{p.sections.experience}</h2>
+  <ol class="rows rows--xp">
+    {p.experience.map((x) => (
+      <li class="rows__row">
+        <span class="rows__when">{x.when ?? <span class="missing" data-missing>{p.sections.missing}</span>}</span>
+        <span><strong>{x.what}</strong><br />{x.where}</span>
+      </li>
+    ))}
+  </ol>
+</section>

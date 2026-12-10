@@ -1,0 +1,23 @@
+---
+import work from '../../content/work.json';
+import { profiles, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const s = profiles[lang].sections;
+---
+<section class="section container" aria-labelledby="more-head">
+  <h2 id="more-head" class="section__head">{s.more}</h2>
+  <ul class="index">
+    {work.index.map((w) => (
+      <li class="index__row">
+        <span class="index__name">{w.name}</span>
+        <span class="index__line">{w[lang]}</span>
+        <span class="index__year">{w.year}</span>
+        <span class="index__links">
+          {w.links.live && <a class="link" href={w.links.live}>{s.live}<span class="vh">: {w.name}</span></a>}
+          {w.links.source && <a class="link" href={w.links.source}>{s.source}<span class="vh">: {w.name}</span></a>}
+        </span>
+      </li>
+    ))}
+  </ul>
+</section>

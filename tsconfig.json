@@ -1,9 +1,7 @@
 {
   "extends": "astro/tsconfigs/strict",
   "compilerOptions": {
-    "resolveJsonModule": true,
-    "jsx": "react-jsx",
-    "jsxImportSource": "react"
+    "resolveJsonModule": true
   },
   "include": [
     ".astro/types.d.ts",

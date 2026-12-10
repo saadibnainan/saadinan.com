@@ -8,13 +8,13 @@ const other = otherLang(lang);
 <a class="skip" href="#main">{lang === 'en' ? 'Skip to content' : 'Zum Inhalt springen'}</a>
 <header class="nav-wrap">
   <nav class="nav container" aria-label={lang === 'en' ? 'Main' : 'Hauptnavigation'}>
-    <a class="wordmark" href={homePath(lang)} aria-label={`${p.shortName}, ${lang === 'en' ? 'home' : 'Startseite'}`}>
-      <span>Saad</span><span>Inan</span>
+    <a class="wordmark" href={homePath(lang)}>
+      <span>Saad</span> <span>Inan</span>
     </a>
     <ul class="nav__links">
-      <li class="nav__wide"><a href="#work">{p.nav.work}</a></li>
+      <li class="nav__wide"><a href={`${homePath(lang)}#work`}>{p.nav.work}</a></li>
       <li class="nav__wide"><a href={cvPath(lang)}>{p.nav.cv}</a></li>
-      <li><a href={homePath(other)} hreflang={other} lang={other} aria-label={p.nav.switchLang}>{p.nav.switchLangShort}</a></li>
+      <li><a href={homePath(other)} hreflang={other} lang={other} aria-label={`${p.nav.switchLangShort}, ${p.nav.switchLang}`}>{p.nav.switchLangShort}</a></li>
       <li><a class="btn" href={`mailto:${p.email}`}>{p.nav.email}</a></li>
     </ul>
   </nav>

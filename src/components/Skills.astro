@@ -1,0 +1,17 @@
+---
+import { profiles, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profiles[lang];
+---
+<section class="section container" aria-labelledby="skills-head">
+  <h2 id="skills-head" class="section__head">{p.sections.skills}</h2>
+  <div class="skills">
+    {p.skills.map((g) => (
+      <div class="skills__group">
+        <h3>{g.group}</h3>
+        <ul>{g.items.map((i) => <li>{i}</li>)}</ul>
+      </div>
+    ))}
+  </div>
+</section>

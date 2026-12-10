@@ -1,15 +1,126 @@
 {
   "lead": [
-    { "slug": "plotaviz", "name": "PlotaViz", "year": "2026", "links": { "pypi": "https://pypi.org/project/plotaviz", "source": "https://github.com/saadibnainan/plotaviz" }, "install": "pip install plotaviz" },
-    { "slug": "lecturex", "name": "LectureX", "year": "2026", "links": { "live": "https://lecturex.app" } }
+    {
+      "slug": "plotaviz",
+      "name": "PlotaViz",
+      "year": "2026",
+      "links": {
+        "pypi": "https://pypi.org/project/plotaviz",
+        "source": "https://github.com/saadibnainan/plotaviz"
+      },
+      "install": "pip install plotaviz",
+      "en": {
+        "line": "A desktop app that picks the right chart for your data, draws it, and hands you the Python that reproduces it.",
+        "points": [
+          "It shows the column types it inferred, and you correct them before anything is drawn.",
+          "It ranks the charts that suit the data and says why it chose each one.",
+          "It runs offline. A language model is optional."
+        ],
+        "alt": "PlotaViz main window: a sales table on the left, a line chart of units sold by region in the middle, ranked chart suggestions on the right."
+      },
+      "de": {
+        "line": "Eine Desktop-App, die das passende Diagramm für Ihre Daten wählt, es zeichnet und den Python-Code dazu liefert.",
+        "points": [
+          "Sie zeigt die erkannten Spaltentypen, und man korrigiert sie, bevor etwas gezeichnet wird.",
+          "Sie ordnet die passenden Diagramme und begründet jede Wahl.",
+          "Sie läuft offline. Ein Sprachmodell ist optional."
+        ],
+        "alt": "PlotaViz-Hauptfenster: links eine Verkaufstabelle, in der Mitte ein Liniendiagramm der Verkäufe nach Region, rechts die vorgeschlagenen Diagramme."
+      }
+    },
+    {
+      "slug": "lecturex",
+      "name": "LectureX",
+      "year": "2026",
+      "links": {
+        "live": "https://lecturex.app"
+      },
+      "en": {
+        "line": "Lectures, rooms and exams in one timetable, for students at Rhine-Waal University.",
+        "points": [
+          "Today: the next class, its room and a live countdown.",
+          "Week: a time grid that flags overlapping courses.",
+          "Calendar: subscribe once and it follows every plan change."
+        ],
+        "alt": "LectureX start page: the timetable promise and its four views on the left, the sign-in form on the right."
+      },
+      "de": {
+        "line": "Vorlesungen, Räume und Prüfungen in einem Stundenplan, für Studierende der Hochschule Rhein-Waal.",
+        "points": [
+          "Heute: die nächste Vorlesung, ihr Raum und ein Countdown.",
+          "Woche: ein Zeitraster, das überlappende Kurse markiert.",
+          "Kalender: einmal abonnieren, und er folgt jeder Planänderung."
+        ],
+        "alt": "Startseite von LectureX: links das Versprechen des Stundenplans und seine vier Ansichten, rechts die Anmeldung."
+      }
+    }
   ],
   "index": [
-    { "name": "CourseCrate", "year": "2026", "en": "Download a whole Moodle course in one click, sorted by section. Firefox and Chrome.", "de": "Einen ganzen Moodle-Kurs mit einem Klick herunterladen, nach Abschnitten sortiert. Firefox und Chrome.", "links": { "live": "https://addons.mozilla.org/en-US/firefox/addon/coursecrate/", "source": "https://github.com/saadibnainan/CourseCrate" } },
-    { "name": "KochiDesk", "year": "2026", "en": "A spare Android phone as a desk panel: clock, system meters, trackpad. My fork of PhoneBox by ersinkoc.", "de": "Ein altes Android-Handy als Schreibtisch-Panel: Uhr, Systemanzeigen, Trackpad. Mein Fork von PhoneBox von ersinkoc.", "links": { "source": "https://github.com/saadibnainan/KochiDesk" } },
-    { "name": "UniCard", "year": "2026", "en": "University cards for HSRW students in one place.", "de": "Die Karten der Hochschule Rhein-Waal an einem Ort.", "links": { "live": "https://hsrwunicard.vercel.app", "source": "https://github.com/saadibnainan/hsrwUniCard" } },
-    { "name": "find-repo", "year": "2026", "en": "Browse any GitHub user's repositories, with a server-side proxy that keeps the token off the client.", "de": "Die Repositories beliebiger GitHub-Nutzer durchsuchen, mit einem Server-Proxy, der das Token vom Client fernhält.", "links": { "source": "https://github.com/saadibnainan/find-repo" } },
-    { "name": "scraperX", "year": "2026", "en": "A web scraper for Linux that runs JavaScript and retries what fails.", "de": "Ein Web-Scraper für Linux, der JavaScript ausführt und Fehlschläge wiederholt.", "links": { "source": "https://github.com/saadibnainan/scraperX" } },
-    { "name": "jsonbrut", "year": "2026", "en": "A JSON viewer and editor with no dependencies.", "de": "Ein JSON-Viewer und -Editor ohne Abhängigkeiten.", "links": { "live": "https://saadibnainan.github.io/jsonbrut/", "source": "https://github.com/saadibnainan/jsonbrut" } },
-    { "name": "AWS account setup", "year": "2025", "en": "IAM users, a cost budget and billing alarms, written up step by step.", "de": "IAM-Nutzer, ein Kostenbudget und Abrechnungsalarme, Schritt für Schritt dokumentiert.", "links": { "source": "https://github.com/saadibnainan/aws-iam-user-setup" } }
+    {
+      "name": "CourseCrate",
+      "year": "2026",
+      "en": "Download a whole Moodle course in one click, sorted by section. Firefox and Chrome.",
+      "de": "Einen ganzen Moodle-Kurs mit einem Klick herunterladen, nach Abschnitten sortiert. Firefox und Chrome.",
+      "links": {
+        "live": "https://addons.mozilla.org/en-US/firefox/addon/coursecrate/",
+        "source": "https://github.com/saadibnainan/CourseCrate"
+      }
+    },
+    {
+      "name": "KochiDesk",
+      "year": "2026",
+      "en": "A spare Android phone as a desk panel: clock, system meters, trackpad. My fork of PhoneBox by ersinkoc.",
+      "de": "Ein altes Android-Handy als Schreibtisch-Panel: Uhr, Systemanzeigen, Trackpad. Mein Fork von PhoneBox von ersinkoc.",
+      "links": {
+        "source": "https://github.com/saadibnainan/KochiDesk"
+      }
+    },
+    {
+      "name": "UniCard",
+      "year": "2026",
+      "en": "University cards for HSRW students in one place.",
+      "de": "Die Karten der Hochschule Rhein-Waal an einem Ort.",
+      "links": {
+        "live": "https://hsrwunicard.vercel.app",
+        "source": "https://github.com/saadibnainan/hsrwUniCard"
+      }
+    },
+    {
+      "name": "find-repo",
+      "year": "2026",
+      "en": "Browse any GitHub user's repositories, with a server-side proxy that keeps the token off the client.",
+      "de": "Die Repositories beliebiger GitHub-Nutzer durchsuchen, mit einem Server-Proxy, der das Token vom Client fernhält.",
+      "links": {
+        "source": "https://github.com/saadibnainan/find-repo"
+      }
+    },
+    {
+      "name": "scraperX",
+      "year": "2026",
+      "en": "A web scraper for Linux that runs JavaScript and retries what fails.",
+      "de": "Ein Web-Scraper für Linux, der JavaScript ausführt und Fehlschläge wiederholt.",
+      "links": {
+        "source": "https://github.com/saadibnainan/scraperX"
+      }
+    },
+    {
+      "name": "jsonbrut",
+      "year": "2026",
+      "en": "A JSON viewer and editor with no dependencies.",
+      "de": "Ein JSON-Viewer und -Editor ohne Abhängigkeiten.",
+      "links": {
+        "live": "https://saadibnainan.github.io/jsonbrut/",
+        "source": "https://github.com/saadibnainan/jsonbrut"
+      }
+    },
+    {
+      "name": "AWS account setup",
+      "year": "2025",
+      "en": "IAM users, a cost budget and billing alarms, written up step by step.",
+      "de": "IAM-Nutzer, ein Kostenbudget und Abrechnungsalarme, Schritt für Schritt dokumentiert.",
+      "links": {
+        "source": "https://github.com/saadibnainan/aws-iam-user-setup"
+      }
+    }
   ]
 }

@@ -1,0 +1,39 @@
+---
+import { profiles, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = profiles[lang];
+---
+<section class="close" aria-labelledby="close-head">
+  <div class="container close__inner">
+    <h2 id="close-head" class="section__head">{p.close.head}</h2>
+    <a class="close__email" href={`mailto:${p.email}`} data-email>{p.email}</a>
+    <div class="actions">
+      <button type="button" class="btn btn--paper" data-copy={p.email} data-done={p.close.copied} hidden>{p.close.copy}</button>
+      <a class="link" href="/cv/Saad-Inan-CV-EN.pdf" hreflang="en">{p.close.cvEn}</a>
+      <a class="link" href="/cv/Saad-Inan-Lebenslauf-DE.pdf" hreflang="de">{p.close.cvDe}</a>
+    </div>
+    <p class="vh" aria-live="polite" data-copy-status></p>
+  </div>
+</section>
+<script>
+  // Copy control: shown only when the Clipboard API exists. Where writing fails
+  // (some in-app browsers), the visible address is selected for a manual copy.
+  const btn = document.querySelector<HTMLButtonElement>('[data-copy]');
+  const status = document.querySelector<HTMLElement>('[data-copy-status]');
+  const email = document.querySelector<HTMLElement>('[data-email]');
+  if (btn && navigator.clipboard) {
+    const label = btn.textContent ?? '';
+    btn.hidden = false;
+    btn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? '');
+        btn.textContent = btn.dataset.done ?? '';
+        if (status) status.textContent = btn.dataset.done ?? '';
+        setTimeout(() => { btn.textContent = label; if (status) status.textContent = ''; }, 2000);
+      } catch {
+        if (email) { const r = document.createRange(); r.selectNodeContents(email); const s = getSelection(); s?.removeAllRanges(); s?.addRange(r); }
+      }
+    });
+  }
+</script>
