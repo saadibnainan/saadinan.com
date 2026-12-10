@@ -4,7 +4,7 @@
   "name": "saadinan",
   "compatibility_date": "2026-12-07",
   "assets": {
-    "directory": "./dist",
+    "directory": "./build/client",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
   },

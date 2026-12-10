@@ -1,0 +1,10 @@
+/* Hallmark · shape: Marquee Hero (swapped from the draw's Stat-Led: no numbers given) · genre: editorial · theme: Grid (deal 1/3, seed personal-portfolio-engineering-student-d55f·nosalt·2026-12-09·r0) · job: hire · draw: 0b9ec7
+ * hero: Ledge · nav: floating bar, squared to radius 0 · footer: statement · imagery: the user's flat avatar, cut out, full colour · signature: the avatar standing on the ultramarine ledge under a poster-scale head
+ * axes: light/grotesk-sans/cool · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: P, "student who ships" is a claim; the case studies below the hero carry the proof, so the hero stays short and points at them */
+/* Hallmark · waive 44c · avatar and head both stand on the field's base line · in the Ledge hero the avatar stands on the ultramarine ledge and the head rests at its base, so their feet align, not their centres */
+/* Hallmark · waive 26b · Button and Link are Astryx components with their pressed and disabled states built in · this page writes no control of its own; every link and button here is an Astryx component whose states ship in astryx.css */
+/* The page itself is built from Astryx components and the Grid theme (src/themes/grid). This file holds only
+   what Hallmark requires in CSS and Astryx leaves to the page: the stamp, the page canvas and the focus rule. */
+html, body { overflow-x: clip; background: var(--color-background-body); }
+:focus-visible { outline-color: var(--focus-outline-color); }
