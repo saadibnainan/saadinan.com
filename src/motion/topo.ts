@@ -2,7 +2,7 @@
 // Vanilla port of PrequelUI Animate "TopographicLines" (MIT, https://prequeluianimate.terravidhal.me),
 // same port as secondpostcode.com's topo.js, typed and on this site's tokens: minor lines in ink,
 // every fifth line in the signal brick. The terrain breathes slowly; a mouse raises a local peak and a
-// click sends out a ripple. Paused off screen and in background tabs; reduced motion draws one still frame.
+// tap or click sends out a ripple. Paused off screen and in background tabs; reduced motion draws one still frame.
 // No JS: no canvas, nothing lost.
 import { reduced } from './env';
 
@@ -43,6 +43,7 @@ export function topo() {
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const pointer = { x: 0, y: 0, sx: 0, sy: 0, raise: 0, target: 0, placed: false };
   let ripples: Ripple[] = [], time = 0, inView = true, frame = 0, w = 0, h = 0, dpr = 1;
+  let field = new Float32Array(0), fade: CanvasGradient | null = null;
   let ink = '#f0eee9', signal = '#d9472b';
   const readColors = () => {
     const cs = getComputedStyle(host);
@@ -53,7 +54,7 @@ export function topo() {
   const draw = () => {
     if (w < 2 || h < 2) return;
     const cols = Math.ceil(w / CELL) + 1, rows = Math.ceil(h / CELL) + 1;
-    const field = new Float32Array(cols * rows);
+    if (field.length !== cols * rows) field = new Float32Array(cols * rows); // reused across frames
     const tz = time * 0.00008, reach = Math.hypot(w, h) * 0.8;
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
@@ -72,28 +73,34 @@ export function topo() {
     }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, w, h);
+    // Each cell once: only the levels that actually cross it (was: every cell tested for all 27 levels).
     const step = 1.8 / LEVELS, minor = new Path2D(), major = new Path2D();
-    for (let li = -LEVELS; li <= LEVELS; li++) {
-      const lv = li * step, path = li % 5 === 0 ? major : minor;
-      for (let r = 0; r < rows - 1; r++) {
-        for (let c = 0; c < cols - 1; c++) {
-          const a = field[r * cols + c], b = field[r * cols + c + 1], cc = field[(r + 1) * cols + c + 1], d = field[(r + 1) * cols + c];
-          if (lv < Math.min(a, b, cc, d) || lv > Math.max(a, b, cc, d)) continue;
-          contour(path, c * CELL, r * CELL, CELL, a, b, cc, d, lv);
-        }
+    for (let r = 0; r < rows - 1; r++) {
+      for (let c = 0; c < cols - 1; c++) {
+        const a = field[r * cols + c], b = field[r * cols + c + 1], cc = field[(r + 1) * cols + c + 1], d = field[(r + 1) * cols + c];
+        const lo = Math.max(-LEVELS, Math.ceil(Math.min(a, b, cc, d) / step));
+        const hi = Math.min(LEVELS, Math.floor(Math.max(a, b, cc, d) / step));
+        for (let li = lo; li <= hi; li++) contour(li % 5 === 0 ? major : minor, c * CELL, r * CELL, CELL, a, b, cc, d, li * step);
       }
     }
     ctx.lineCap = ctx.lineJoin = 'round';
     ctx.strokeStyle = ink; ctx.globalAlpha = 0.13; ctx.lineWidth = 1; ctx.stroke(minor);
     ctx.strokeStyle = signal; ctx.globalAlpha = 0.45; ctx.lineWidth = 1.4; ctx.stroke(major);
     ctx.globalAlpha = 1;
+    // Fade toward the hero's foot, in the canvas (a CSS mask re-composites the whole canvas every frame).
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = fade ??= (() => { const g = ctx.createLinearGradient(0, h * 0.55, 0, h); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,1)'); return g; })();
+    ctx.fillRect(0, h * 0.55, w, h * 0.45);
+    ctx.globalCompositeOperation = 'source-over';
   };
 
   // The canvas reaches up behind the nav, beyond the host's box: measure the canvas itself.
   const resize = () => {
     const rect = canvas.getBoundingClientRect();
-    dpr = Math.max(1, Math.min(devicePixelRatio || 1, 2));
     w = rect.width; h = rect.height;
+    // Faint 1px lines need no more than ~4 million backing pixels; caps the cost on 4K screens.
+    dpr = Math.max(1, Math.min(devicePixelRatio || 1, 2, Math.sqrt(4e6 / Math.max(1, w * h))));
+    fade = null;
     const cw = Math.max(1, Math.round(w * dpr)), ch = Math.max(1, Math.round(h * dpr));
     if (canvas.width !== cw || canvas.height !== ch) { canvas.width = cw; canvas.height = ch; }
     draw();
@@ -118,7 +125,7 @@ export function topo() {
     if (playing()) { last = performance.now(); frame = requestAnimationFrame(tick); } else draw();
   };
 
-  const local = (e: PointerEvent) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
+  const local = (e: MouseEvent) => { const r = canvas.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
   host.addEventListener('pointermove', (e) => {
     if (reduced() || !fine.matches) return; // touch scrolling should not drag a peak around
     const { x, y } = local(e);
@@ -126,7 +133,8 @@ export function topo() {
     pointer.x = x; pointer.y = y; pointer.target = 1;
   });
   host.addEventListener('pointerleave', () => { pointer.target = 0; });
-  host.addEventListener('pointerdown', (e) => {
+  // A tap or click, never pointerdown: on a phone every swipe that starts on the hero is a pointerdown.
+  host.addEventListener('click', (e) => {
     if (reduced() || (e.target as Element).closest('a, button')) return;
     const { x, y } = local(e);
     ripples = [...ripples.slice(-3), { x, y, start: time }];

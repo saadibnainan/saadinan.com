@@ -1,4 +1,4 @@
-// Small controls: theme switch, nav hairline and capsule on scroll, copy buttons.
+// Small controls: theme switch, the capsule nav on scroll, copy buttons.
 export function themeToggle() {
   const btn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
   if (!btn) return;
@@ -14,24 +14,27 @@ export function themeToggle() {
   });
 }
 
-// From the first scroll the bar lifts into a floating capsule (like secondpostcode.com): the same nav, restyled,
-// so there is never a second copy of the links. data-settled marks that it has been a capsule once, so
-// the bar's return animation plays on the way back up but not on first load.
+// The bar scrolls away with the page; once it is fully out of view the same row is pinned as a floating
+// capsule (like secondpostcode.com), so there is never a second copy of the links and nothing reshapes in
+// view. A 24px band between "off" and "on" stops it flickering when the scroll rests near the edge.
 export function navScroll() {
   const nav = document.querySelector<HTMLElement>('.nav');
   if (!nav) return;
   let ticking = false;
+  let barH = nav.offsetHeight;
   const update = () => {
     const y = window.scrollY;
-    nav.toggleAttribute('data-scrolled', y > 8);
-    const cap = y > 8; // the bar is transparent, so content must never slide under it: capsule from the first scroll
-    if (cap !== nav.hasAttribute('data-capsule')) {
-      nav.toggleAttribute('data-capsule', cap);
-      if (cap) nav.setAttribute('data-settled', '');
+    const on = nav.hasAttribute('data-capsule');
+    if (!on) barH = nav.offsetHeight;
+    const want = on ? y > barH : y > barH + 24;
+    if (want !== on) {
+      if (want) nav.style.setProperty('--nav-hold', `${barH}px`);
+      nav.toggleAttribute('data-capsule', want);
     }
     ticking = false;
   };
   addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', () => { if (!nav.hasAttribute('data-capsule')) barH = nav.offsetHeight; }, { passive: true });
   update();
 }
 
