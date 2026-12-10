@@ -54,9 +54,11 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .nav-links { display: flex; align-items: center; gap: var(--space-lg); margin-left: auto; }
 .nav-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; min-width: 2.75rem; padding-inline: var(--space-2xs); text-decoration: none; color: var(--color-ink-2); font-size: var(--text-md); }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-signal); text-underline-offset: 0.3em; }
-.theme-toggle { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: var(--radius-card); background: transparent; color: var(--color-ink); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
-.theme-toggle:hover { background: var(--color-paper-3); }
-.tt-disc { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.theme-toggle { display: inline-grid; place-items: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: var(--radius-card); background: transparent; color: var(--color-ink-2); cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out); }
+/* Same colour as the nav links; the hover box only where a pointer hovers, so it never sticks after a tap on a phone */
+@media (hover: hover) { .theme-toggle:hover { background: var(--color-paper-3); color: var(--color-ink); } }
+.theme-toggle svg { width: 1.25rem; height: 1.25rem; }
+.tt-disc { fill: none; stroke: currentColor; stroke-width: 1.75; }
 .tt-half { fill: currentColor; transform-origin: 12px 12px; transition: transform var(--dur-long) var(--ease-in-out); }
 [data-theme="light"] .tt-half { transform: rotate(180deg); }
 .nav-cta { min-height: 2.75rem; }

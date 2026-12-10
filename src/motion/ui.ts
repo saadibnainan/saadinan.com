@@ -8,6 +8,7 @@ export function themeToggle() {
   btn.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     try { localStorage.setItem('theme', root.dataset.theme); } catch {}
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')?.setAttribute('content', root.dataset.theme === 'light' ? '#f0eee9' : '#151310');
     label();
     document.dispatchEvent(new CustomEvent('themechange'));
   });
