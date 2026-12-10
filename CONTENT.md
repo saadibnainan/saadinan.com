@@ -31,7 +31,7 @@ The same text is also in `content/*.json`, ready to load into any build. Real im
    - Plain, short sentences.
    - Facts over adjectives; no "passionate", "innovative" or "cutting-edge".
    - About 80 words per screen at most.
-   - The German needs a review by a fluent speaker before launch.
+   - The German was reviewed by a fluent speaker (Inan confirmed 2026-12-10); have new German copy checked the same way.
 
 ---
 
@@ -368,7 +368,7 @@ Metadata has been stripped from both avatars. Take new pictures only from public
 
 ## 11. Still missing (fill in before launch)
 
-Filled on 2026-12-10: start (available now), venture years (2026), German review (done by Claude at Inan's request, no native-speaker pass), privacy notice rewritten, Cloudflare Web Analytics on. Where: anywhere in Germany.
+Filled on 2026-12-10: start (available now), venture years (2026), German review (Claude first, then a fluent speaker, confirmed 2026-12-10), phone tests in in-app browsers and a real contact-form message (Inan, 2026-12-10), privacy notice rewritten, Cloudflare Web Analytics on. Where: anywhere in Germany.
 
 1. **Facts to confirm:** Kamp-Lintfort as the location.
 2. **Possible additions:** whether Daffodil International University, the University of Minnesota certificate, Bengali (native) and Cloudflare experience belong on the site. They are off for now.

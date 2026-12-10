@@ -27,7 +27,7 @@ Turnstile and Resend secrets set. Every path is `noindex` until the Impressum ha
 `content/legal.json`, delete the `X-Robots-Tag: noindex` line under `/*` in `public/_headers`, then `npm run deploy`
 (`check-content` fails the build if the two disagree).
 
-Still open: a fluent German review of the DE copy, and CONTENT.md §11.
+Still open: the c/o address (then lift noindex), an embedded or hardware project (Inan will supply it), and CONTENT.md §11.
 
 ## Private strings
 `.banned.local` (gitignored) lists strings that must never appear in the built site, one per line, such as the home
