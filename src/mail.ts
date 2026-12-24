@@ -9,7 +9,7 @@ export interface Submission { name: string; email: string; role: string; message
 export interface Mail { subject: string; html: string; text: string }
 
 const C = { ink: '#141312', paper: '#F0EEE9', card: '#FFFFFF', muted: '#6B6862', rule: '#E4E1DA', brick: '#B73821' };
-const FONT = "'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
+const FONT = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif";
 const LOGO = 'https://media.saadinan.com/mail/mark-192.png';
 const SITE = 'https://saadinan.com';
 
