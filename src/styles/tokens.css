@@ -6,7 +6,7 @@
   /* Type scale, reviewed 2026-12-10 against Apple's HIG (typography.md): body 16-17 px, one display size per page,
      each level clearly below the one above, and every display size small enough that the longest word fits a 240 px screen. */
   --text-display-s: clamp(1.75rem, 2vw + 1.25rem, 3rem);
-  --text-display: clamp(1.75rem, 4vw + 1.25rem, 5.25rem);
+  --text-display: clamp(1.625rem, 3.6vw + 1.1rem, 4.625rem);
   --text-section: clamp(2rem, 1.5vw + 1.25rem, 3rem);
   --text-project: clamp(1.625rem, 1vw + 1.25rem, 2.5rem);
   --text-title: clamp(1.25rem, 0.5vw + 1rem, 1.5rem);
@@ -41,12 +41,13 @@
   --color-success: oklch(78% 0.12 150);
   --color-trace: oklch(40% 0.01 70);
 
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-outlier: "JetBrains Mono", ui-monospace, monospace; /* one role: code (the pip install command) */ /* taste-skill-ignore: code only */
+  --stretch-display: 118%; /* Archivo set wide: the site's own voice */
+  --font-display: "Archivo Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: "IBM Plex Mono", ui-monospace, monospace; /* one role: code (the pip install command) */ /* taste-skill-ignore: code only */
 
   --radius-sm: 4px; --radius-card: 8px; --radius-lg: 14px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
-  --tracking-display: -0.04em;
+  --tracking-display: -0.03em;
   color-scheme: dark;
 }
 [data-theme="light"] {

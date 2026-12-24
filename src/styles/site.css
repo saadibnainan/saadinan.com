@@ -1,5 +1,5 @@
 /* Hallmark · shape: the board, one trace routed through every section · genre: modern-minimal · theme: custom · job: hire · idea: "One trace leaves the pad of the n in his mark, passes every project and ends on his email address." · vibe: "ink board, one brick trace, plain facts"
- * paper: oklch(18.7% 0.006 68) · accent: oklch(52.6% 0.167 33) · display: Space Grotesk · body: Inter · hero: the headline at poster scale on seven columns, the avatar rising from the hero's foot on five · nav: the mark as the trace origin at left, three quiet links and a theme switch, the one email action at right · footer: one line of name and place beside a row of links · imagery: the product (muted loops of the real apps, captures of the live sites) and the user's avatar · signature: the trace drawing itself down the page as you scroll, lighting each section's pad and ending at the email address
+ * paper: oklch(18.7% 0.006 68) · accent: oklch(52.6% 0.167 33) · display: Archivo, set wide · body: IBM Plex Sans · hero: the headline at poster scale on seven columns, the avatar rising from the hero's foot on five · nav: the mark as the trace origin at left, three quiet links and a theme switch, the one email action at right · footer: one line of name and place beside a row of links · imagery: the product (muted loops of the real apps, captures of the live sites) and the user's avatar · signature: the trace drawing itself down the page as you scroll, lighting each section's pad and ending at the email address
  * axes: dark/grotesk-heavy/warm · posture: Restrained · contrast: pass · fold: pass · copy: verbatim (CONTENT.md, the owner's handbook, fixes every line) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the hero could be any student; the trace starts at the pad of his own logo and the work shows his real apps running, not described */
 /* Hallmark · dismissed 77 · the six sections sit inside div.board, the wrapper the trace is drawn in, so the counter sees one block; the page has hero, open to, work, more work, experience, skills and the close */
@@ -13,7 +13,7 @@
 
 /* ---------- Page ---------- */
 html { scroll-padding-top: var(--space-3xl); }
-body { font-feature-settings: "ss01", "cv11"; }
+body { }
 @view-transition { navigation: auto; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-short); }
 /* opening a project: its picture and its name travel into the project page */
@@ -57,7 +57,7 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .nav { position: relative; z-index: var(--z-sticky-nav); background: transparent; }
 .nav-row { display: flex; align-items: center; gap: 16px; min-height: var(--nav-h); }
 .nav-home { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; text-decoration: none; color: var(--color-ink); }
-.nav-word { font-family: var(--font-display); font-weight: 700; font-size: var(--nav-text); line-height: 1; letter-spacing: -0.02em; }
+.nav-word { font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 700; font-size: var(--nav-text); line-height: 1; letter-spacing: -0.02em; }
 .nav-links { display: flex; align-items: center; gap: clamp(8px, 2vw, 28px); margin-left: auto; }
 .nav-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding-inline: 4px; text-decoration: none; color: var(--color-ink-2); font-size: var(--nav-text); }
 .nav-links a:hover, .nav-links a[aria-current="page"] { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-signal); text-underline-offset: 0.3em; }
@@ -109,8 +109,9 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .hero > .container { position: relative; z-index: 1; }
 .hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); align-items: end; min-height: min(calc(100svh - var(--nav-h)), 62.5rem); }
 .hero-text { grid-column: 1 / span 7; align-self: center; padding-block: var(--space-2xl); position: relative; z-index: var(--z-raised); }
-.hero-head { font-size: var(--text-display); line-height: 1; max-width: 12ch; }
-.hero-head:lang(de) { font-size: calc(var(--text-display) * 0.85); max-width: 14ch; }
+/* hyphens off: the wide face would split the headline inside a word ("Soft-ware") */
+.hero-head { font-size: var(--text-display); line-height: 1; max-width: 12ch; hyphens: manual; }
+.hero-head:lang(de) { font-size: calc(var(--text-display) * 0.85); max-width: 16ch; }
 .hero-sentence { margin-top: var(--space-lg); font-size: var(--text-lead); color: var(--color-ink-2); max-width: 34ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-xl); }
 .hero-figure { grid-column: 8 / -1; margin: 0; align-self: end; position: relative; }
@@ -151,7 +152,7 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .open-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); }
 .open-grid > .section-head { grid-column: 1 / span 4; }
 .open-body { grid-column: 5 / -1; background: var(--color-paper-2); border-radius: var(--radius-lg); padding: var(--space-xl); display: grid; gap: var(--space-xl); }
-.open-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.02em; }
+.open-roles { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-xl); font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 500; font-size: var(--text-title); line-height: 1.25; letter-spacing: -0.02em; }
 .open-roles a { display: inline-flex; align-items: center; min-height: 2.75rem; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; }
 .open-roles a:hover { color: var(--color-signal); }
 .open-pick { margin-top: var(--space-2xs); color: var(--color-muted); font-size: var(--text-sm); }
@@ -192,7 +193,7 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .lead-line { margin-top: var(--space-lg); font-size: var(--text-lead); line-height: 1.45; }
 .lead-points { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: grid; gap: var(--space-md); counter-reset: pt; }
 .lead-points li { counter-increment: pt; display: grid; grid-template-columns: 2rem minmax(0, 1fr); color: var(--color-ink-2); }
-.lead-points li::before { content: counter(pt); font-family: var(--font-display); font-weight: 700; color: var(--color-signal); font-variant-numeric: tabular-nums; }
+.lead-points li::before { content: counter(pt); font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 700; color: var(--color-signal); font-variant-numeric: tabular-nums; }
 .lead-links { list-style: none; margin: var(--space-xl) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-lg); }
 .link-strong { font-weight: 500; text-decoration-color: var(--color-signal); text-decoration-thickness: 2px; }
 @media (max-width: 60rem) {
@@ -231,7 +232,7 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .card[data-shot="kochidesk"] .card-media > * { object-position: 78% 50%; }
 .card[data-shot="scraperx"] .card-media > *, .card[data-shot="findrepo"] .card-media > * { object-position: left center; }
 .card-media::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--color-rule); }
-.card-alarms text { font-family: var(--font-mono); font-size: 15px; fill: var(--color-muted); }
+.card-alarms text { font-family: var(--font-outlier); font-size: 15px; fill: var(--color-muted); }
 .card-alarms .ca-line { stroke: var(--color-rule); stroke-dasharray: 5 7; fill: none; }
 .card-alarms .ca-cost { stroke: var(--color-signal); stroke-width: 3; stroke-linejoin: round; fill: none; }
 .card-alarms circle { fill: var(--color-paper-2); stroke: var(--color-signal); stroke-width: 3; }
@@ -284,7 +285,7 @@ button.pin::after { background: var(--color-muted); }
 .chip-die::before { content: ""; position: absolute; top: var(--space-md); left: var(--space-md); width: 10px; height: 10px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--color-signal); }
 .chip-label { text-align: center; color: var(--color-muted); font-size: var(--text-sm); }
 .chip-die ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
-.chip-die a { display: block; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-card); text-align: center; text-decoration: none; font-family: var(--font-display); font-weight: 600; color: var(--color-ink-2); box-shadow: inset 0 0 0 1px var(--color-rule); transition: color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.chip-die a { display: block; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-card); text-align: center; text-decoration: none; font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 600; color: var(--color-ink-2); box-shadow: inset 0 0 0 1px var(--color-rule); transition: color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
 .chip-die a[data-on] { color: var(--color-ink); box-shadow: inset 0 0 0 2px var(--color-signal); }
 .chip-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 1; }
 .chip-wires path { fill: none; stroke: var(--color-signal); stroke-width: 2; stroke-linejoin: round; }
@@ -300,7 +301,7 @@ button.pin::after { background: var(--color-muted); }
 /* ---------- Close: the paper changes ---------- */
 .close { margin-top: var(--section-gap); padding-block: var(--section-gap-s); background: var(--color-paper-2); }
 .close-mail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-lg) var(--space-xl); margin-top: var(--space-xl); }
-.close-address { font-family: var(--font-display); font-weight: 700; font-size: var(--text-email); letter-spacing: -0.03em; line-height: 1; text-decoration: none; overflow-wrap: anywhere; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 3px; text-underline-offset: 0.12em; user-select: all; }
+.close-address { font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 700; font-size: var(--text-email); letter-spacing: -0.03em; line-height: 1; text-decoration: none; overflow-wrap: anywhere; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-signal); text-decoration-thickness: 3px; text-underline-offset: 0.12em; user-select: all; }
 .close-address:hover { color: var(--color-ink-2); }
 .close-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-2xl); margin-top: var(--space-3xl); }
 .close-side { grid-column: 1 / span 4; display: grid; grid-template-rows: auto 1fr; gap: var(--space-xl); }
@@ -383,7 +384,7 @@ button.pin::after { background: var(--color-muted); }
 .case-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap-columns); row-gap: var(--space-xl); margin-top: var(--section-gap-s); }
 .case-grid > h2 { grid-column: 1 / span 4; font-size: var(--text-project); }
 .case-grid > .case-body { grid-column: 5 / -1; }
-.case-problem { font-family: var(--font-display); font-weight: 500; font-size: var(--text-title); line-height: 1.3; letter-spacing: -0.02em; max-width: 34ch; }
+.case-problem { font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 500; font-size: var(--text-title); line-height: 1.3; letter-spacing: -0.02em; max-width: 34ch; }
 .case-parts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xl) var(--gap-columns); counter-reset: part; }
 .case-parts li { counter-increment: part; border-top: 2px solid var(--color-signal); padding-top: var(--space-md); }
 .case-parts h3 { font-size: var(--text-title); }
@@ -400,7 +401,7 @@ button.pin::after { background: var(--color-muted); }
 .case { padding-bottom: 0; }
 .case-next { margin-top: var(--section-gap-s); }
 .case-next-label { color: var(--color-muted); }
-.case-next-link { display: inline-block; margin-top: var(--space-xs); font-family: var(--font-display); font-weight: 700; font-size: var(--text-display-s); letter-spacing: var(--tracking-display); line-height: 1.1; text-decoration-color: var(--color-signal); text-decoration-thickness: 3px; }
+.case-next-link { display: inline-block; margin-top: var(--space-xs); font-family: var(--font-display); font-stretch: var(--stretch-display); font-weight: 700; font-size: var(--text-display-s); letter-spacing: var(--tracking-display); line-height: 1.1; text-decoration-color: var(--color-signal); text-decoration-thickness: 3px; }
 .case-next-line { margin-top: var(--space-sm); color: var(--color-ink-2); max-width: 52ch; }
 .case-back { margin-top: var(--space-xl); }
 .close-line { margin-top: var(--space-md); font-size: var(--text-lead); color: var(--color-ink-2); max-width: 52ch; }
