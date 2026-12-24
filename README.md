@@ -25,11 +25,9 @@ The loops are muted (`-an` in the encode), so no music is distributed. If a vers
 
 ## Status (2026-12-10)
 Live on saadinan.com and www (Worker `saadinan-v2`, custom domains in `wrangler.jsonc`), media on R2 at media.saadinan.com,
-Turnstile and Resend secrets set. Every path is `noindex` until the Impressum has its c/o address: put the address lines in
-`content/legal.json`, delete the `X-Robots-Tag: noindex` line under `/*` in `public/_headers`, then `npm run deploy`
-(`check-content` fails the build if the two disagree).
+Turnstile and Resend secrets set. The site is indexable since 2026-12-24; only the Impressum, which shows the address from the git-ignored `.address.local`, is `noindex`.
 
-Still open: the c/o address (then lift noindex), an embedded or hardware project (Inan will supply it), and CONTENT.md §11.
+Still open: an embedded or hardware project (Inan will supply it), and CONTENT.md §11.
 
 ## Private strings
 `.banned.local` (gitignored) lists strings that must never appear in the built site, one per line, such as the home

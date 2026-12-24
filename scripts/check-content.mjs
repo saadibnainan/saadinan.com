@@ -16,11 +16,13 @@ async function walk(dir) {
 await walk(root);
 const problems = [];
 const banned = await readFile('.banned.local', 'utf8').then((t) => t.split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'))).catch(() => []);
-const legal = JSON.parse(await readFile('content/legal.json', 'utf8'));
+const address = await readFile('.address.local', 'utf8').then((t) => t.split('\n').map((l) => l.trim()).filter(Boolean)).catch(() => []);
 const headers = await readFile(join(root, '_headers'), 'utf8');
 const noindexAll = /^\/\*\s*\n(?:[ \t]+.*\n)*?[ \t]+X-Robots-Tag:\s*noindex/m.test(headers);
-if (!legal.address.length && !noindexAll) problems.push('_headers: the Impressum has no address yet, so /* must carry X-Robots-Tag: noindex');
-if (legal.address.length && noindexAll) problems.push('_headers: the Impressum address is in; remove the X-Robots-Tag: noindex line under /*');
+if (!address.length && !noindexAll) problems.push('.address.local is missing, so the Impressum would ship without its address');
+if (address.length && noindexAll) problems.push('_headers: the Impressum address is in; remove the X-Robots-Tag: noindex line under /*');
+const impressum = ['/impressum/', '/de/impressum/'];
+for (const p of impressum) if (!headers.includes(`\n${p}*\n  X-Robots-Tag: noindex`)) problems.push(`_headers: ${p}* must stay noindex, it shows the home address`);
 const manifest = await readFile(join(root, 'site.webmanifest'), 'utf8');
 if (/Saad Inan/.test(manifest)) problems.push('site.webmanifest: "Saad Inan" (the site says Inan, or the full name)');
 const pages = new Set(files.map((f) => '/' + relative(root, f).replace(/index\.html$/, '').replace(/\\/g, '/')));
@@ -34,7 +36,7 @@ for (const f of files) {
   const text = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<[^>]+>/g, ' ');
   const page = '/' + relative(root, f).replace(/index\.html$/, '');
   if (/contact@saadibnainan\.tech/i.test(html)) problems.push(`${page}: the retired address contact@saadibnainan.tech`);
-  for (const b of banned) if (html.toLowerCase().includes(b.toLowerCase())) problems.push(`${page}: a string from .banned.local (private; use a c/o address in the Impressum)`);
+  for (const b of banned) if (!impressum.includes(page) && html.toLowerCase().includes(b.toLowerCase())) problems.push(`${page}: a string from .banned.local (private; only the Impressum may show the address)`);
   if (/\bSaad Inan\b/.test(text)) problems.push(`${page}: "Saad Inan" (the site says Inan, or the full name)`);
   if (/href="tel:/i.test(html) || /(\+\d{1,3}[\s.-]?)?\(?\d{2,5}\)?[\s.-]\d{3,4}[\s.-]\d{3,5}/.test(text)) problems.push(`${page}: looks like a phone number`);
   if (page !== '/404.html' && !twinOf(page).endsWith('.html') && !pages.has(twinOf(page))) problems.push(`${page}: no twin page at ${twinOf(page)}`);

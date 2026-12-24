@@ -7,6 +7,8 @@ media-out/
 public/media
 .hallmark/shots/
 .banned.local
+# the Impressum address: published on the site, kept out of this public repo
+.address.local
 # local inspection screenshots
 .taste-skill/
 # the showcase masters carry music (CC BY) and app captures; only the README is kept

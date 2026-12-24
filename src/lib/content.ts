@@ -3,7 +3,6 @@ import en from '../../content/profile.en.json';
 import de from '../../content/profile.de.json';
 import work from '../../content/work.json';
 import cases from '../../content/cases.json';
-import legal from '../../content/legal.json';
 import site from '../../content/site.json';
 import media from '../data/media.json';
 
@@ -12,7 +11,7 @@ export const langs: Lang[] = ['en', 'de'];
 
 export const profile = (lang: Lang) => (lang === 'de' ? de : en);
 export const copy = (lang: Lang) => site[lang];
-export { work, cases, legal };
+export { work, cases };
 
 /** Path in a language: '/work/plotaviz/' -> '/de/work/plotaviz/'. Privacy has its own German slug. */
 export function localPath(lang: Lang, path: string): string {

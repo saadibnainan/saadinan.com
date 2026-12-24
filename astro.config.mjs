@@ -23,7 +23,7 @@ export default defineConfig({
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   vite: { build: { assetsInlineLimit: 0 } },
   integrations: [
-    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } }, filter: (p) => !p.includes('/404') && !p.includes('/thanks') }),
+    sitemap({ i18n: { defaultLocale: 'en', locales: { en: 'en', de: 'de' } }, filter: (p) => !p.includes('/404') && !p.includes('/thanks') && !p.includes('/impressum') }),
     dropLocalMedia,
   ],
 });

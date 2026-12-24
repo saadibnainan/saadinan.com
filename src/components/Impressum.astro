@@ -1,10 +1,14 @@
 ---
-import { profile, copy, legal, localPath, type Lang } from '../lib/content';
+import { existsSync, readFileSync } from 'node:fs';
+import { profile, copy, localPath, type Lang } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = profile(lang);
 const t = copy(lang).impressum;
-const address = legal.address as string[];
+// One line per row; the file is git-ignored because this repo is public (README, Private strings).
+const file = '.address.local';
+const lines = existsSync(file) ? readFileSync(file, 'utf8').split('\n').map((l) => l.trim()).filter(Boolean) : [];
+const address = lang === 'de' ? lines.map((l) => (l === 'Germany' ? 'Deutschland' : l)) : lines;
 ---
 <article class="page">
   <div class="container prose">

@@ -318,13 +318,12 @@ These are drafts, not legal advice. The German version is binding; the English p
   - EN: Information under § 5 of the German Digital Services Act (DDG).
   - DE: Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG).
 - **Responsible for this website / Verantwortlich für diese Website:**
-  - Mohammad Saad Ibna Inan, then a c/o postal address. Inan does not want his home address public (decided 2026-12-10); never publish it.
-  - Until the c/o address exists, show: "The postal address for service follows (c/o address)." / "Die ladungsfähige Anschrift folgt (c/o-Adresse)."
-  - The address lines go in `content/legal.json` → `address`.
+  - Mohammad Saad Ibna Inan, then the postal address. Decided 2026-12-24: Inan's own address, on the two Impressum pages only (this replaces the c/o plan of 2026-12-10).
+  - The lines live in `.address.local`, which is git-ignored because this repo is public. Never write the address in a tracked file. `check-content` fails if it appears on any other page.
 - **Contact / Kontakt:**
   - EN: Email: hi@saadinan.com · Contact form: on the homepage (link to /#contact)
   - DE: E-Mail: hi@saadinan.com · Kontaktformular: auf der Startseite (Link auf /de/#contact)
-- **Until the c/o address is in,** every path is served with `X-Robots-Tag: noindex` (`public/_headers`). The build fails if that line and `content/legal.json` disagree; remove the line when the address goes in.
+- **Search:** the site is indexable; the two Impressum pages stay `noindex` and out of the sitemap (`public/_headers`, `astro.config.mjs`).
 - **Responsible for content / Verantwortlich für den Inhalt:**
   - EN: Mohammad Saad Ibna Inan, at the address above (§ 18 (2) MStV).
   - DE: Mohammad Saad Ibna Inan, Anschrift wie oben (§ 18 Abs. 2 MStV).
