@@ -37,7 +37,21 @@ export function contactForm() {
     });
     return loading;
   };
-  form.addEventListener('focusin', () => { loadTurnstile().catch(() => {}); }, { once: true });
+  // Only a field counts as starting: picking a role up the page moves focus to the form's heading, not into it.
+  form.addEventListener('focusin', (e) => { if ((e.target as Element).matches('input, select, textarea')) loadTurnstile().catch(() => {}); });
+
+  // "Open to": a role link selects its topic here; the link itself does the scrolling.
+  const topic = form.querySelector<HTMLSelectElement>('#cf-role');
+  document.querySelectorAll<HTMLAnchorElement>('[data-role]').forEach((a) => a.addEventListener('click', () => {
+    if (!topic) return;
+    topic.selectedIndex = Number(a.dataset.role);
+    const field = topic.closest('.field')!;
+    field.removeAttribute('data-picked');
+    void (field as HTMLElement).offsetWidth; // restart the mark when another role is picked
+    field.setAttribute('data-picked', '');
+    // after the browser's own jump to #write, which would clear the focus again
+    setTimeout(() => form.querySelector<HTMLElement>('.form-head')?.focus({ preventScroll: true }), 60);
+  }));
 
   const setErr = (el: HTMLInputElement | HTMLTextAreaElement, text: string) => {
     const out = form.querySelector<HTMLElement>(`#${el.id}-err`);
@@ -77,6 +91,7 @@ export function contactForm() {
       if (res.ok && data.ok) {
         form.setAttribute('data-sent', '');
         say(msg.sent, 'ok');
+        document.dispatchEvent(new CustomEvent('trace:pulse'));
         status.focus?.();
       } else {
         say(data.error === 'rate' ? msg.rate : data.error === 'captcha' ? msg.captcha : msg.server, 'err');

@@ -19,14 +19,16 @@ interface Props {
   /** Set on the home page so the nav's work link is an in-page anchor. */
   home?: boolean;
   bare?: boolean;
+  /** The link-preview picture; project pages bring their own (scripts/render-og.mjs). */
+  og?: string;
 }
-const { lang, title, description, twin, noindex = false, home = false, bare = false } = Astro.props;
+const { lang, title, description, twin, noindex = false, home = false, bare = false, og = '/og.jpg' } = Astro.props;
 const p = profile(lang);
 const c = copy(lang);
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const twinUrl = new URL(twin, Astro.site);
 const otherLang = lang === 'en' ? 'de' : 'en';
-const ogImage = new URL('/og.jpg', Astro.site);
+const ogImage = new URL(og, Astro.site);
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',

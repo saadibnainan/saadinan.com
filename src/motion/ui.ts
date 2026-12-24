@@ -45,6 +45,7 @@ export function copyButtons() {
       try {
         await navigator.clipboard.writeText(btn.dataset.copy!);
         btn.textContent = btn.dataset.done ?? original;
+        if ('pulse' in btn.dataset) document.dispatchEvent(new CustomEvent('trace:pulse'));
         setTimeout(() => { btn.textContent = original; }, 2000);
       } catch {
         // The browser refused: select the text so a long-press or Ctrl+C finishes the job.

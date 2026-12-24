@@ -62,7 +62,7 @@
       "en": "A whole Moodle course in one click. Firefox and Chrome.",
       "de": "Ein ganzer Moodle-Kurs mit einem Klick. Firefox und Chrome.",
       "links": {
-        "live": "https://addons.mozilla.org/en-US/firefox/addon/coursecrate/",
+        "addon": "https://addons.mozilla.org/en-US/firefox/addon/coursecrate/",
         "source": "https://github.com/saadibnainan/CourseCrate"
       }
     },

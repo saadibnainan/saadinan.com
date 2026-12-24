@@ -8,6 +8,6 @@ export function getStaticPaths() {
 const slug = Astro.params.slug as 'plotaviz' | 'lecturex';
 const cs = cases[slug].en;
 ---
-<Base lang="en" title={`${cs.title.split(":")[0]} · Inan`} description={cs.description} twin={`/de/work/${slug}/`}>
+<Base lang="en" title={`${cs.title.split(":")[0]} · Inan`} description={cs.description} og={`/og-${slug}.jpg`} twin={`/de/work/${slug}/`}>
   <CaseStudy lang="en" slug={slug} />
 </Base>

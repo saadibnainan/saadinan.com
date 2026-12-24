@@ -8,10 +8,10 @@ const { lang } = Astro.props;
 const f = copy(lang).form;
 const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
 ---
-<form class="form" method="post" action="/api/contact" novalidate data-contact
+<form class="form" id="write" method="post" action="/api/contact" novalidate data-contact
   data-sitekey={sitekey}
   data-msg={JSON.stringify({ ...f.errors, sending: f.sending, sent: f.sent, send: f.send })}>
-  <h3 class="form-head">{f.head}</h3>
+  <h3 class="form-head" tabindex="-1">{f.head}</h3>
   <p class="form-intro">{f.intro}</p>
   <input type="hidden" name="lang" value={lang} />
   <div class="field">
@@ -26,7 +26,7 @@ const sitekey = import.meta.env.PUBLIC_TURNSTILE_SITEKEY;
   </div>
   <div class="field">
     <label for="cf-role">{f.role}</label>
-    <select id="cf-role" name="role">
+    <select id="cf-role" name="role" autocomplete="off">
       {f.roles.map((r) => <option value={r}>{r}</option>)}
     </select>
   </div>

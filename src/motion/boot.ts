@@ -8,6 +8,7 @@ import { topo } from './topo';
 import { contactForm } from './form';
 import { smooth } from './smooth';
 import { magnetic } from './magnetic';
+import { demo } from './demo';
 
 themeToggle();
 navScroll();
@@ -16,6 +17,7 @@ reveal();
 loops();
 preview();
 contactForm();
+demo();
 smooth();
 magnetic();
 trace();

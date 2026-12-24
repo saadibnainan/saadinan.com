@@ -22,7 +22,25 @@
           "body": "Large files are sampled, and the chart says so."
         }
       ],
-      "stack": "Python, PySide6, pandas, Polars, Plotly, matplotlib. MIT, on PyPI."
+      "stack": "Python, PySide6, pandas, Polars, Plotly, matplotlib. MIT, on PyPI.",
+      "decisions": [
+        {
+          "head": "Rules propose, scores decide",
+          "body": "Rules list every chart that fits the column types. Scoring then ranks them on the real data, so an unreadable chart moves down the list instead of disappearing."
+        },
+        {
+          "head": "One description, two outputs",
+          "body": "The chart on screen and the exported script are built from the same small chart description. Each cleaning step also writes its own Python."
+        },
+        {
+          "head": "A comma is not a date",
+          "body": "European decimals such as 1,5 were once read as dates. PlotaViz now recognises them before the date parser gets a turn."
+        },
+        {
+          "head": "A fair sample",
+          "body": "The first rows of a big file often cover only its earliest dates. PlotaViz draws its sample at random from the whole file."
+        }
+      ]
     },
     "de": {
       "title": "PlotaViz: das passende Diagramm und der Code dazu",
@@ -46,7 +64,25 @@
           "body": "Große Dateien werden als Stichprobe gelesen, und das Diagramm weist darauf hin."
         }
       ],
-      "stack": "Python, PySide6, pandas, Polars, Plotly, matplotlib. MIT-Lizenz, verfügbar auf PyPI."
+      "stack": "Python, PySide6, pandas, Polars, Plotly, matplotlib. MIT-Lizenz, verfügbar auf PyPI.",
+      "decisions": [
+        {
+          "head": "Regeln schlagen vor, Punkte entscheiden",
+          "body": "Regeln listen jedes Diagramm auf, das zu den Spaltentypen passt. Danach zählt die Bewertung an den echten Daten: Ein unlesbares Diagramm rutscht nach unten, statt zu verschwinden."
+        },
+        {
+          "head": "Eine Beschreibung, zwei Ausgaben",
+          "body": "Das Diagramm auf dem Bildschirm und das exportierte Skript entstehen aus derselben kleinen Beschreibung. Auch jeder Bereinigungsschritt schreibt seinen eigenen Python-Code."
+        },
+        {
+          "head": "Ein Komma ist kein Datum",
+          "body": "Dezimalzahlen wie 1,5 wurden früher als Datum gelesen. Heute erkennt PlotaViz sie, bevor die Datumserkennung an der Reihe ist."
+        },
+        {
+          "head": "Eine faire Stichprobe",
+          "body": "Die ersten Zeilen einer großen Datei zeigen oft nur die frühesten Daten. PlotaViz zieht die Stichprobe zufällig aus der ganzen Datei."
+        }
+      ]
     }
   },
   "lecturex": {
@@ -72,7 +108,26 @@
           "body": "Subscribe once, and your own calendar app follows every plan change."
         }
       ],
-      "stack": "Next.js, Prisma and Postgres, with accounts. Live at lecturex.app."
+      "stack": "Next.js, Prisma and Postgres, with accounts. Live at lecturex.app.",
+      "decisions": [
+        {
+          "head": "Does this class take place?",
+          "body": "A weekly slot can be biweekly, start late or fall in a break. One function decides, for any date, whether the class really happens."
+        },
+        {
+          "head": "One answer everywhere",
+          "body": "The week view and the class reminders both ask that same function, so they cannot disagree."
+        },
+        {
+          "head": "Warn, do not guess",
+          "body": "Two biweekly classes in alternating weeks are not a clash. If the plan prints no start date, LectureX still flags the overlap."
+        },
+        {
+          "head": "Limits without shared memory",
+          "body": "Serverless instances do not share memory, so sign-in attempts are counted in Postgres and the limit holds across all of them."
+        }
+      ],
+      "alt": "LectureX week view: a time grid from Monday to Friday, with two overlapping courses on Thursday flagged."
     },
     "de": {
       "title": "LectureX: ein Stundenplan für Studierende der HSRW",
@@ -96,7 +151,26 @@
           "body": "Einmal abonnieren, und die eigene Kalender-App folgt jeder Planänderung."
         }
       ],
-      "stack": "Next.js, Prisma und Postgres, mit Benutzerkonten. Live unter lecturex.app."
+      "stack": "Next.js, Prisma und Postgres, mit Benutzerkonten. Live unter lecturex.app.",
+      "decisions": [
+        {
+          "head": "Findet dieser Kurs statt?",
+          "body": "Ein Wochentermin kann zweiwöchentlich sein, später beginnen oder in die Ferien fallen. Eine einzige Funktion entscheidet für jedes Datum, ob der Kurs wirklich stattfindet."
+        },
+        {
+          "head": "Überall dieselbe Antwort",
+          "body": "Wochenansicht und Kurserinnerungen fragen dieselbe Funktion und können sich deshalb nicht widersprechen."
+        },
+        {
+          "head": "Warnen statt raten",
+          "body": "Zwei zweiwöchentliche Kurse in wechselnden Wochen überschneiden sich nicht. Nennt der Plan kein Startdatum, zeigt LectureX die Überschneidung trotzdem an."
+        },
+        {
+          "head": "Limits ohne gemeinsamen Speicher",
+          "body": "Serverlose Instanzen teilen keinen Speicher. Anmeldeversuche werden deshalb in Postgres gezählt, und das Limit gilt für alle Instanzen."
+        }
+      ],
+      "alt": "Wochenansicht von LectureX: ein Zeitraster von Montag bis Freitag, zwei überlappende Kurse am Donnerstag sind markiert."
     }
   }
 }

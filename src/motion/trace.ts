@@ -18,7 +18,9 @@ export function trace() {
   base.setAttribute('class', 'trace-base');
   const live = document.createElementNS(NS, 'path');
   live.setAttribute('class', 'trace-live');
-  svg.append(base, live);
+  const spark = document.createElementNS(NS, 'path');
+  spark.setAttribute('class', 'trace-spark');
+  svg.append(base, live, spark);
   board.prepend(svg);
 
   let pts: Pt[] = [];
@@ -78,6 +80,7 @@ export function trace() {
     base.setAttribute('d', d);
     live.setAttribute('d', d);
     live.style.strokeDasharray = `${total}`;
+    spark.setAttribute('d', d);
 
     pads.forEach((p) => p.el.remove());
     pads = [...targets.filter((y) => y < endY), endY].map((y, i, arr) => {
@@ -122,6 +125,16 @@ export function trace() {
     s.set(target());
   };
   refresh();
+
+  // A signal: when the address is copied or the form is sent, a light runs the visible stretch of the trace
+  // into its last pad.
+  document.addEventListener('trace:pulse', () => {
+    if (reduced() || !spark.animate) return;
+    const len = 90, from = Math.max(0, total - innerHeight);
+    spark.style.strokeDasharray = `${len} ${total + len}`;
+    spark.animate([{ strokeDashoffset: len - from, opacity: 1 }, { strokeDashoffset: len - total, opacity: 1, offset: 0.85 }, { strokeDashoffset: -total, opacity: 0 }], { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.35, 1)' });
+    pads[pads.length - 1]?.el.animate([{ transform: 'scale(1)' }, { transform: 'scale(2.2)' }, { transform: 'scale(1)' }], { delay: 720, duration: 420, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+  });
 
   if (!reduced()) {
     let ticking = false;

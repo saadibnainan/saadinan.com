@@ -112,6 +112,8 @@ Heading: **Open to** / **Offen für**. Seven label–value rows:
 | Where | Anywhere in Germany | Arbeitsort | Überall in Deutschland |
 | Work permit | Student residence permit; Werkstudent work is allowed | Arbeitserlaubnis | Aufenthaltserlaubnis zum Studium; eine Werkstudententätigkeit ist erlaubt |
 
+On the home page the roles are three links, worded like the first three topics of the contact form and in the same order. Picking one opens the form with that topic selected. Line below: "Pick one to write to me about it." / "Wählen Sie eine Option, um mir dazu zu schreiben." The CV keeps the plain row.
+
 Hours and work permit were confirmed by Inan on 2026-12-10. The CV shows both under **Availability** / **Verfügbarkeit**. Beside the rows sits the Hairline breadboard figure (decoration with a text label; the section reads fully without it).
 
 ### 4.3 Work: PlotaViz (lead project 1)
@@ -164,7 +166,7 @@ Heading: **More work** / **Weitere Projekte**. One row each: name, one line, yea
 
 | Name | Year | EN | DE | Links |
 |---|---|---|---|---|
-| CourseCrate | 2026 | A whole Moodle course in one click. Firefox and Chrome. | Ein ganzer Moodle-Kurs mit einem Klick. Firefox und Chrome. | Live https://addons.mozilla.org/en-US/firefox/addon/coursecrate/ · Source https://github.com/saadibnainan/CourseCrate |
+| CourseCrate | 2026 | A whole Moodle course in one click. Firefox and Chrome. | Ein ganzer Moodle-Kurs mit einem Klick. Firefox und Chrome. | Firefox add-on https://addons.mozilla.org/en-US/firefox/addon/coursecrate/ · Source https://github.com/saadibnainan/CourseCrate |
 | KochiDesk | 2026 | An old Android phone as a desk panel. A fork of PhoneBox by ersinkoc. | Ein altes Android-Handy als Schreibtisch-Panel. Ein Fork von PhoneBox von ersinkoc. | Source https://github.com/saadibnainan/KochiDesk |
 | UniCard | 2026 | HSRW university cards in one place. | Die Karten der HSRW an einem Ort. | Live https://hsrwunicard.vercel.app · Source https://github.com/saadibnainan/hsrwUniCard |
 | find-repo | 2026 | Any GitHub user's repositories, token kept server-side. | Repositories beliebiger GitHub-Nutzer, das Token bleibt auf dem Server. | Source https://github.com/saadibnainan/find-repo |
@@ -221,10 +223,14 @@ Each case page has these parts, in this order:
 2. Line.
 3. The picture.
 4. **The problem** / **Das Problem**.
-5. **How it is built** / **Wie es gebaut ist**: four short parts.
-6. Stack sentence.
-7. Links.
-8. **All work** / **Alle Projekte** (back to the home page's work).
+5. PlotaViz only: **Try it** / **Ausprobieren**, PlotaViz's own results for its sample files (`scripts/export-demo.py`; never write or adjust them by hand).
+6. **What it does** / **Was es kann**: four short parts (the tables below).
+7. **How it is built** / **Wie es gebaut ist**: four engineering decisions, each with its reason (`decisions` in `content/cases.json`). Every one was checked against the project's source on 2026-12-24; check again before changing one.
+8. Stack sentence, loop, links.
+9. **Next project** / **Nächstes Projekt**, and **All work** / **Alle Projekte**.
+10. **Write to me** / **Schreiben Sie mir**: the address, copy button, and a link to the contact form.
+
+Pictures: PlotaViz's dark main window, and the week view of the LectureX mock-up, always with the note "Mock-up with example data, not a screenshot."
 
 ### PlotaViz
 - **Title:**
@@ -366,8 +372,12 @@ Show both languages on one page. Use the avatar, and keep the page out of search
 |---|---|---|
 | `avatar/avatar-flat-cutout.png` | Flat illustrated portrait, background removed | Hero, link-preview image |
 | `avatar/avatar-3d.jpg` | 3D portrait | Optional (404 or About) |
-| `work/plotaviz.webp` | PlotaViz 0.3.0 main window with a sales dataset | PlotaViz on home and case page |
-| `work/lecturex.webp` | lecturex.app public start page | LectureX on home and case page |
+| `work/plotaviz.webp` | PlotaViz 0.3.0 main window with a sales dataset | Not used since 2026-12-24 |
+| `work/lecturex.webp` | lecturex.app public start page | Not used since 2026-12-24 |
+| `work/plotaviz-dark.webp` | PlotaViz main window, dark, with a sales dataset | PlotaViz case page, link preview |
+| `work/lecturex-week.webp` | Week view from the LectureX showcase video (mock-up) | LectureX case page, link preview |
+| `work/coursecrate.webp` | CourseCrate store screenshot (Moodle demo site) | More work |
+| `work/findrepo.webp` | find-repo start page | More work |
 
 Metadata has been stripped from both avatars. Take new pictures only from public pages or the real apps.
 

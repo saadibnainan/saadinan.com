@@ -10,7 +10,7 @@ const p = profile(lang);
     <h2 id="close-head" class="section-head" data-pad="contact">{p.close.head}</h2>
     <div class="close-mail">
       <a class="close-address" href={`mailto:${p.email}`} data-copy-target>{p.email}</a>
-      <button type="button" class="btn btn-ghost" data-copy={p.email} data-done={p.close.copied} data-select="[data-copy-target]">{p.close.copy}</button>
+      <button type="button" class="btn btn-ghost" data-copy={p.email} data-done={p.close.copied} data-select="[data-copy-target]" data-pulse>{p.close.copy}</button>
     </div>
     <div class="close-grid">
       <ul class="close-cv" role="list">

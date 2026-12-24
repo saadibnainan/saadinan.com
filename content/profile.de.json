@@ -52,7 +52,8 @@
         "label": "Arbeitserlaubnis",
         "value": "Aufenthaltserlaubnis zum Studium; eine Werkstudententätigkeit ist erlaubt"
       }
-    ]
+    ],
+    "pick": "Wählen Sie eine Option, um mir dazu zu schreiben."
   },
   "experience": [
     {
@@ -159,7 +160,8 @@
     "source": "Quellcode",
     "pypi": "PyPI",
     "live": "Live",
-    "missing": "Folgt"
+    "missing": "Folgt",
+    "addon": "Firefox-Add-on"
   },
   "cvPage": {
     "title": "Lebenslauf: Mohammad Saad Ibna Inan",
@@ -178,7 +180,12 @@
   "case": {
     "problem": "Das Problem",
     "built": "Wie es gebaut ist",
-    "back": "Alle Projekte"
+    "back": "Alle Projekte",
+    "does": "Was es kann",
+    "next": "Nächstes Projekt",
+    "endHead": "Schreiben Sie mir",
+    "endLine": "Über eine Werkstudentenstelle, ein Praktikum oder eine Bachelorarbeit.",
+    "endForm": "Zum Kontaktformular"
   },
   "legal": {
     "impTitle": "Impressum",

@@ -52,7 +52,8 @@
         "label": "Work permit",
         "value": "Student residence permit; Werkstudent work is allowed"
       }
-    ]
+    ],
+    "pick": "Pick one to write to me about it."
   },
   "experience": [
     {
@@ -159,7 +160,8 @@
     "source": "Source",
     "pypi": "PyPI",
     "live": "Live",
-    "missing": "To confirm"
+    "missing": "To confirm",
+    "addon": "Firefox add-on"
   },
   "cvPage": {
     "title": "CV: Mohammad Saad Ibna Inan",
@@ -178,7 +180,12 @@
   "case": {
     "problem": "The problem",
     "built": "How it is built",
-    "back": "All work"
+    "back": "All work",
+    "does": "What it does",
+    "next": "Next project",
+    "endHead": "Write to me",
+    "endLine": "About a Werkstudent role, an internship or a Bachelor thesis.",
+    "endForm": "Use the contact form"
   },
   "legal": {
     "impTitle": "Legal notice",

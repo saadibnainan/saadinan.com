@@ -131,6 +131,29 @@
       ],
       "binding": "The German version is the binding one:",
       "bindingLink": "Datenschutzerklärung"
+    },
+    "demo": {
+      "head": "Try it",
+      "line": "Pick a file and a chart. The ranking, the reasons, the drawing and the Python all come from PlotaViz.",
+      "file": "Sample file",
+      "columns": "Columns it found",
+      "charts": "Charts it suggests",
+      "why": "Why",
+      "code": "The Python it writes",
+      "copy": "Copy code",
+      "note": "PlotaViz {v} ran on its own sample files, and this page replays the results.",
+      "types": {
+        "datetime": "date",
+        "categorical": "category",
+        "numeric": "number"
+      },
+      "kinds": {
+        "line": "Line",
+        "scatter": "Scatter",
+        "histogram": "Histogram",
+        "bar": "Bar",
+        "box": "Box"
+      }
     }
   },
   "de": {
@@ -264,6 +287,29 @@
       ],
       "binding": "",
       "bindingLink": ""
+    },
+    "demo": {
+      "head": "Ausprobieren",
+      "line": "Wählen Sie eine Datei und ein Diagramm. Reihenfolge, Begründung, Zeichnung und Python-Code stammen von PlotaViz.",
+      "file": "Beispieldatei",
+      "columns": "Erkannte Spalten",
+      "charts": "Vorgeschlagene Diagramme",
+      "why": "Begründung (auf Englisch, wie in der App)",
+      "code": "Der Python-Code dazu",
+      "copy": "Code kopieren",
+      "note": "PlotaViz {v} hat seine eigenen Beispieldateien ausgewertet; diese Seite spielt die Ergebnisse ab.",
+      "types": {
+        "datetime": "Datum",
+        "categorical": "Kategorie",
+        "numeric": "Zahl"
+      },
+      "kinds": {
+        "line": "Linie",
+        "scatter": "Streuung",
+        "histogram": "Histogramm",
+        "bar": "Balken",
+        "box": "Boxplot"
+      }
     }
   }
 }

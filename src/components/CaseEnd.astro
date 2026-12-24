@@ -1,0 +1,25 @@
+---
+// The end of a project page: the next project, then the email address where the trace arrives.
+import { profile, lead, localPath, type Lang } from '../lib/content';
+interface Props { lang: Lang; slug: string }
+const { lang, slug } = Astro.props;
+const p = profile(lang);
+const next = lead[(lead.findIndex((l) => l.slug === slug) + 1) % lead.length];
+---
+<nav class="container case-next" aria-label={p.case.next}>
+  <p class="case-next-label">{p.case.next}</p>
+  <a class="case-next-link" href={localPath(lang, `/work/${next.slug}/`)}>{next.name}</a>
+  <p class="case-next-line">{next[lang].line}</p>
+  <p class="case-back"><a class="link-strong" href={localPath(lang, '/') + '#work'}>{p.case.back}</a></p>
+</nav>
+<section class="section close" id="contact" aria-labelledby="close-head">
+  <div class="container">
+    <h2 id="close-head" class="section-head" data-pad="contact">{p.case.endHead}</h2>
+    <p class="close-line">{p.case.endLine}</p>
+    <div class="close-mail">
+      <a class="close-address" href={`mailto:${p.email}`} data-copy-target>{p.email}</a>
+      <button type="button" class="btn btn-ghost" data-copy={p.email} data-done={p.close.copied} data-select="[data-copy-target]" data-pulse>{p.close.copy}</button>
+    </div>
+    <p class="close-form"><a class="link-strong" href={localPath(lang, '/') + '#write'}>{p.case.endForm}</a></p>
+  </div>
+</section>

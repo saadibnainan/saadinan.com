@@ -1,0 +1,57 @@
+---
+// "Try it" on the PlotaViz page: PlotaViz's own results for its own sample files, exported by
+// scripts/export-demo.py and replayed here. Without JS the first file's best chart, its reason and its
+// script are still on the page; the pickers appear when motion/demo.ts can answer them.
+import data from '../data/plotaviz-demo.json';
+import { drawChart, type DemoSet } from '../lib/chart';
+import { copy, profile, type Lang } from '../lib/content';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = copy(lang).demo;
+const sets = data.sets as unknown as DemoSet[];
+const set = sets[0];
+const first = set.charts[0];
+---
+<section class="demo-sec" aria-labelledby="demo-head">
+  <h2 id="demo-head" data-pad="demo">{d.head}</h2>
+  <p class="demo-line">{d.line}</p>
+  <div class="demo" data-demo data-words={JSON.stringify({ types: d.types, kinds: d.kinds })}>
+    <div class="demo-side">
+      <fieldset class="demo-set" data-demo-pick hidden>
+        <legend>{d.file}</legend>
+        {sets.map((s, i) => (
+          <label class="pick"><input type="radio" name="demo-file" value={i} checked={i === 0} autocomplete="off" /><span>{s.file}</span></label>
+        ))}
+      </fieldset>
+      <div class="demo-set">
+        <p class="demo-label" id="demo-cols">{d.columns}</p>
+        <ul class="demo-cols" role="list" aria-labelledby="demo-cols" data-demo-cols>
+          {Object.entries(set.types).map(([name, type]) => (
+            <li data-on={first.uses.includes(name) ? '' : undefined}><span>{name}</span> <span class="demo-type">{d.types[type as keyof typeof d.types]}</span></li>
+          ))}
+        </ul>
+      </div>
+      <fieldset class="demo-set" data-demo-pick hidden>
+        <legend>{d.charts}</legend>
+        <div data-demo-charts>
+          {set.charts.map((c, i) => (
+            <label class="pick"><input type="radio" name="demo-chart" value={i} checked={i === 0} autocomplete="off" /><span>{d.kinds[c.chart as keyof typeof d.kinds]}</span><span class="pick-score">{c.score}%</span></label>
+          ))}
+        </div>
+      </fieldset>
+    </div>
+    <div class="demo-main">
+      <div class="dc" role="img" aria-label={first.title} lang="en" data-demo-chart set:html={drawChart(first)} />
+      <div class="demo-why">
+        <p class="demo-label">{d.why}</p>
+        <p class="demo-reason" lang="en" aria-live="polite" data-demo-why>{first.why}</p>
+      </div>
+    </div>
+    <details class="demo-code">
+      <summary>{d.code}</summary>
+      <button type="button" class="chip-copy" data-copy={first.code} data-done={profile(lang).close.copied} data-demo-copy>{d.copy}</button>
+      <pre tabindex="0" aria-label={d.code}><code data-demo-code>{first.code}</code></pre>
+    </details>
+  </div>
+  <p class="loop-note">{d.note.replace('{v}', data.version)}</p>
+</section>

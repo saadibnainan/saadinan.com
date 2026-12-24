@@ -2,20 +2,24 @@
 // "More work": a list on the left, a sticky preview on the right that shows the project a row points at
 // (the muted loop, a capture of the live app, or the name set large when there is nothing to show).
 // The preview repeats what the rows say, so it is aria-hidden; every fact lives in the row.
+// Below 60rem there is no pane: each row carries its own still picture instead.
 import { getImage } from 'astro:assets';
 import unicard from '../../assets/work/unicard.webp';
 import jsonbrut from '../../assets/work/jsonbrut.webp';
+import coursecrate from '../../assets/work/coursecrate.webp';
+import findrepo from '../../assets/work/findrepo.webp';
 import { profile, index, loop, type Lang } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = profile(lang);
-const shots: Record<string, ImageMetadata> = { unicard, jsonbrut };
+const shots: Record<string, ImageMetadata> = { unicard, jsonbrut, coursecrate, findrepo };
 const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const items = await Promise.all(
   index.map(async (it) => {
     const slug = slugOf(it.name);
     const shot = shots[slug] ? await getImage({ src: shots[slug], width: 960, format: 'webp' }) : null;
-    return { ...it, slug, loop: loop(slug), shot: shot?.src ?? null };
+    const links = it.links as { live?: string; addon?: string; source?: string };
+    return { ...it, links, slug, loop: loop(slug), shot: shot?.src ?? null };
   }),
 );
 const first = items.find((it) => it.loop || it.shot)?.slug ?? items[0]?.slug;
@@ -31,9 +35,11 @@ const first = items.find((it) => it.loop || it.shot)?.slug ?? items[0]?.slug;
             <p class="more-line">{it[lang]}</p>
             <p class="more-year"><time datetime={it.year}>{it.year}</time></p>
             <ul class="more-links" role="list">
+              {it.links.addon && <li><a href={it.links.addon}>{p.sections.addon}<span class="visually-hidden">: {it.name}</span></a></li>}
               {it.links.live && <li><a href={it.links.live}>{p.sections.live}<span class="visually-hidden">: {it.name}</span></a></li>}
               {it.links.source && <li><a href={it.links.source}>{p.sections.source}<span class="visually-hidden">: {it.name}</span></a></li>}
             </ul>
+            {(it.loop || it.shot) && <img class="more-thumb" src={it.loop?.webp ?? it.shot ?? ''} alt="" width="960" height="540" loading="lazy" decoding="async" />}
           </li>
         ))}
       </ol>
