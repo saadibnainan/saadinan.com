@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import portrait from '../../assets/avatar/avatar-3d-cutout.png';
 import ContactForm from './ContactForm.astro';
 import { profile, cvPdf, type Lang } from '../lib/content';
 interface Props { lang: Lang }
@@ -13,10 +15,13 @@ const p = profile(lang);
       <button type="button" class="btn btn-ghost" data-copy={p.email} data-done={p.close.copied} data-select="[data-copy-target]" data-pulse>{p.close.copy}</button>
     </div>
     <div class="close-grid">
+      <div class="close-side">
       <ul class="close-cv" role="list">
         <li><a href={cvPdf.en} download hreflang="en">{p.close.cvEn}</a></li>
         <li><a href={cvPdf.de} download hreflang="de" lang="de">{p.close.cvDe}</a></li>
       </ul>
+      <span class="close-avatar avatar" data-avatar><Image src={portrait} alt="" widths={[360, 639]} sizes="24rem" loading="lazy" /></span>
+      </div>
       <ContactForm lang={lang} />
     </div>
   </div>

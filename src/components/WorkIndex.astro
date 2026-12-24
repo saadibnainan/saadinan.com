@@ -1,66 +1,60 @@
 ---
-// "More work": a list on the left, a sticky preview on the right that shows the project a row points at
-// (the muted loop, a capture of the live app, or the name set large when there is nothing to show).
-// The preview repeats what the rows say, so it is aria-hidden; every fact lives in the row.
-// Below 60rem there is no pane: each row carries its own still picture instead.
+// "More work": a grid of picture cards, two sizes. A card with a loop plays it while pointed at (motion/preview.ts).
+// The picture is a second way into the card's first link, so it stays out of the tab order.
 import { getImage } from 'astro:assets';
 import unicard from '../../assets/work/unicard.webp';
 import jsonbrut from '../../assets/work/jsonbrut.webp';
 import coursecrate from '../../assets/work/coursecrate.webp';
 import findrepo from '../../assets/work/findrepo.webp';
-import { profile, index, loop, type Lang } from '../lib/content';
+import { profile, index, loop, slugOf, type Lang } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = profile(lang);
 const shots: Record<string, ImageMetadata> = { unicard, jsonbrut, coursecrate, findrepo };
-const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
 const items = await Promise.all(
   index.map(async (it) => {
     const slug = slugOf(it.name);
     const shot = shots[slug] ? await getImage({ src: shots[slug], width: 960, format: 'webp' }) : null;
     const links = it.links as { live?: string; addon?: string; source?: string };
-    return { ...it, links, slug, loop: loop(slug), shot: shot?.src ?? null };
+    return { ...it, links, slug, loop: loop(slug), shot: shot?.src ?? null, href: links.addon ?? links.live ?? links.source };
   }),
 );
-const first = items.find((it) => it.loop || it.shot)?.slug ?? items[0]?.slug;
 ---
 <section class="section more" id="more" aria-labelledby="more-head">
   <div class="container">
     <h2 id="more-head" class="section-head" data-pad="more">{p.sections.more}</h2>
-    <div class="more-grid">
-      <ol class="more-list" role="list">
-        {items.map((it) => (
-          <li class="more-row" data-preview={it.slug}>
-            <h3 class="more-name">{it.name}</h3>
-            <p class="more-line">{it[lang]}</p>
-            <p class="more-year"><time datetime={it.year}>{it.year}</time></p>
+    <ol class="cards" role="list">
+      {items.map((it) => (
+        <li class="card" id={it.slug} data-reveal data-shot={it.slug}>
+          <a class="card-media" href={it.href} tabindex="-1" aria-hidden="true">
+            {it.loop || it.shot
+              ? <img src={it.loop?.webp ?? it.shot ?? ''} alt="" width="960" height={it.loop ? 540 : 600} loading="lazy" decoding="async" />
+              : (
+                <svg class="card-alarms" viewBox="0 0 560 300" preserveAspectRatio="xMidYMid slice">
+                  {[['$100', 70], ['$25', 150], ['$5', 215]].map(([label, y]) => <g><path class="ca-line" d={`M70 ${y}H560`} /><text x="24" y={Number(y) + 5}>{label}</text></g>)}
+                  <path class="ca-cost" d="M70 262H190L237 215H320L385 150H560" />
+                  <circle cx="237" cy="215" r="7" /><circle cx="385" cy="150" r="7" />
+                </svg>
+              )}
+            {it.loop && (
+              <video muted playsinline loop preload="none" width={it.loop.width} height={it.loop.height} tabindex="-1">
+                <source src={it.loop.webm} type='video/webm; codecs="av01.0.05M.10"' />
+                <source src={it.loop.mp4} type="video/mp4" />
+              </video>
+            )}
+          </a>
+          <div class="card-text">
+            <h3 class="card-name">{it.name}</h3>
+            <p class="card-year"><time datetime={it.year}>{it.year}</time></p>
+            <p class="card-line">{it[lang]}</p>
             <ul class="more-links" role="list">
               {it.links.addon && <li><a href={it.links.addon}>{p.sections.addon}<span class="visually-hidden">: {it.name}</span></a></li>}
               {it.links.live && <li><a href={it.links.live}>{p.sections.live}<span class="visually-hidden">: {it.name}</span></a></li>}
               {it.links.source && <li><a href={it.links.source}>{p.sections.source}<span class="visually-hidden">: {it.name}</span></a></li>}
             </ul>
-            {(it.loop || it.shot) && <img class="more-thumb" src={it.loop?.webp ?? it.shot ?? ''} alt="" width="960" height="540" loading="lazy" decoding="async" />}
-          </li>
-        ))}
-      </ol>
-      <div class="more-pane" aria-hidden="true">
-        <div class="more-stage">
-          {items.map((it) => (
-            <div class="more-plate" data-plate={it.slug} data-active={it.slug === first ? '' : undefined}>
-              {it.loop ? (
-                <video muted playsinline loop preload="none" poster={it.loop.webp} width={it.loop.width} height={it.loop.height} tabindex="-1">
-                  <source src={it.loop.webm} type='video/webm; codecs="av01.0.05M.10"' />
-                  <source src={it.loop.mp4} type="video/mp4" />
-                </video>
-              ) : it.shot ? (
-                <img src={it.shot} alt="" width="960" height="600" loading="lazy" decoding="async" />
-              ) : (
-                <p class="more-type">{it.name}</p>
-              )}
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
+          </div>
+        </li>
+      ))}
+    </ol>
   </div>
 </section>

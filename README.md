@@ -18,6 +18,8 @@ the muted showcase loops on R2 at media.saadinan.com. All copy comes from `conte
 Idea: one PCB trace leaves the pad of the "n" in the mark, runs down the left gutter past a pad at every section, and ends under the email address. It draws as you scroll, its head on a spring (`src/motion/trace.ts`). Brand tokens from `assets/design-element/inan-brand-kit`, in OKLCH (`src/styles/tokens.css`). Hallmark stamp, waivers and dismissals at the top of `src/styles/site.css`.
 Project pages carry the trace too, ending at the address; copying the address or sending the form runs a light along it (`trace:pulse`).
 The PlotaViz demo replays real results: `scripts/export-demo.py` runs the released PlotaViz on its sample files and writes `src/data/plotaviz-demo.json`; re-run it after a PlotaViz release. `scripts/render-og.mjs` renders the project pages' link previews.
+The avatar turns its head toward the pointer (`src/motion/avatar.ts`, a small WebGL bend of the one flat portrait), nods when a message is sent and shakes its head on the 404 page. The skills chip is `src/motion/chip.ts`; the experience list hangs on a branch drawn by `trace.ts`.
+To show a version before it goes live: `npm run build && npx wrangler versions upload --preview-alias design`.
 Every motion has a reduced-motion state; with JS off every word is still there.
 
 ## Music

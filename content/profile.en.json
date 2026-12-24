@@ -156,6 +156,8 @@
     "more": "More work",
     "experience": "Experience",
     "skills": "What I work with",
+    "skillsHint": "Pick a skill to see where I used it.",
+    "usedIn": "used in",
     "open": "Open project",
     "source": "Source",
     "pypi": "PyPI",

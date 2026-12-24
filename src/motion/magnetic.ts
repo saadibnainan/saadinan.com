@@ -1,5 +1,5 @@
 // The two pointer effects the owner picked ("crafted, restrained"): primary buttons lean up to 6px toward the
-// pointer, and the hero avatar tilts at most 3°. Both ride springs, release on leave, and exist only for a
+// pointer, and the hero avatar tilts at most 1.5° (its head turns in avatar.ts). Both ride springs, release on leave, and exist only for a
 // fine pointer with full motion; touch and reduced motion get still controls.
 import { reduced, finePointer } from './env';
 import { spring } from './spring';
@@ -22,7 +22,7 @@ export function magnetic() {
   });
 
   const hero = document.querySelector<HTMLElement>('.hero');
-  const fig = document.querySelector<HTMLElement>('.hero-avatar');
+  const fig = document.querySelector<HTMLElement>('.hero-stand');
   if (!hero || !fig) return;
   let rx = 0, ry = 0;
   const paint = () => { fig.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`; };
@@ -30,8 +30,8 @@ export function magnetic() {
   const sry = spring((v) => { ry = v; paint(); }, { stiffness: 120, damping: 18 });
   hero.addEventListener('pointermove', (e) => {
     const r = hero.getBoundingClientRect();
-    sry.to(((e.clientX - r.left) / r.width - 0.5) * 6);   // ±3°
-    srx.to(-((e.clientY - r.top) / r.height - 0.5) * 4);  // ±2°
+    sry.to(((e.clientX - r.left) / r.width - 0.5) * 3);   // ±1.5°
+    srx.to(-((e.clientY - r.top) / r.height - 0.5) * 2);  // ±1°
   });
   hero.addEventListener('pointerleave', () => { srx.to(0); sry.to(0); });
 }

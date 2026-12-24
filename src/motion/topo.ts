@@ -147,5 +147,8 @@ export function topo() {
   document.addEventListener('themechange', () => { readColors(); draw(); });
   matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change', sync);
   resize();
+  // the opening: one ripple leaves the logo as the map spreads out from it (CSS, .topo)
+  const mark = document.getElementById('trace-origin')?.getBoundingClientRect(), at = canvas.getBoundingClientRect();
+  if (mark && scrollY < 40 && !reduced()) ripples = [{ x: mark.left - at.left, y: mark.top - at.top, start: 0 }];
   sync();
 }

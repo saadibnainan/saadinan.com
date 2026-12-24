@@ -34,6 +34,7 @@ function mount({ stage, svg, read }, value) {
   mk("path", { d: poly(ringAt(P, rrect(6, MID - 1.6, BX - 6, MID + 1.6, 1.4, 3), BZ)), class: "nf lo" }, g);
   for (const y of ROWS) for (let x = 4; x < BX; x += PITCH) place(flatDot(g, C, 0.55, "dot off"), P(x, y, BZ));
 
+  let act = -1;
   const chips = CHIPS.map(({ x0, n }, i) => {
     const grp = mk("g", {}, g);
     const far = mk("path", { class: "nf lo" }, grp);
@@ -71,13 +72,26 @@ function mount({ stage, svg, read }, value) {
   });
   bag.add(B.unregister);
 
+  // Assembly: the chips hang over the board, then seat themselves left to right the first time it is seen.
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    chips.forEach((c, i) => { c.z = tween(LIFT); c.grp.style.cssText = `opacity:0;transition:opacity 240ms ${200 + i * 260}ms`; });
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      const now = performance.now();
+      chips.forEach((c, i) => { c.grp.style.opacity = "1"; if (act < 0) tset(c.z, REST_UP[i], now, 420 + i * 260); });
+      B.wake();
+    }, { threshold: 0.6 });
+    io.observe(stage);
+    bag.add(() => io.disconnect());
+  }
+
   /** The chip whose footprint holds the pointer on the plane of height z; -1 when none. */
   const over = (pt, z, only) => {
     const [x, y] = unproj(C, pt[0], pt[1], z);
     if (y < MID - HALF - 4 || y > MID + HALF + 4) return -1;
     return chips.findIndex((c, i) => (only < 0 || i === only) && x >= c.x0 - 2 && x <= c.x0 + c.n * PITCH + 2);
   };
-  let act = -1;
   // Rest tops first; the chosen chip is also tested at its lifted target, so pulling it out never drops the hover.
   const hit = (pt) => {
     if (act >= 0 && over(pt, SEAT + LIFT + BODY, act) === act) return act;

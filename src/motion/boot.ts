@@ -9,6 +9,8 @@ import { contactForm } from './form';
 import { smooth } from './smooth';
 import { magnetic } from './magnetic';
 import { demo } from './demo';
+import { avatar } from './avatar';
+import { chip } from './chip';
 
 themeToggle();
 navScroll();
@@ -18,6 +20,8 @@ loops();
 preview();
 contactForm();
 demo();
+chip();
+avatar();
 smooth();
 magnetic();
 trace();

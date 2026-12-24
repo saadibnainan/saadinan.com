@@ -37,5 +37,8 @@ export function loop(slug: string) {
   return { mp4: u(m.mp4), webm: u(m.webm), avif: u(m.avif), webp: u(m.webp), width: m.width, height: m.height };
 }
 
+/** "find-repo" → "findrepo": the key of a project's pictures, loop and card. */
+export const slugOf = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '');
+
 export const lead = work.lead;
 export const index = work.index;

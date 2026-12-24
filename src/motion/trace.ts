@@ -20,13 +20,18 @@ export function trace() {
   live.setAttribute('class', 'trace-live');
   const spark = document.createElementNS(NS, 'path');
   spark.setAttribute('class', 'trace-spark');
-  svg.append(base, live, spark);
+  // the experience list hangs on a branch of the same trace, one pad per entry
+  const twig = document.createElementNS(NS, 'path'), twigLive = document.createElementNS(NS, 'path');
+  twig.setAttribute('class', 'trace-base');
+  twigLive.setAttribute('class', 'trace-live');
+  svg.append(twig, twigLive, base, live, spark);
   board.prepend(svg);
 
   let pts: Pt[] = [];
   let cum: number[] = [];
   let total = 1;
   let pads: { el: SVGCircleElement; len: number }[] = [];
+  let branch: { y0: number; run: number; len: number; pads: { el: SVGCircleElement; at: number }[] } | null = null;
 
   const build = () => {
     // 1 at the default root size; larger when the layout scales up (4K screens) or the reader's font size is larger
@@ -92,6 +97,28 @@ export function trace() {
       svg.append(c);
       return { el: c, len: lengthAtY(y) };
     });
+    branch?.pads.forEach((p) => p.el.remove());
+    branch = null;
+    const list = board.querySelector<HTMLElement>('.exp-list');
+    const lr = list?.getBoundingClientRect();
+    const bx = lr ? Math.round(lr.left - b.left - 24 * u) : 0;
+    if (list && lr && bx - railX > 120 * u) {
+      const y0 = Math.round(lr.top + scrollY - top - 44 * u), c = 16 * u;
+      const rows = [...list.children].map((el) => Math.round(el.getBoundingClientRect().top + scrollY - top + 15 * u));
+      const run = bx - c - railX + c * Math.SQRT2;
+      const bd = `M${railX} ${y0}H${bx - c}L${bx} ${y0 + c}V${rows[rows.length - 1]}`;
+      const len = run + rows[rows.length - 1] - y0 - c;
+      twig.setAttribute('d', bd);
+      twigLive.setAttribute('d', bd);
+      twigLive.style.strokeDasharray = `${len}`;
+      branch = { y0, run, len, pads: rows.map((y, i) => {
+        const el = document.createElementNS(NS, 'circle');
+        el.setAttribute('class', i === 0 ? 'trace-pad trace-now' : 'trace-pad');
+        el.setAttribute('r', String(5 * u)); el.setAttribute('cx', String(bx)); el.setAttribute('cy', String(y));
+        svg.append(el);
+        return { el, at: run + y - y0 - c };
+      }) };
+    } else { twig.removeAttribute('d'); twigLive.removeAttribute('d'); }
     // the end pad sits at the end of the path
     if (pads.length) pads[pads.length - 1].len = total;
   };
@@ -109,6 +136,13 @@ export function trace() {
   const draw = (len: number) => {
     live.style.strokeDashoffset = `${Math.max(0, total - len)}`;
     for (const p of pads) p.el.toggleAttribute('data-lit', len >= p.len - 1);
+    if (branch) {
+      // the head's depth on the rail; the branch crosses quickly, then keeps pace with the head
+      const past = pts[2].y + len - cum[2] - branch.y0, cross = 90;
+      const on = Math.min(branch.len, past <= 0 ? 0 : past < cross ? (past / cross) * branch.run : branch.run + (past - cross) * 1.35);
+      twigLive.style.strokeDashoffset = `${branch.len - on}`;
+      for (const p of branch.pads) p.el.toggleAttribute('data-lit', on >= p.at - 1);
+    }
   };
   const s = spring(draw, { stiffness: 120, damping: 22 });
 
@@ -122,8 +156,11 @@ export function trace() {
   const refresh = () => {
     build();
     if (reduced()) { draw(total); return; }
-    s.set(target());
+    // the opening: from the top of the page the trace leaves the logo and runs to its place
+    if (performance.now() < opening) s.to(target()); else s.set(target());
   };
+  const opening = !reduced() && scrollY < 40 ? performance.now() + 1400 : 0;
+  if (opening) s.set(0);
   refresh();
 
   // A signal: when the address is copied or the form is sent, a light runs the visible stretch of the trace

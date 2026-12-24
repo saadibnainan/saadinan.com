@@ -1,21 +1,51 @@
 ---
-import { profile, type Lang } from '../lib/content';
+// The skills drawn as a chip: skills are the pins, the projects sit on the die (motion/chip.ts wires them up).
+// Which project uses what is content/skills-used.json, checked against each project's own code.
+import used from '../../content/skills-used.json';
+import { profile, lead, index, localPath, slugOf, type Lang } from '../lib/content';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const p = profile(lang);
+const base = profile('en').skills; // the map is keyed by the English names
+const map = used as Record<string, string[]>;
+const inUse = new Set(Object.values(map).flat());
+const projects = [
+  ...lead.map((w) => ({ name: w.name, href: localPath(lang, `/work/${w.slug}/`) })),
+  ...index.map((w) => ({ name: w.name, href: `#${slugOf(w.name)}` })),
+].filter((w) => inUse.has(w.name));
 ---
 <section class="section skills" id="skills" aria-labelledby="skills-head">
   <div class="container">
     <h2 id="skills-head" class="section-head" data-pad="skills">{p.sections.skills}</h2>
-    <div class="skills-grid">
-      {p.skills.map((g) => (
-        <div class="skills-group">
+    <p class="skills-hint">{p.sections.skillsHint}</p>
+    <div class="chip" data-chip>
+      <svg class="chip-wires" aria-hidden="true"></svg>
+      {p.skills.map((g, gi) => (
+        <div class="chip-group">
           <h3 class="skills-name">{g.group}</h3>
-          <ul class="skills-items" role="list">
-            {g.items.map((s) => <li>{s}</li>)}
+          <ul class="chip-pins" role="list">
+            {g.items.map((s, i) => {
+              const where = map[base[gi].items[i]];
+              return (
+                <li>
+                  {where ? (
+                    <button class="pin" type="button" aria-pressed="false" data-uses={where.join('|')}>
+                      <span>{s}</span>
+                      <span class="pin-used"><span class="visually-hidden">, {p.sections.usedIn} </span>{where.join(', ')}</span>
+                    </button>
+                  ) : <span class="pin">{s}</span>}
+                </li>
+              );
+            })}
           </ul>
         </div>
       ))}
+      <div class="chip-die">
+        <p class="chip-label">{p.sections.work}</p>
+        <ul role="list">
+          {projects.map((w) => <li><a href={w.href} data-die={w.name}>{w.name}</a></li>)}
+        </ul>
+      </div>
     </div>
   </div>
 </section>

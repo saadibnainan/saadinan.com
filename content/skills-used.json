@@ -1,0 +1,16 @@
+{
+  "Python": ["PlotaViz", "scraperX"],
+  "TypeScript": ["LectureX", "UniCard", "find-repo"],
+  "JavaScript": ["CourseCrate", "jsonbrut"],
+  "React": ["LectureX", "UniCard", "find-repo"],
+  "Next.js": ["LectureX", "UniCard", "find-repo"],
+  "Node.js": ["LectureX"],
+  "PySide6": ["PlotaViz"],
+  "Playwright": ["scraperX"],
+  "pandas": ["PlotaViz", "scraperX"],
+  "Polars": ["PlotaViz"],
+  "Plotly": ["PlotaViz"],
+  "Statistics": ["PlotaViz"],
+  "Linux": ["scraperX"],
+  "AWS": ["AWS account setup"]
+}

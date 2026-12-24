@@ -92,6 +92,7 @@ export function contactForm() {
         form.setAttribute('data-sent', '');
         say(msg.sent, 'ok');
         document.dispatchEvent(new CustomEvent('trace:pulse'));
+        document.dispatchEvent(new CustomEvent('avatar:nod'));
         status.focus?.();
       } else {
         say(data.error === 'rate' ? msg.rate : data.error === 'captcha' ? msg.captcha : msg.server, 'err');

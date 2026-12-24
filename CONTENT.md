@@ -162,7 +162,7 @@ Section heading: **Work** / **Projekte**.
 - Do not claim campus wayfinding: the live site does not show it.
 
 ### 4.5 More work (index)
-Heading: **More work** / **Weitere Projekte**. One row each: name, one line, year, links.
+Heading: **More work** / **Weitere Projekte**. One picture card each: name, one line, year, links. A project with a loop plays it while pointed at. AWS account setup has no screenshot; its card draws the three alarms its write-ups set ($5, $25, $100).
 
 | Name | Year | EN | DE | Links |
 |---|---|---|---|---|
@@ -173,6 +173,8 @@ Heading: **More work** / **Weitere Projekte**. One row each: name, one line, yea
 | scraperX | 2026 | A Linux scraper that runs JavaScript and retries. | Ein Linux-Scraper, der JavaScript ausführt und wiederholt. | Source https://github.com/saadibnainan/scraperX |
 | jsonbrut | 2026 | A JSON viewer and editor, no dependencies. | Ein JSON-Viewer und -Editor ohne Abhängigkeiten. | Live https://saadibnainan.github.io/jsonbrut/ · Source https://github.com/saadibnainan/jsonbrut |
 | AWS account setup | 2025 | IAM users, a budget and billing alarms, written up. | IAM-Nutzer, Budget und Abrechnungsalarme, dokumentiert. | Source https://github.com/saadibnainan/aws-iam-user-setup |
+
+**Skills chip** (What I work with / Womit ich arbeite): line under the heading "Pick a skill to see where I used it." / "Wählen Sie eine Fähigkeit, um zu sehen, wo ich sie eingesetzt habe." Which project uses what is `content/skills-used.json`, checked against each project's code on 2026-12-24. Only list a project there if its own code uses the skill. KochiDesk is left out: most of its code comes from PhoneBox. Skills from coursework stay unlinked.
 
 ### 4.6 Experience
 Heading: **Experience** / **Erfahrung**. Newest first.

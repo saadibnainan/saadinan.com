@@ -23,7 +23,7 @@ const links = project.links as { pypi?: string; source?: string; live?: string }
   <div class="container">
     <h1 class="page-head" style={`view-transition-name: title-${slug}`}>{cs.title}</h1>
     <p class="page-lede">{t.line}</p>
-    <figure class="case-figure" >
+    <figure class="case-figure" data-tint={slug}>
       <Image style={`view-transition-name: media-${slug}`} src={pics[slug]} alt={alt} widths={[720, 1200, 1800]} sizes="(min-width: 90rem) 1312px, 92vw" loading="eager" fetchpriority="high" />
       {mock && <figcaption class="loop-note">{mock}</figcaption>}
     </figure>
