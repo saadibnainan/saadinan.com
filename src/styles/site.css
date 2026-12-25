@@ -1,5 +1,5 @@
 /* Hallmark · shape: the board, one trace routed through every section · genre: modern-minimal · theme: custom · job: hire · idea: "One trace leaves the pad of the n in his mark, passes every project and ends on his email address." · vibe: "ink board, one brick trace, plain facts"
- * paper: oklch(18.7% 0.006 68) · accent: oklch(52.6% 0.167 33) · display: JetBrains Mono · body: Inter · hero: the headline at poster scale on seven columns, the avatar rising from the hero's foot on five · nav: the mark as the trace origin at left, three quiet links and a theme switch, the one email action at right · footer: one line of name and place beside a row of links · imagery: the product (muted loops of the real apps, captures of the live sites) and the user's avatar · signature: the trace drawing itself down the page as you scroll, lighting each section's pad and ending at the email address
+ * paper: oklch(18.7% 0.006 68) · accent: oklch(52.6% 0.167 33) · display: JetBrains Mono · body: Inter · hero: the headline at poster scale on seven columns, the avatar rising from the hero's foot on five · nav: the mark as the trace origin at left, four quiet links and a theme switch, the one email action at right · footer: one line of name and place beside a row of links · imagery: the product (muted loops of the real apps, captures of the live sites) and the user's avatar · signature: the trace drawing itself down the page as you scroll, lighting each section's pad and ending at the email address
  * axes: dark/grotesk-heavy/warm · posture: Restrained · contrast: pass · fold: pass · copy: verbatim (CONTENT.md, the owner's handbook, fixes every line) · v2.0.0 */
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: S, the hero could be any student; the trace starts at the pad of his own logo and the work shows his real apps running, not described */
 /* Hallmark · dismissed 77 · the six sections sit inside div.board, the wrapper the trace is drawn in, so the counter sees one block; the page has hero, open to, work, more work, experience, skills and the close */
@@ -72,9 +72,12 @@ h3 { letter-spacing: -0.02em; line-height: 1.15; }
 .nav .theme-toggle svg { width: 20px; height: 20px; }
 .nav-cta { min-height: 44px; padding: 0 1.1em; font-size: clamp(15px, calc(14.4px + 0.1vw), 16px); }
 @media (max-width: 40rem) { .nav-cta { display: none; } .nav-row { gap: 8px; } .nav-links { gap: 2px; } }
-/* German labels are longer (Projekte, Lebenslauf): on phones the mark alone carries the name so the bar stays one line */
-@media (max-width: 26rem) { :lang(de) .nav-word { display: none; } }
-@media (max-width: 22rem) { .nav-word, .nav-links .nav-work { display: none; } .nav-links a, .nav .theme-toggle { min-width: 40px; } .nav .theme-toggle { width: 40px; } }
+/* On phones the bar stays one line: the mark alone carries the name first, then the work link goes (the work
+   is the next thing down the page). German labels are longer (Projekte, Lebenslauf), so it happens sooner there. */
+@media (max-width: 26rem) { .nav-word { display: none; } }
+@media (max-width: 32rem) { :lang(de) .nav-word { display: none; } }
+@media (max-width: 28rem) { :lang(de) .nav-links .nav-work { display: none; } }
+@media (max-width: 22.4rem) { .nav-links .nav-work { display: none; } .nav-links a, .nav .theme-toggle { min-width: 40px; } .nav-links a { padding-inline: 3px; font-size: 16px; } .nav .theme-toggle { width: 40px; } :lang(de) .nav-links a { padding-inline: 2px; font-size: 15px; } }
 
 /* Capsule (like secondpostcode.com): the bar scrolls away with the page; once it is out of view the same
    row is pinned as a floating pill and drops in (motion/ui.ts). Nothing reshapes where you can see it.

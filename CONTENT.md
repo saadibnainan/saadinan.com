@@ -66,6 +66,7 @@ Other pages use the form "Page name · Inan".
 | Name / logo | Inan | Inan |
 | Link to the work | Work | Projekte |
 | Link to the CV page | CV | Lebenslauf |
+| Link to the contact form | Contact | Kontakt |
 | Language switch | DE (label: "Deutsch") | EN (label: "English") |
 | Email button | Email me | E-Mail |
 
